@@ -29,6 +29,16 @@ Raduna è il progetto universitario del team C16 per il coordinamento dei volont
 - Usa JUnit e Mockito per i test unitari e Testcontainers per MySQL quando configurato. I test di integrazione richiedono Docker e una configurazione appropriata, per esempio Failsafe per `*IT.java`.
 - Se manca un prerequisito di esecuzione, produci comunque codice o test realizzabili e indica quali verifiche non hai potuto eseguire. Non dichiararle superate.
 
+## Qualità del codice e Checkstyle
+
+- Rispetta le convenzioni di codifica e le regole Checkstyle configurate nel `pom.xml`, sia per il codice di produzione sia per il codice di test.
+- Prima di considerare completata un'implementazione o una modifica ai test, esegui `.\mvnw.cmd checkstyle:check` su Windows oppure `sh ./mvnw checkstyle:check` su POSIX.
+- Correggi le violazioni Checkstyle introdotte dalle modifiche, senza alterare il comportamento funzionale previsto.
+- Non modificare, disabilitare o aggirare le regole Checkstyle e la relativa configurazione Maven senza autorizzazione dei PM.
+- Segnala eventuali violazioni preesistenti estranee al task, evitando modifiche non pertinenti al piano approvato.
+- Il superamento di Checkstyle costituisce una condizione obbligatoria per l'integrazione delle modifiche nel branch principale.
+- Il revisore verifica il rispetto delle regole di qualità e l'esito dei controlli, senza modificare il codice. Se una verifica non può essere eseguita, dichiaralo nel rapporto finale.
+
 ## Limiti comuni
 
 - Conserva il lavoro preesistente. Non eseguire cancellazioni o ripristini distruttivi estranei al task, non esporre segreti e non inserire dati personali reali nei test o nei prompt.
