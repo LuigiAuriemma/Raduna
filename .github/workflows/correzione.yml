@@ -55,7 +55,7 @@ jobs:
             const reviewerRequested=(pr.requested_reviewers||[]).some(u=>u.login.toLowerCase()===actor);
             const reviewerChanges=reviewList.some(r=>(r.user?.login||'').toLowerCase()===actor && r.state==='CHANGES_REQUESTED');
             if (!assignedMembers.has(actor) && !reviewerRequested && !reviewerChanges) {
-              core.setFailed('Solo un assegnatario o un revisore autorizzato con Write puo richiedere correzioni.'); return;
+              core.setFailed('Serve un assegnatario o un revisore con Write richiesto nella PR o con Request changes. Il TM puo richiedere manualmente la review dalla sezione Reviewers e poi far ripetere il commento.'); return;
             }
             const feedback=context.payload.comment;
             if ((feedback.body||'').length<35 || feedback.body.length>6000) {
@@ -87,11 +87,19 @@ jobs:
                 c.created_at>plan.created_at && /^RICHIESTA REVISIONE PIANO:/m.test(c.body||''))) {
               core.setFailed('Revisione del piano ancora richiesta: blocco correzioni.'); return;
             }
-            const approval=comments.filter(c=>assignedMembers.has((c.user?.login||'').toLowerCase()) &&
-              c.created_at>plan.created_at && /^AUTORIZZA PIANO:/m.test(c.body||'')).at(-1);
-            if (!approval) { core.setFailed('Approvazione del piano corrente assente.'); return; }
+            const events=await github.paginate(github.rest.issues.listEvents,{
+              ...context.repo,issue_number:issueNumber,per_page:100
+            });
+            const phaseEvent=events.filter(e=>['labeled','unlabeled'].includes(e.event) &&
+              e.label?.name==='fase:implementazione').at(-1);
+            const authorizedLogin=(phaseEvent?.actor?.login||'').toLowerCase();
+            if (!issue.labels.some(l=>l.name==='fase:implementazione') ||
+                phaseEvent?.event!=='labeled' || !assignedMembers.has(authorizedLogin) ||
+                phaseEvent.created_at<=(plan.updated_at||plan.created_at) || authorizedLogin!==approver) {
+              core.setFailed('Applicare fase:implementazione dopo il piano corrente tramite un assegnatario Write.'); return;
+            }
             const {data:approvalPerm}=await github.rest.repos.getCollaboratorPermissionLevel({
-              ...context.repo,username:approval.user.login
+              ...context.repo,username:phaseEvent.actor.login
             });
             if (!['write','maintain','admin'].includes(approvalPerm.permission)) {
               core.setFailed('Autorizzante privo di Write.'); return;
@@ -138,8 +146,8 @@ jobs:
           test -n "$COPILOT_GITHUB_TOKEN"
           {
             cat AGENTS.md .github/agents/implementatore.agent.md
-            echo 'Sei l Implementatore. Correggi o reimplementa nell ambito del piano il problema riportato dall assegnatario sulla Draft PR esistente.'
-            echo 'La autorizzazione AUTORIZZA PIANO: non richiede una lista di file; segui rigorosamente i requisiti e il piano approvati.'
+            echo 'Sei l Implementatore. Correggi o reimplementa nell ambito del piano il problema riportato dall assegnatario o dal revisore autorizzato sulla Draft PR esistente.'
+            echo 'La autorizzazione tramite fase:implementazione non richiede una lista di file; segui rigorosamente i requisiti e il piano approvati.'
             echo 'Puoi correggere o reimplementare nei file applicativi src/* e nella documentazione ordinaria (README.md, docs/).'
             echo 'Non modificare test, Test Frame, governance, modelli RAD/SDD, PDF, segreti, .env o dipendenze non approvate.'
             echo 'Non modificare i requisiti, non indebolire le asserzioni e non eseguire shell.'
@@ -181,7 +189,7 @@ jobs:
               *) echo "::error::File fuori dalle aree consentite: $file"; exit 1 ;;
             esac
             case "$file" in
-              docs/rad/*|docs/sdd/*|docs/test/*|docs/modelli/*|docs/agentic-workflow-iterazioni.md|*/src/test/*|*/tests/*|*.test.*|*.spec.*|*.pdf|*.lock.yml|*/.env|*/.env.*|*/node_modules/*|*/target/*|*/dist/*|*/build/*)
+              docs/rad/*|docs/sdd/*|docs/test/*|docs/modelli/*|docs/agentic-workflow-iterazioni.md|src/test/*|*/src/test/*|*/tests/*|*.test.*|*.spec.*|*.pdf|*.lock.yml|*/.env|*/.env.*|*/node_modules/*|*/target/*|*/dist/*|*/build/*)
                 echo "::error::File protetto, test o generato non modificabile: $file"; exit 1 ;;
             esac
           done < <(git diff --cached --name-only -z)

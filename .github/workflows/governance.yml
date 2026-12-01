@@ -1,9 +1,11 @@
 name: Governance PR
 
-# Il gate si avvia solo quando una persona conclude una review.
-# Prima della review il required check resta "Expected" e blocca il merge:
-# non viene mai segnato success/skipped solo per assenza di test o report.
+# Il gate rivaluta ogni aggiornamento della PR e ogni review.
+# Senza approvazione umana sul commit corrente il check resta fallito.
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
   pull_request_review:
     types: [submitted, dismissed]
 
@@ -41,7 +43,9 @@ jobs:
               ?.split(',').map(s=>s.trim().replace(/^@/,'').toLowerCase()).sort();
             const approver=(pr.body||'').match(/^Autorizzante: @([A-Za-z0-9-]+)$/m)?.[1]?.toLowerCase();
             let assignedMembers=[];
-            if (linked && frozen && approver) {
+            // Origine tecnica della PR: il testo e le label non possono riclassificare una PR degli agenti.
+            const automated=pr.head.ref.startsWith('agent/') || pr.user?.type==='Bot';
+            if (automated && linked && frozen && approver) {
               const {data:issue}=await github.rest.issues.get({...context.repo,issue_number:Number(linked[1])});
               assignedMembers=(issue.assignees||[]).map(u=>u.login.toLowerCase()).sort();
               if (issue.state!=='open' || !assignedMembers.length ||
@@ -52,30 +56,24 @@ jobs:
             }
             const files=await github.paginate(github.rest.pulls.listFiles,{...context.repo,pull_number:prNumber,per_page:100});
             if (!files.length || files.length>80) problems.push('Diff vuota o superiore a 80 file.');
-            const paths=files.map(f=>f.filename);
-            const protectedPath=p=>p==='AGENTS.md'||p==='README.md'||p==='.gitignore'||
-              p.startsWith('.github/')||p==='docs/agentic-workflow-iterazioni.md';
-            // Tutte le PR richiedono una review umana indipendente. Il PM e facoltativo come revisore.
-            // Le PR manuali di governance/documentazione sono consentite a PM o TM
-            // con Write; una review umana indipendente e sempre richiesta.
-            const manualGovernance=paths.length>0 && paths.every(protectedPath) &&
-              !linked && !frozen && !pr.head.ref.startsWith('agent/issue-');
+            // Anche codice, SQL e PDF possono essere sviluppati manualmente.
+            const manualGovernance=!automated;
             if (manualGovernance) {
               const {data:authorPerm}=await github.rest.repos.getCollaboratorPermissionLevel({
                 ...context.repo,username:pr.user.login
               });
               if (!['write','maintain','admin'].includes(authorPerm.permission))
-                problems.push('Una PR manuale di governance richiede un autore Write.');
+                problems.push('Una PR manuale richiede un autore Write.');
             }
             if (manualGovernance) {
-              const {data:manualReviews}=await github.rest.pulls.listReviews({
+              const manualReviews=await github.paginate(github.rest.pulls.listReviews,{
                 ...context.repo,pull_number:prNumber,per_page:100
               });
               const latestReview=new Map();
               for (const review of manualReviews) latestReview.set((review.user?.login||'').toLowerCase(),review);
               let independent=false;
               for (const [login,review] of latestReview) {
-                if (login===(pr.user?.login||'').toLowerCase() ||
+                if (review.user?.type==='Bot' || login===(pr.user?.login||'').toLowerCase() ||
                     review.state!=='APPROVED' || review.commit_id!==sha) continue;
                 const {data:perm}=await github.rest.repos.getCollaboratorPermissionLevel({
                   ...context.repo,username:login
@@ -84,7 +82,7 @@ jobs:
               }
               if (!independent) problems.push('Serve un APPROVED di un revisore Write diverso dall autore.');
               if (problems.length) { core.setFailed(problems.map(p=>'- '+p).join('\n')); return; }
-              core.notice('Governance: review umana indipendente presente. CI e CODEOWNERS restano richiesti.');
+              core.notice('PR manuale: review umana indipendente presente. CI rimane richiesta.');
               return;
             }
             if (!linked || !frozen || !approver)
@@ -135,7 +133,7 @@ jobs:
             );
             if (!reviewerRun) problems.push('Manca una run Revisore riuscita sul commit corrente.');
 
-            const {data:reviews}=await github.rest.pulls.listReviews({...context.repo,pull_number:prNumber,per_page:100});
+            const reviews=await github.paginate(github.rest.pulls.listReviews,{...context.repo,pull_number:prNumber,per_page:100});
             const latest=new Map();
             for (const review of reviews) {
               const login=(review.user?.login||'').toLowerCase();
@@ -144,8 +142,8 @@ jobs:
             let independentReview=false;
             for (const [login,review] of latest) {
               if (review.state!=='APPROVED' || review.commit_id!==sha ||
-                  login==='github-actions[bot]' ||
-                  login===(pr.user?.login||'').toLowerCase())
+                  review.user?.type==='Bot' || login==='github-actions[bot]' ||
+                  login===(pr.user?.login||'').toLowerCase() || assignedMembers.includes(login))
                 continue;
               try {
                 const {data:perm}=await github.rest.repos.getCollaboratorPermissionLevel({
@@ -158,4 +156,4 @@ jobs:
             if (!independentReview)
               problems.push('Serve una review APPROVED di un membro Write non assegnato al task, sullo SHA corrente (TM o PM).');
             if (problems.length) { core.setFailed(problems.map(p=>'- '+p).join('\n')); return; }
-            core.notice('Gate superato: Tester, Revisore AI, review umana indipendente e SHA verificati. CI e CODEOWNERS restano obbligatori.');
+            core.notice('Gate superato: Tester, Revisore AI, review umana indipendente e SHA verificati. CI resta obbligatoria.');
