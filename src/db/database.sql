@@ -1,5 +1,11 @@
--- Memorizzare in Utente.password esclusivamente hash, mai password in chiaro.
--- Aggiornare Need.numeroVolontariAssegnati insieme alle candidature nella stessa transazione.
+-- Memorizzare in password esclusivamente hash, mai password in chiaro.
+-- Aggiornare need.numeroVolontariAssegnati insieme alle candidature nella stessa transazione.
+-- Cancellazione account:
+--   - pubblico amministratore: prima di cancellarlo, impostare a NULL il creatore delle emergenze;
+--     l'autore degli avvisi si ricava dall'emergenza associata;
+--   - volontario: il servizio annulla prima le candidature in attesa e in corso aggiornando
+--     la copertura dei Need, poi imposta a NULL emailVolontario nelle candidature storiche
+--     prima di cancellare l'account. Competenze e mezzi vengono eliminati.
 
 -- Ricrea lo schema eliminando prima i dati e le tabelle esistenti.
 DROP TABLE IF EXISTS avviso;
@@ -9,6 +15,8 @@ DROP TABLE IF EXISTS volontario_mezzo_posseduto;
 DROP TABLE IF EXISTS volontario_competenza_posseduta;
 DROP TABLE IF EXISTS need;
 DROP TABLE IF EXISTS emergenza;
+DROP TABLE IF EXISTS volontario;
+DROP TABLE IF EXISTS pubblico_amministratore;
 DROP TABLE IF EXISTS utente;
 DROP TABLE IF EXISTS categoria;
 DROP TABLE IF EXISTS ente_sottoscrittore;
@@ -17,9 +25,11 @@ CREATE TABLE ente_sottoscrittore (
     nome VARCHAR(45) NOT NULL,
     tipologia VARCHAR(45) NOT NULL,
     codiceLicenza VARCHAR(45) NOT NULL,
-    PRIMARY KEY (nome)
+    PRIMARY KEY (nome),
+    UNIQUE KEY uq_ente_codice_licenza (codiceLicenza)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Utente modella la superclasse; il CHECK impone una specializzazione obbligatoria ed esclusiva.
 CREATE TABLE utente (
     email VARCHAR(45) NOT NULL,
     nome VARCHAR(45) NOT NULL,
@@ -67,15 +77,16 @@ CREATE TABLE categoria (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE emergenza (
+    idEmergenza INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(45) NOT NULL,
     areaGeografica LONGTEXT NOT NULL,
     dataInizio DATE NOT NULL,
     dataChiusura DATE NULL,
     stato VARCHAR(45) NOT NULL,
     nomeCategoria VARCHAR(45) NOT NULL,
-    emailCreatore VARCHAR(45) NOT NULL,
+    emailCreatore VARCHAR(45) NULL,
     tipoCreatore VARCHAR(45) NOT NULL DEFAULT 'PUBBLICO_AMMINISTRATORE',
-    PRIMARY KEY (nome),
+    PRIMARY KEY (idEmergenza),
     KEY idx_emergenza_creatore (emailCreatore, tipoCreatore),
     CONSTRAINT chk_emergenza_tipo_creatore
         CHECK (tipoCreatore = 'PUBBLICO_AMMINISTRATORE'),
@@ -91,6 +102,7 @@ CREATE TABLE emergenza (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE need (
+    idNeed INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nome VARCHAR(45) NOT NULL,
     descrizione LONGTEXT NOT NULL,
     indirizzoIntervento VARCHAR(45) NOT NULL,
@@ -100,11 +112,16 @@ CREATE TABLE need (
     numeroVolontariRichiesti INT UNSIGNED NOT NULL,
     numeroVolontariAssegnati INT UNSIGNED NOT NULL DEFAULT 0,
     stato VARCHAR(45) NOT NULL,
-    nomeEmergenza VARCHAR(45) NOT NULL,
-    PRIMARY KEY (nome),
+    idEmergenza INT UNSIGNED NOT NULL,
+    PRIMARY KEY (idNeed),
+    KEY idx_need_emergenza (idEmergenza),
+    CONSTRAINT chk_need_volontari_richiesti
+        CHECK (numeroVolontariRichiesti > 0),
+    CONSTRAINT chk_need_volontari_assegnati
+        CHECK (numeroVolontariAssegnati <= numeroVolontariRichiesti),
     CONSTRAINT fk_need_emergenza
-        FOREIGN KEY (nomeEmergenza) REFERENCES emergenza (nome)
-        ON UPDATE CASCADE
+        FOREIGN KEY (idEmergenza) REFERENCES emergenza (idEmergenza)
+        ON UPDATE RESTRICT
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -114,12 +131,13 @@ CREATE TABLE candidatura (
     dataOraCheckIn DATETIME NULL,
     dataOraCheckOut DATETIME NULL,
     puntiOttenuti INT UNSIGNED NOT NULL DEFAULT 0,
-    emailVolontario VARCHAR(45) NOT NULL,
+    emailVolontario VARCHAR(45) NULL,
     tipoVolontario VARCHAR(45) NOT NULL DEFAULT 'VOLONTARIO',
-    nomeNeed VARCHAR(45) NOT NULL,
+    idNeed INT UNSIGNED NOT NULL,
     PRIMARY KEY (idCandidatura),
+    UNIQUE KEY uq_candidatura_volontario_need (emailVolontario, idNeed),
     KEY idx_candidatura_volontario (emailVolontario, tipoVolontario),
-    KEY idx_candidatura_need (nomeNeed),
+    KEY idx_candidatura_need (idNeed),
     CONSTRAINT chk_candidatura_tipo_volontario
         CHECK (tipoVolontario = 'VOLONTARIO'),
     CONSTRAINT fk_candidatura_volontario
@@ -128,29 +146,22 @@ CREATE TABLE candidatura (
         ON UPDATE RESTRICT
         ON DELETE RESTRICT,
     CONSTRAINT fk_candidatura_need
-        FOREIGN KEY (nomeNeed) REFERENCES need (nome)
-        ON UPDATE CASCADE
+        FOREIGN KEY (idNeed) REFERENCES need (idNeed)
+        ON UPDATE RESTRICT
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- L'autore dell'avviso si ricava dal pubblico amministratore che ha creato l'emergenza associata.
 CREATE TABLE avviso (
+    idAvviso INT UNSIGNED NOT NULL AUTO_INCREMENT,
     titolo VARCHAR(45) NOT NULL,
     testo LONGTEXT NOT NULL,
     dataPubblicazione DATETIME NOT NULL,
-    nomeEmergenza VARCHAR(45) NOT NULL,
-    emailCreatore VARCHAR(45) NOT NULL,
-    tipoCreatore VARCHAR(45) NOT NULL DEFAULT 'PUBBLICO_AMMINISTRATORE',
-    PRIMARY KEY (titolo),
-    KEY idx_avviso_creatore (emailCreatore, tipoCreatore),
-    CONSTRAINT chk_avviso_tipo_creatore
-        CHECK (tipoCreatore = 'PUBBLICO_AMMINISTRATORE'),
+    idEmergenza INT UNSIGNED NOT NULL,
+    PRIMARY KEY (idAvviso),
+    KEY idx_avviso_emergenza (idEmergenza),
     CONSTRAINT fk_avviso_emergenza
-        FOREIGN KEY (nomeEmergenza) REFERENCES emergenza (nome)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    CONSTRAINT fk_avviso_creatore
-        FOREIGN KEY (emailCreatore, tipoCreatore)
-        REFERENCES utente (email, tipoUtente)
+        FOREIGN KEY (idEmergenza) REFERENCES emergenza (idEmergenza)
         ON UPDATE RESTRICT
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -186,11 +197,11 @@ CREATE TABLE volontario_mezzo_posseduto (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE need_competenza_richiesta (
-    nomeNeed VARCHAR(45) NOT NULL,
+    idNeed INT UNSIGNED NOT NULL,
     competenza VARCHAR(30) NOT NULL,
-    PRIMARY KEY (nomeNeed, competenza),
+    PRIMARY KEY (idNeed, competenza),
     CONSTRAINT fk_competenza_need
-        FOREIGN KEY (nomeNeed) REFERENCES need (nome)
-        ON UPDATE CASCADE
+        FOREIGN KEY (idNeed) REFERENCES need (idNeed)
+        ON UPDATE RESTRICT
         ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
