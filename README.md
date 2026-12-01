@@ -305,4 +305,4 @@ Il punto di avvio Spring Boot è in `src/main/java/it/unisa/c16/raduna/RadunaApp
 ## Collaborazione
 
 La pipeline condivisa usa GitHub Copilot Student con i ruoli definiti in `.github/agents/`.
-La [guida operativa](docs/GUIDA_OPERATIVA_TM.md) descrive il piano versionato, l'approvazione del TM, la revisione immediata della Draft PR, i test avviati dalla Issue e la CI sul commit dei test. La verifica dei risultati, il merge e l'accettazione spettano al team secondo `AGENTS.md`.
+La [guida operativa](docs/GUIDA_OPERATIVA_TM.md) distingue sviluppo manuale e flusso automatizzato. Nel flusso automatizzato il TM approva il piano applicando `fase:implementazione` alla Issue; avvia il Tester con `fase:test` sulla Draft PR e il Revisore AI portandola Ready for review dopo i test. Le PR manuali non richiedono Issue o report AI; entrambe le modalita richiedono CI e review umana sul commit finale. La verifica dei risultati, il merge e l'accettazione spettano al team secondo `AGENTS.md`.

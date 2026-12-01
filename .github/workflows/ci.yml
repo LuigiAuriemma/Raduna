@@ -21,6 +21,11 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: git diff --check "origin/${BASE_REF}...HEAD"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regressioni governance e autorizzazioni
+        run: node --test .github/tests/governance.test.cjs
       - name: Sintassi YAML e collegamenti Markdown locali
         run: |
           set -euo pipefail
