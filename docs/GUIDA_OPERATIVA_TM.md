@@ -301,7 +301,7 @@ Dopo il merge:
 
 ## Cosa significa CODEOWNERS
 
-Il file [CODEOWNERS](../.github/CODEOWNERS) dice a GitHub quali persone o team devono essere aggiunti come owner/reviewer per i file modificati.
+Il file `.github/CODEOWNERS` dice a GitHub quali persone o team devono essere aggiunti come owner/reviewer per i file modificati.
 
 Non assegna permessi, non approva automaticamente e non permette il merge.
 
