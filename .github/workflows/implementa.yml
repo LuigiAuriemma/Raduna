@@ -54,25 +54,26 @@ jobs:
               core.setFailed('Il TM ha richiesto modifiche al piano: attendere una nuova versione e approvazione.');
               return;
             }
-            const approvals = comments.filter(c =>
-              assignedMembers.has((c.user?.login||'').toLowerCase()) &&
-              c.created_at > plan.created_at &&
-              /^AUTORIZZA PIANO:/m.test(c.body||'')
-            );
-            const approval = approvals.at(-1);
-            if (!approval) {
-              core.setFailed('Manca approvazione esplicita successiva al piano, firmata da un assegnatario.');
-              return;
+            const events=await github.paginate(github.rest.issues.listEvents,{
+              ...context.repo,issue_number:n,per_page:100
+            });
+            const phaseEvent=events.filter(e=>['labeled','unlabeled'].includes(e.event) &&
+              e.label?.name==='fase:implementazione').at(-1);
+            const authorizedLogin=(phaseEvent?.actor?.login||'').toLowerCase();
+            if (!issue.labels.some(l=>l.name==='fase:implementazione') ||
+                phaseEvent?.event!=='labeled' || !assignedMembers.has(authorizedLogin) ||
+                phaseEvent.created_at<=(plan.updated_at||plan.created_at) ||
+                authorizedLogin!==(context.actor||'').toLowerCase()) {
+              core.setFailed('Applicare fase:implementazione dopo il piano corrente tramite un assegnatario Write.'); return;
             }
-            const {data: approvalPerm} = await github.rest.repos.getCollaboratorPermissionLevel({
-              ...context.repo, username:approval.user.login
+            const {data:approvalPerm}=await github.rest.repos.getCollaboratorPermissionLevel({
+              ...context.repo,username:phaseEvent.actor.login
             });
             if (!['write','maintain','admin'].includes(approvalPerm.permission)) {
-              core.setFailed('L autorizzante non ha piu accesso Write.'); return;
+              core.setFailed('Autorizzante privo di Write.'); return;
             }
-            core.setOutput('approver_login',approval.user.login);
-            core.notice('Piano autorizzato da '+approval.user.login+
-              ': il lavoro e limitato alle aree applicative/documentali consentite.');
+            core.setOutput('approver_login',phaseEvent.actor.login);
+            core.notice('Piano autorizzato tramite fase:implementazione da '+phaseEvent.actor.login);
             const branches = await github.paginate(github.rest.pulls.list,{
               ...context.repo, state:'all', head: context.repo.owner+':agent/issue-'+n+'-implementazione',
               per_page:100
@@ -108,8 +109,8 @@ jobs:
           set -euo pipefail
           test -n "$COPILOT_GITHUB_TOKEN"
           {
-            echo 'Sei l Implementatore di NeighborCare. Segui AGENTS.md.'
-            echo 'AUTORIZZA PIANO: approva l ultimo piano. Il piano e la Issue delimitano le funzionalita richieste, non una lista di file.'
+            echo 'Sei l Implementatore di Raduna. Segui AGENTS.md.'
+            echo 'La label fase:implementazione applicata da un assegnatario autorizza il piano corrente. Il piano e la Issue delimitano le funzionalita richieste, non una lista di file.'
             echo 'Puoi creare o aggiornare i file necessari in src/*, README.md e documentazione ordinaria in docs/.'
             echo 'NON modificare .github/, AGENTS.md, .gitignore, modelli RAD/SDD, Test Frame, test applicativi, PDF, file .env, segreti, dipendenze non previste nel piano.'
             echo 'Per estendere i requisiti, la architettura o ambiti non previsti, fermati e richiedi una nuova pianificazione.'
@@ -147,7 +148,7 @@ jobs:
               *) echo "::error::File fuori dalle aree consentite: $file"; exit 1 ;;
             esac
             case "$file" in
-              docs/rad/*|docs/sdd/*|docs/test/*|docs/modelli/*|docs/agentic-workflow-iterazioni.md|*/src/test/*|*/tests/*|*.test.*|*.spec.*|*.pdf|*.lock.yml|*/.env|*/.env.*|*/node_modules/*|*/target/*|*/dist/*|*/build/*)
+              docs/rad/*|docs/sdd/*|docs/test/*|docs/modelli/*|docs/agentic-workflow-iterazioni.md|src/test/*|*/src/test/*|*/tests/*|*.test.*|*.spec.*|*.pdf|*.lock.yml|*/.env|*/.env.*|*/node_modules/*|*/target/*|*/dist/*|*/build/*)
                 echo "::error::File protetto, test o generato non modificabile: $file"; exit 1 ;;
             esac
           done < <(git diff --cached --name-only -z)
@@ -193,7 +194,7 @@ jobs:
               *) echo "::error::File fuori dalle aree consentite: $file"; exit 1 ;;
             esac
             case "$file" in
-              docs/rad/*|docs/sdd/*|docs/test/*|docs/modelli/*|docs/agentic-workflow-iterazioni.md|*/src/test/*|*/tests/*|*.test.*|*.spec.*|*.pdf|*.lock.yml|*/.env|*/.env.*|*/node_modules/*|*/target/*|*/dist/*|*/build/*)
+              docs/rad/*|docs/sdd/*|docs/test/*|docs/modelli/*|docs/agentic-workflow-iterazioni.md|src/test/*|*/src/test/*|*/tests/*|*.test.*|*.spec.*|*.pdf|*.lock.yml|*/.env|*/.env.*|*/node_modules/*|*/target/*|*/dist/*|*/build/*)
                 echo "::error::File protetto, test o generato non modificabile: $file"; exit 1 ;;
             esac
           done < <(git diff --cached --name-only -z)
@@ -205,7 +206,7 @@ jobs:
           ASSIGNED_TMS="$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq '[.assignees[].login | ascii_downcase] | sort | map("@" + .) | join(", ")')"
           APPROVER="${{ steps.guard.outputs.approver_login }}"
           test -n "$ASSIGNED_TMS" && test -n "$APPROVER"
-          { printf 'Closes #%s\nAutorizzante: @%s\nResponsabili assegnati: %s\n\n' "$ISSUE_NUMBER" "$APPROVER" "$ASSIGNED_TMS"; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/pr.md"
+          { printf 'Closes #%s\nAutorizzante: @%s\nResponsabili assegnati: %s\n\n' "$ISSUE_NUMBER" "$APPROVER" "$ASSIGNED_TMS"; cat "$RUNNER_TEMP/report.md"; printf '\n\n## Review umana\nIl TM richiede manualmente la review dalla sezione Reviewers a un utente Write diverso dall autore e dagli assegnatari. Dopo Tester e Revisore AI serve Approve sul commit finale. Per correzioni mantenere o riportare la PR in Draft e usare RICHIESTA CORREZIONE:.\n'; } > "$RUNNER_TEMP/pr.md"
           gh pr create --repo "$GITHUB_REPOSITORY" --base main \
             --head "agent/issue-${ISSUE_NUMBER}-implementazione" --draft \
             --title "[AGENTE] Issue #${ISSUE_NUMBER}" --body-file "$RUNNER_TEMP/pr.md"

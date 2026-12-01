@@ -1,4 +1,4 @@
-# Guida operativa per TM: dalla Issue al merge
+# Guida operativa per TM: sviluppo manuale e agenti
 
 Questa guida serve ai Team Member (TM) per completare un'attivita assegnata dai Project Manager (PM), dall'apertura o assegnazione della Issue fino al merge in `main`.
 
@@ -15,6 +15,18 @@ Decisioni umane necessarie:
 - accettazione finale del risultato.
 
 Non usare i commenti dell'AI come approvazioni personali.
+
+## Sviluppo manuale o interattivo
+
+Il TM lavora su un branch dedicato e apre una PR verso `main`. Issue, piano del Pianificatore, label di fase e report degli agenti non sono obbligatori. Questo vale anche per codice, script SQL e PDF. Restano obbligatori autorizzazione del task, vincoli di progetto, verifiche pertinenti, CI e review umana indipendente; le decisioni riservate ai PM non cambiano.
+
+Il gate identifica il flusso automatico dai branch riservati `agent/` o dall'autore bot della PR. Il corpo della PR e le label non possono trasformare una PR automatica in manuale. Non rinominare i branch automatici per aggirare i controlli.
+
+Per una PR manuale, l'autore deve avere accesso `Write`, `Maintain` o `Admin`. Il TM richiede la review a una persona diversa dall'autore con gli stessi permessi. Dopo le verifiche, il revisore usa **Files changed -> Review changes -> Approve -> Submit review** sul commit finale. Un commento con scritto "approvato" non sostituisce la review GitHub.
+
+Per uno script SQL, riportare anche la verifica pertinente su MySQL o dichiararla non eseguita: la CI Java non certifica automaticamente l'esecuzione dello script.
+
+Le sezioni 1-7 seguenti descrivono il flusso automatizzato. Le regole di review, CI e merge si applicano anche al lavoro manuale.
 
 ## 1. Ricezione della Issue
 
@@ -69,16 +81,9 @@ Leggere il piano con attenzione. Verificare almeno:
 - dipendenze o decisioni mancante;
 - nessun riferimento RAD/SDD inventato.
 
-Se il piano va bene:
+Se il piano va bene, un assegnatario con accesso `Write`, `Maintain` o `Admin` applica alla Issue la label `fase:implementazione`. Questa azione approva il piano corrente e avvia l'Implementatore: non serve un commento di approvazione separato.
 
-1. applicare alla Issue la label `fase:implementazione`;
-2. aggiungere il commento esplicito:
-
-```text
-AUTORIZZA PIANO: approvo il piano proposto.
-```
-
-Il commento deve essere scritto da un assegnatario della Issue con accesso `Write`.
+Il workflow verifica l'autore e la data dell'evento GitHub di applicazione della label, successivo alla pubblicazione o modifica del piano. Se il piano cambia, rimuovere la label e riapplicarla dopo la nuova verifica. Lasciarla applicata non approva automaticamente un nuovo piano.
 
 Se il piano va corretto:
 
@@ -144,9 +149,12 @@ Il commento deve essere inviato sulla PR, non sulla Issue.
 
 L'autore della richiesta deve essere:
 
-- un assegnatario della Issue; oppure
-- un revisore autorizzato con accesso `Write`;
-- diverso dai vincoli di review indipendente, se applicati.
+- un assegnatario della Issue con accesso `Write`, `Maintain` o `Admin`; oppure
+- un revisore con gli stessi permessi, richiesto individualmente nella sezione **Reviewers** della PR oppure autore di una review `Request changes`.
+
+Il TM richiede manualmente la review: non si presume alcuna assegnazione automatica. Se il revisore non risulta autorizzato, richiedere la sua review e pubblicare un nuovo commento `RICHIESTA CORREZIONE:`. Una semplice menzione `@utente` non equivale a una richiesta di review.
+
+Se la PR e gia Ready for review, riportarla in **Draft** prima di chiedere la correzione; dopo il nuovo commit ripetere Tester, Revisore AI e review umana sullo SHA aggiornato.
 
 Il workflow **Correzione AI** puo modificare soltanto aree applicative/documentali consentite e non puo modificare test o dipendenze non approvate.
 
@@ -228,13 +236,13 @@ Il verdetto del Revisore AI è informativo:
 
 ## 8. Review umana indipendente
 
+Il TM seleziona manualmente nella sezione **Reviewers** della PR una persona con accesso `Write`, `Maintain` o `Admin`, diversa dall'autore e dagli assegnatari del task. La richiesta puo essere effettuata gia sulla Draft PR per raccogliere le correzioni.
+
+Dopo Tester e Revisore AI, il revisore esamina il commit finale e invia la review. La richiesta di review da sola non supera il gate.
+
 La revisione umana non e un semplice commento.
 
-Aprire la PR e cliccare:
-
-```text
-Submit review
-```
+Aprire **Files changed -> Review changes**, scegliere il tipo di review e confermare con **Submit review**. Un commento sotto il report AI non costituisce approvazione.
 
 Scegliere:
 
@@ -242,7 +250,7 @@ Scegliere:
 - `Request changes`, se serve una correzione;
 - `Comment`, se si vuole solo discutere senza approvare.
 
-La review deve essere:
+Nel flusso automatizzato la review deve essere:
 
 - sullo SHA finale;
 - diversa dall'autore della PR;
@@ -253,9 +261,9 @@ Un nuovo commit sulla PR invalida o rende non sufficiente una review relativa al
 
 ## 9. Governance-gate
 
-Il check **governance-gate** viene avviato quando viene inviata o rimossa una review.
+Il check **governance-gate** viene avviato quando viene inviata o rimossa una review e quando la PR viene aperta, aggiornata, riaperta o cambia stato Draft. Il commit finale deve avere una review positiva; dopo i report degli agenti inviare la review finale per rivalutare il gate.
 
-Verifica:
+Per tutte le PR verifica autore e review secondo la modalita effettiva, oltre ai vincoli comuni. Per le PR automatizzate richiede anche Issue, assegnatari e report degli agenti:
 
 - PR aperta e non Draft;
 - destinazione `main`;
@@ -268,7 +276,7 @@ Verifica:
 - report Revisore AI sullo SHA;
 - run Revisore riuscita sullo SHA;
 - review umana indipendente valida;
-- CI e CODEOWNERS soddisfatti dalle protezioni della repository.
+La CI e richiesta separatamente dalle protezioni del branch; il governance-gate non ne certifica l?esito.
 
 Non fare merge mentre il gate e rosso o mentre un required check e in corso.
 
@@ -299,23 +307,6 @@ Dopo il merge:
 - registrare l'accettazione del deliverable;
 - non dichiarare completato il lavoro prima della verifica umana finale.
 
-## Cosa significa CODEOWNERS
-
-Il file `.github/CODEOWNERS` dice a GitHub quali persone o team devono essere aggiunti come owner/reviewer per i file modificati.
-
-Non assegna permessi, non approva automaticamente e non permette il merge.
-
-Esempio:
-
-- modifica sotto `docs/` -> richiede reviewer dei team indicati;
-- modifica sotto `.github/` -> richiede reviewer di governance;
-- modifica di README o codice -> segue i proprietari configurati.
-
-I team devono esistere in GitHub e avere accesso almeno `Write`.
-
-Un review richiesto da CODEOWNERS vale per la protezione della PR solo se la persona effettivamente approva. Non equivale al Revisore AI ne al governance-gate.
-
-Nel repository attuale sono referenziati team pensati per il progetto `NeighborCare`; prima del collaudo Raduna devono esistere realmente su GitHub e avere i membri corretti.
 
 ## Comandi rapidi Windows
 
@@ -340,8 +331,8 @@ Non usare questi comandi per fare push diretto su `main`.
 6. Usare `Approve` senza essere revisore indipendente.
 7. Mergeare quando il required check e rosso, in corso o assente.
 8. Modificare POM, `.github/`, segreti o test fuori ambito.
-9. Confondere CODEOWNERS, revisore AI, review umana e governance-gate.
+9. Confondere revisore AI, review umana e governance-gate.
 
 **Assunzioni e riferimenti da completare**
 
-Questa guida descrive i workflow effettivamente presenti nel repository. Richiede gli eventuali team CODEOWNERS reali, permessi GitHub `Write`, nome esatto delle Issue, matrici e collegamenti YouTrack/Drive esterni gestiti dai PM/TM. Nessun requisito RAD/SDD/UC ufficiale e stato individuato nei file disponibili.
+Questa guida descrive i workflow effettivamente presenti nel repository. Richiede permessi GitHub `Write`, nome esatto delle Issue, matrici e collegamenti YouTrack/Drive esterni gestiti dai PM/TM. Nessun requisito RAD/SDD/UC ufficiale e stato individuato nei file disponibili.

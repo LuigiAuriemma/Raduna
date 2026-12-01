@@ -1,33 +1,31 @@
-## Issue collegata
+## Obiettivo e riferimenti
 
-<!-- Closes #numero se il task è concluso; altrimenti Refs #numero. -->
-Issue e UC/requisiti:
-Piano e autorizzazione del piano da un responsabile assegnato:
+<!-- Descrivi il task autorizzato e i requisiti disponibili. Collega una Issue se presente; non inventare ID o documenti. -->
 
 ## Modifiche effettuate
 
-<!-- Descrivi il risultato e i file interessati. -->
+<!-- Comportamento ottenuto e file principali. -->
 
-## Modelli consultati
+## Verifiche
 
-<!-- File/link, versione e approvazione di RAD, SDD, diagrammi e Test Frame pertinenti. -->
+<!-- Comandi, esiti ed evidenze reali; verifiche non eseguite e motivo. Per SQL indicare il collaudo su MySQL. -->
 
-## Test eseguiti
+## Modelli, assunzioni e decisioni
 
-<!-- Comandi reali, Test Frame coperti, esiti ed evidenze; controlli non eseguiti e motivo. -->
+<!-- Fonti effettivamente consultate, lacune documentali, scostamenti autorizzati e decisioni PM necessarie. -->
 
-## Eventuali deviazioni
+## Flusso automatizzato (solo PR degli agenti)
 
-<!-- Scostamenti dal piano, nuove dipendenze o modifiche ai modelli e relative approvazioni; oppure Nessuna. -->
-Tentativi falliti sullo stesso problema e interventi umani:
+<!-- I workflow compilano Closes #numero, Autorizzante e Responsabili assegnati. L'approvazione del piano deriva dalla label fase:implementazione applicata alla Issue dal TM assegnato dopo il piano. I metadati non autorizzano da soli il lavoro. Per PR manuali questa sezione e N/A. -->
 
-## Checklist di review
+## Review umana
 
-- [ ] Issue e artefatti pertinenti collegati; piano autorizzato da un responsabile assegnato prima delle modifiche.
-- [ ] Modifiche coerenti con requisiti e modelli approvati, nell'ambito del piano e delle aree consentite.
-- [ ] Test derivati dalla specifica; copertura dei Test Frame ed esiti effettivi riportati.
-- [ ] Modelli interessati aggiornati nella stessa PR; deviazioni e nuove dipendenze approvate.
-- [ ] Nessun segreto/dato personale aggiunto e nessun test alterato per ottenere verde.
-- [ ] responsabili assegnati capace di spiegare il risultato; review indipendente di un utente Write non assegnato (PM o TM).
+<!-- Il TM richiede manualmente un revisore Write diverso dall'autore (e dagli assegnatari nel flusso automatizzato). Dopo le verifiche serve Files changed -> Review changes -> Approve -> Submit review sul commit finale. Un commento "approvato" non vale come review. Per Correzione AI riportare la PR in Draft e usare RICHIESTA CORREZIONE:. -->
 
-<!-- Per task documentali, motivare UC/test applicativi N/A. L’ultima casella si completa dopo la review. -->
+- [ ] Modifiche entro il task autorizzato e coerenti con i vincoli del progetto.
+- [ ] Verifiche pertinenti documentate, senza dichiarare superati controlli non eseguiti.
+- [ ] Nessun segreto o dato personale aggiunto; nessun test indebolito.
+- [ ] CI e Checkstyle superati prima dell'integrazione.
+- [ ] Review umana indipendente APPROVED sul commit finale.
+
+<!-- Le ultime caselle si completano soltanto dopo le verifiche e la review. Merge e accettazione restano umani. -->
