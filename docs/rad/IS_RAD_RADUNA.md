@@ -1,8 +1,8 @@
 
 
-# **_RADUNA REQUIREMENTS ANALYSIS DOCUMENT_** 
+# **_RADUNA REQUIREMENTS ANALYSIS DOCUMENT_**
 
-**Revision History** 
+**Revision History**
 
 |**Data**<br>27/10/2026|**Versione**<br>0.1|**Descrizione**<br>Prima stesura dei<br>requisiti funzionali<br>e non funzionali|**Autori**<br>CA, EM, GDC|
 |---|---|---|---|
@@ -17,7 +17,7 @@
 
 
 
-3 
+3
 
 |||dell’ultimo UCD.<br>Creazione<br>UC_GPR_2<br>Creazione<br>UC_GN_5||
 |---|---|---|---|
@@ -30,7 +30,7 @@
 
 
 
-4 
+4
 
 |||SCD_GN_1 e Path<br>navigazionale<br>NP_GPR_2||
 |---|---|---|---|
@@ -42,7 +42,7 @@
 
 
 
-5 
+5
 
 |||requisiti funzionali<br>e non funzionali.<br>Modifica<br>RF_GPA_7 da<br>Assegnazione<br>volontari need a<br>accettazione<br>candidatura<br>volontario.<br>Rimozione del<br>requisito<br>funzionale RF_<br>GPA_11 e modifica<br>SD_GN_3.||
 |---|---|---|---|
@@ -51,9 +51,9 @@
 
 
 
-6 
+6
 
-## **Team Members** 
+## **Team Members**
 
 |**Nome**|**Ruolo**|**Acronimo**|**Contatti**|
 |---|---|---|---|
@@ -66,227 +66,227 @@
 
 
 
-7 
+7
 
-## **Sommario** 
+## **Sommario**
 
-<u>Revision History Team Members</u> 
+<u>Revision History Team Members</u>
 
-###### <u>Sommario</u> 
+###### <u>Sommario</u>
 
-<u>1 - Introduzione</u> 
+<u>1 - Introduzione</u>
 
-- <u>1.1 Obiettivo del sistema</u> 
+- <u>1.1 Obiettivo del sistema</u>
 
-- <u>1.2 Ambito del sistema</u> 
+- <u>1.2 Ambito del sistema</u>
 
-<u>1.3 Obiettivi e criteri di successo</u> 
+<u>1.3 Obiettivi e criteri di successo</u>
 
-<u>1.4 Definizioni, acronimi e abbreviazioni</u> 
+<u>1.4 Definizioni, acronimi e abbreviazioni</u>
 
-<u>1.5 Riferimenti</u> 
+<u>1.5 Riferimenti</u>
 
-<u>1.6 Organizzazione del documento</u> 
+<u>1.6 Organizzazione del documento</u>
 
-- <u>2 - Sistema corrente</u> 
+- <u>2 - Sistema corrente</u>
 
-<u>3 - Sistema Proposto</u> 
+<u>3 - Sistema Proposto</u>
 
-<u>3.1 - Sintesi della sezione</u> 
+<u>3.1 - Sintesi della sezione</u>
 
-<u>3.2 - Requisiti Funzionali</u> 
+<u>3.2 - Requisiti Funzionali</u>
 
-<u>3.2.1 - Attori del Sistema</u> 
+<u>3.2.1 - Attori del Sistema</u>
 
-<u>3.2.2 - RF_GN: Gestione Need</u> 
+<u>3.2.2 - RF_GN: Gestione Need</u>
 
-<u>3.2.3 - RF_GPR: Gestione Profili</u> 
+<u>3.2.3 - RF_GPR: Gestione Profili</u>
 
-<u>3.2.4 - RF_GPA: Gestione Partecipazione e Assegnazioni</u> 
+<u>3.2.4 - RF_GPA: Gestione Partecipazione e Assegnazioni</u>
 
-<u>3.2.5 – RF_GEM: Gestione Emergenze e Monitoraggio</u> 
+<u>3.2.5 – RF_GEM: Gestione Emergenze e Monitoraggio</u>
 
-<u>3.2.6 – RF_GSI: Gestione Supporto Informativo</u> 
+<u>3.2.6 – RF_GSI: Gestione Supporto Informativo</u>
 
-<u>3.2.7 - RF_GS: Gestione scoreboard</u> 
+<u>3.2.7 - RF_GS: Gestione scoreboard</u>
 
-<u>3.3 - Requisiti Non Funzionali</u> 
+<u>3.3 - Requisiti Non Funzionali</u>
 
-<u>3.3.1 - Usabilità</u> 
+<u>3.3.1 - Usabilità</u>
 
-<u>3.3.2 - Affidabilità</u> 
+<u>3.3.2 - Affidabilità</u>
 
-<u>3.3.3 - Prestazioni</u> 
+<u>3.3.3 - Prestazioni</u>
 
-<u>3.3.4 - Supportabilità</u> 
+<u>3.3.4 - Supportabilità</u>
 
-<u>3.3.5 - Legali</u> 
+<u>3.3.5 - Legali</u>
 
-<u>3.3.6 - Implementazione</u> 
+<u>3.3.6 - Implementazione</u>
 
-<u>3.4 - Modello del sistema</u> 
+<u>3.4 - Modello del sistema</u>
 
-<u>3.4.1 - Scenari</u> 
+<u>3.4.1 - Scenari</u>
 
-<u>3.4.1.1 - SC_GN_1: Filtraggio Need per Categoria e Distanza 3.4.1.2 - SC_GN_3: Pubblicazione Need 3.4.1.3 - SC_GN_5: Modifica Need 3.4.1.4 - SC_GN_6: Chiusura Need</u> 
+<u>3.4.1.1 - SC_GN_1: Filtraggio Need per Categoria e Distanza 3.4.1.2 - SC_GN_3: Pubblicazione Need 3.4.1.3 - SC_GN_5: Modifica Need 3.4.1.4 - SC_GN_6: Chiusura Need</u>
 
-8 
+8
 
-<u>3.4.1.5 - SC_GPR_2: Login Volontario</u> 
+<u>3.4.1.5 - SC_GPR_2: Login Volontario</u>
 
-<u>3.4.1.6 - SC_GPR_4: Modifica Profilo Volontario</u> 
+<u>3.4.1.6 - SC_GPR_4: Modifica Profilo Volontario</u>
 
-<u>3.4.1.7 - SC_GPR_6: Visualizzazione Area Personale Volontario</u> 
+<u>3.4.1.7 - SC_GPR_6: Visualizzazione Area Personale Volontario</u>
 
-<u>3.4.1.8 - SC_GPA_1: Candidatura Need</u> 
+<u>3.4.1.8 - SC_GPA_1: Candidatura Need</u>
 
-<u>3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico 3.4.1.10 - SC_GPA_5: Annullamento partecipazione ad un need 3.4.1.11 - SC_GPA_7: Accettazione candidatura volontario 3.4.1.12 - SC_GS_2: Filtraggio scoreboard per categoria</u> 
+<u>3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico 3.4.1.10 - SC_GPA_5: Annullamento partecipazione ad un need 3.4.1.11 - SC_GPA_7: Accettazione candidatura volontario 3.4.1.12 - SC_GS_2: Filtraggio scoreboard per categoria</u>
 
-<u>3.4.2 - Modello dei casi d’uso</u> 
+<u>3.4.2 - Modello dei casi d’uso</u>
 
-<u>3.4.2.1 - UCDs</u> 
+<u>3.4.2.1 - UCDs</u>
 
-<u>3.4.2.1.1 - UCD_GN</u> 
+<u>3.4.2.1.1 - UCD_GN</u>
 
-<u>3.4.2.1.2 - UCD_GPR</u> 
+<u>3.4.2.1.2 - UCD_GPR</u>
 
-<u>3.4.2.1.3 - UCD_GPA</u> 
+<u>3.4.2.1.3 - UCD_GPA</u>
 
-<u>3.4.2.1.5 - UCD_GSI</u> 
+<u>3.4.2.1.5 - UCD_GSI</u>
 
-<u>3.4.2.1.6 - UCD_GS</u> 
+<u>3.4.2.1.6 - UCD_GS</u>
 
-<u>3.4.2.1 - UC_GS_2 Filtraggio Scoreboard per categoria</u> 
+<u>3.4.2.1 - UC_GS_2 Filtraggio Scoreboard per categoria</u>
 
-<u>3.4.2.2 - UC_GN_1 Filtraggio Need Per Categoria e Distanza</u> 
+<u>3.4.2.2 - UC_GN_1 Filtraggio Need Per Categoria e Distanza</u>
 
-<u>3.4.2.3 - UC_GN_3 Pubblicazione need</u> 
+<u>3.4.2.3 - UC_GN_3 Pubblicazione need</u>
 
-<u>3.4.2.4 - UC_GN_5 Modifica Need</u> 
+<u>3.4.2.4 - UC_GN_5 Modifica Need</u>
 
-<u>3.4.2.5 - UC_GN_6 Chiusura Need</u> 
+<u>3.4.2.5 - UC_GN_6 Chiusura Need</u>
 
-<u>3.4.2.6 - UC_GPR_2 Login Volontario</u> 
+<u>3.4.2.6 - UC_GPR_2 Login Volontario</u>
 
-<u>3.4.2.7 - UC_GPA_1 Candidatura Need</u> 
+<u>3.4.2.7 - UC_GPA_1 Candidatura Need</u>
 
-<u>3.4.3 - Modello ad Oggetti</u> 
+<u>3.4.3 - Modello ad Oggetti</u>
 
-<u>3.4.3.1 - Tabelle degli Oggetti</u> 
+<u>3.4.3.1 - Tabelle degli Oggetti</u>
 
-<u>3.4.3.1.1 - OM_GPA Gestione Partecipazione e assegnazioni</u> 
+<u>3.4.3.1.1 - OM_GPA Gestione Partecipazione e assegnazioni</u>
 
-<u>3.4.3.1.2 - OM_GS Gestione ScoreBoard</u> 
+<u>3.4.3.1.2 - OM_GS Gestione ScoreBoard</u>
 
-<u>3.4.3.1.3 - OM_GN Gestione Need</u> 
+<u>3.4.3.1.3 - OM_GN Gestione Need</u>
 
-<u>3.4.3.1.4 - OM_GEM Gestione Emergenze e Monitoraggio</u> 
+<u>3.4.3.1.4 - OM_GEM Gestione Emergenze e Monitoraggio</u>
 
-<u>3.4.3.1.5 - OM_GSI Gestione Servizi Informativi</u> 
+<u>3.4.3.1.5 - OM_GSI Gestione Servizi Informativi</u>
 
-<u>3.4.3.1.6 - OM_GPR Gestione Profili</u> 
+<u>3.4.3.1.6 - OM_GPR Gestione Profili</u>
 
-<u>3.4.4 - Modello Dinamico</u> 
+<u>3.4.4 - Modello Dinamico</u>
 
-<u>3.4.4.1. - Activity Diagram</u> 
+<u>3.4.4.1. - Activity Diagram</u>
 
-<u>3.4.4.1.1 - AD_GS_2 Filtraggio ScoreBoard</u> 
+<u>3.4.4.1.1 - AD_GS_2 Filtraggio ScoreBoard</u>
 
-<u>3.4.4.2. - Sequence Diagram</u> 
+<u>3.4.4.2. - Sequence Diagram</u>
 
-<u>3.4.4.2.1 - SD_GS_2 Filtraggio ScoreBoard</u> 
+<u>3.4.4.2.1 - SD_GS_2 Filtraggio ScoreBoard</u>
 
-<u>3.4.4.2.2 - SD_GN_3 - Pubblicazione Need</u> 
+<u>3.4.4.2.2 - SD_GN_3 - Pubblicazione Need</u>
 
-<u>3.4.4.2.3 -SD_GPA_1-Candidatura need</u> 
+<u>3.4.4.2.3 -SD_GPA_1-Candidatura need</u>
 
-<u>3.4.4.3. - Statechart diagram</u> 
+<u>3.4.4.3. - Statechart diagram</u>
 
-<u>3.4.4.3.1 - SCD_GN_1: Need</u> 
+<u>3.4.4.3.1 - SCD_GN_1: Need</u>
 
-<u>3.4.4.3.2 - SCD_GPA_1: Candidatura</u> 
+<u>3.4.4.3.2 - SCD_GPA_1: Candidatura</u>
 
-<u>3.4.5. - Interfaccia Utente 3.4.5.1 - Path Navigazionali</u> 
+<u>3.4.5. - Interfaccia Utente 3.4.5.1 - Path Navigazionali</u>
 
-9 
+9
 
-<u>3.4.5.1.1 - NP_GPR_1 Volontario 3.4.5.1.2 - NP_GPR_2 Pubblico Amministratore</u> 
+<u>3.4.5.1.1 - NP_GPR_1 Volontario 3.4.5.1.2 - NP_GPR_2 Pubblico Amministratore</u>
 
-<u>3.4.5.2 - Mock up</u> 
+<u>3.4.5.2 - Mock up</u>
 
-<u>4 - Glossario</u> 
+<u>4 - Glossario</u>
 
-### **1 - Introduzione** 
+### **1 - Introduzione**
 
-#### 1.1 Obiettivo del sistema 
+#### 1.1 Obiettivo del sistema
 
-Raduna è una piattaforma progettata per coordinare in modo tempestivo, ordinato e sicuro i cittadini volontari e i mezzi a loro disposizione durante calamità naturali ed emergenze ambientali. 
+Raduna è una piattaforma progettata per coordinare in modo tempestivo, ordinato e sicuro i cittadini volontari e i mezzi a loro disposizione durante calamità naturali ed emergenze ambientali.
 
-L’obiettivo del sistema è colmare il divario comunicativo e logistico tra gli enti preposti alla gestione delle emergenze (Comuni, Protezione Civile ed enti del terzo settore) e i cittadini che si mobilitano spontaneamente per prestare aiuto, offrendo un portale accessibile che fornisce informazioni chiare e aggiornate sulle criticità in corso e indirizza i volontari dove il loro aiuto è realmente necessario. Il sistema permette di organizzare la mobilitazione dei volontari in modo strutturato, prevenendo disorganizzazione e intralci ai soccorsi ufficiali. 
+L’obiettivo del sistema è colmare il divario comunicativo e logistico tra gli enti preposti alla gestione delle emergenze (Comuni, Protezione Civile ed enti del terzo settore) e i cittadini che si mobilitano spontaneamente per prestare aiuto, offrendo un portale accessibile che fornisce informazioni chiare e aggiornate sulle criticità in corso e indirizza i volontari dove il loro aiuto è realmente necessario. Il sistema permette di organizzare la mobilitazione dei volontari in modo strutturato, prevenendo disorganizzazione e intralci ai soccorsi ufficiali.
 
-Il sistema permette agli enti sottoscrittori, tramite i Pubblici Amministratori, di pubblicare richieste di intervento sul territorio, denominate "Need", associate a un'emergenza in corso e corredate di informazioni come competenze richieste, numero di volontari, attrezzature necessarie e luogo dell'intervento. 
+Il sistema permette agli enti sottoscrittori, tramite i Pubblici Amministratori, di pubblicare richieste di intervento sul territorio, denominate "Need", associate a un'emergenza in corso e corredate di informazioni come competenze richieste, numero di volontari, attrezzature necessarie e luogo dell'intervento.
 
-I pubblici amministratori valutano e accettano le candidature ricevute dai volontari idonei assegnandoli ai Need, monitorano in tempo reale le risorse impegnate sul campo, chiudono i singoli Need e gestiscono la valutazione finale e la chiusura dell'emergenza. 
+I pubblici amministratori valutano e accettano le candidature ricevute dai volontari idonei assegnandoli ai Need, monitorano in tempo reale le risorse impegnate sul campo, chiudono i singoli Need e gestiscono la valutazione finale e la chiusura dell'emergenza.
 
-I volontari possono registrarsi gratuitamente indicando le proprie competenze e i mezzi posseduti, consultare e filtrare i Need aperti, candidarsi ed effettuare il check-in sul luogo dell’intervento. Per i Need ancora scoperti, il sistema consente ai pubblici amministratori di inviare solleciti mirati ai volontari con competenze compatibili. I volontari sono inoltre supportati da un Chatbot AI advisor, che fornisce indicazioni sulle dotazioni e sui comportamenti da adottare, e dagli avvisi pubblicati dai pubblici amministratori. Infine, la piattaforma valorizza il contributo dei volontari attraverso una classifica (Scoreboard) basata sui punti ottenuti per i Need completati. 
+I volontari possono registrarsi gratuitamente indicando le proprie competenze e i mezzi posseduti, consultare e filtrare i Need aperti, candidarsi ed effettuare il check-in sul luogo dell’intervento. Per i Need ancora scoperti, il sistema consente ai pubblici amministratori di inviare solleciti mirati ai volontari con competenze compatibili. I volontari sono inoltre supportati da un Chatbot AI advisor, che fornisce indicazioni sulle dotazioni e sui comportamenti da adottare, e dagli avvisi pubblicati dai pubblici amministratori. Infine, la piattaforma valorizza il contributo dei volontari attraverso una classifica (Scoreboard) basata sui punti ottenuti per i Need completati.
 
-La piattaforma deve garantire il supporto di: 
+La piattaforma deve garantire il supporto di:
 
-###### **o Gestione Need (GN)** 
+###### **o Gestione Need (GN)**
 
-###### **o Gestione Profili (GPR)** 
+###### **o Gestione Profili (GPR)**
 
-10 
+10
 
-###### **o Gestione Partecipazione e Assegnazioni (GPA) o Gestione Scoreboard (GS) o Gestione Emergenze e Monitoraggio (GEM) o Gestione Supporto Informativo (GSI)** 
+###### **o Gestione Partecipazione e Assegnazioni (GPA) o Gestione Scoreboard (GS) o Gestione Emergenze e Monitoraggio (GEM) o Gestione Supporto Informativo (GSI)**
 
-Nel complesso, la piattaforma si propone di snellire le procedure di intervento e di rafforzare la reattività degli enti sul territorio, contribuendo alla sicurezza dei volontari: li indirizza esclusivamente dove la loro presenza è richiesta e fornisce indicazioni su dotazioni e comportamenti sicuri. 
+Nel complesso, la piattaforma si propone di snellire le procedure di intervento e di rafforzare la reattività degli enti sul territorio, contribuendo alla sicurezza dei volontari: li indirizza esclusivamente dove la loro presenza è richiesta e fornisce indicazioni su dotazioni e comportamenti sicuri.
 
-#### 1.2 Ambito del sistema 
+#### 1.2 Ambito del sistema
 
-Raduna mira a semplificare l'esperienza di coordinamento e di cooperazione durante le calamità naturali e le emergenze ambientali, promuovendo una maggiore connessione e sinergia tra gli enti preposti alla gestione delle emergenze e i cittadini che desiderano prestare aiuto. 
+Raduna mira a semplificare l'esperienza di coordinamento e di cooperazione durante le calamità naturali e le emergenze ambientali, promuovendo una maggiore connessione e sinergia tra gli enti preposti alla gestione delle emergenze e i cittadini che desiderano prestare aiuto.
 
-La piattaforma permette ai pubblici amministratori appartenenti a un ente di gestire le emergenze in corso sul proprio territorio, pubblicando Need dettagliati e monitorando in tempo reale le risorse impegnate sul campo. Attraverso il portale, i volontari registrati possono prendere visione delle emergenze attive, consultare i dettagli dei Need, verificare le mansioni richieste e candidarsi, così da essere impiegati in base alle proprie effettive capacità. 
+La piattaforma permette ai pubblici amministratori appartenenti a un ente di gestire le emergenze in corso sul proprio territorio, pubblicando Need dettagliati e monitorando in tempo reale le risorse impegnate sul campo. Attraverso il portale, i volontari registrati possono prendere visione delle emergenze attive, consultare i dettagli dei Need, verificare le mansioni richieste e candidarsi, così da essere impiegati in base alle proprie effettive capacità.
 
-Inoltre, Raduna integra un sistema di notifica che informa i volontari sull’esito delle candidature e sugli incarichi assegnati, e che invia solleciti mirati ai volontari con competenze compatibili e disponibili nell’area interessata quando un need non ha ancora raggiunto il numero di volontari richiesto. 
+Inoltre, Raduna integra un sistema di notifica che informa i volontari sull’esito delle candidature e sugli incarichi assegnati, e che invia solleciti mirati ai volontari con competenze compatibili e disponibili nell’area interessata quando un need non ha ancora raggiunto il numero di volontari richiesto.
 
-Nel dettaglio, le funzionalità sono: 
+Nel dettaglio, le funzionalità sono:
 
-- Consentire ai pubblici amministratori dei vari enti (Comuni, Protezione Civile ed enti del terzo settore) di registrarsi inserendo il codice della licenza sottoscritta, accedere alla piattaforma, creare le emergenze e definire le relative richieste di intervento (“Need”), corredandole di luogo dell’intervento, descrizione, livello di gravità, numero di volontari necessari, profili e competenze richieste, mezzi e attrezzature necessari. 
+- Consentire ai pubblici amministratori dei vari enti (Comuni, Protezione Civile ed enti del terzo settore) di registrarsi inserendo il codice della licenza sottoscritta, accedere alla piattaforma, creare le emergenze e definire le relative richieste di intervento (“Need”), corredandole di luogo dell’intervento, descrizione, livello di gravità, numero di volontari necessari, profili e competenze richieste, mezzi e attrezzature necessari.
 
-- Consentire ai volontari di registrarsi gratuitamente creando un profilo dettagliato, comprensivo di dati anagrafici, contatti di emergenza, raggio di disponibilità, competenze e mezzi posseduti. 
+- Consentire ai volontari di registrarsi gratuitamente creando un profilo dettagliato, comprensivo di dati anagrafici, contatti di emergenza, raggio di disponibilità, competenze e mezzi posseduti.
 
-- Consentire ai volontari di consultare e filtrare i Need aperti e di candidarsi a quelli di loro interesse. 
+- Consentire ai volontari di consultare e filtrare i Need aperti e di candidarsi a quelli di loro interesse.
 
-- Consentire ai pubblici amministratori di visualizzare le candidature ricevute e accettare i volontari idonei per ciascun Need accettandone la candidatura e assegnandoli così al Need. 
+- Consentire ai pubblici amministratori di visualizzare le candidature ricevute e accettare i volontari idonei per ciascun Need accettandone la candidatura e assegnandoli così al Need.
 
-11 
+11
 
-- Con l’invio della candidatura il volontario dichiara la propria disponibilità a svolgere l’incarico: l’accettazione della candidatura da parte del pubblico amministratore costituisce quindi l’assegnazione dell’incarico, senza un’ulteriore conferma da parte del volontario, che può comunque annullare la propria partecipazione. 
+- Con l’invio della candidatura il volontario dichiara la propria disponibilità a svolgere l’incarico: l’accettazione della candidatura da parte del pubblico amministratore costituisce quindi l’assegnazione dell’incarico, senza un’ulteriore conferma da parte del volontario, che può comunque annullare la propria partecipazione.
 
-- Gestire l'assegnazione dell'incarico notificandola al volontario e consentire ai pubblici amministratori di inviare solleciti mirati ai volontari idonei per i Need ancora scoperti. 
+- Gestire l'assegnazione dell'incarico notificandola al volontario e consentire ai pubblici amministratori di inviare solleciti mirati ai volontari idonei per i Need ancora scoperti.
 
-- Supportare la procedura di check-in presso il luogo dell’intervento, registrando la presenza effettiva del volontario, e la procedura di check-out al termine della sua attività. 
+- Supportare la procedura di check-in presso il luogo dell’intervento, registrando la presenza effettiva del volontario, e la procedura di check-out al termine della sua attività.
 
-- Fornire ai pubblici amministratori strumenti di monitoraggio in tempo reale delle risorse impegnate sul campo e consentire la chiusura dei Need, la valutazione finale e la chiusura dell’emergenza. 
+- Fornire ai pubblici amministratori strumenti di monitoraggio in tempo reale delle risorse impegnate sul campo e consentire la chiusura dei Need, la valutazione finale e la chiusura dell’emergenza.
 
-- Consentire agli enti (tramite i pubblici amministratori) di pubblicare avvisi sull’evoluzione delle emergenze in corso, consultabili dai volontari. 
+- Consentire agli enti (tramite i pubblici amministratori) di pubblicare avvisi sull’evoluzione delle emergenze in corso, consultabili dai volontari.
 
-- Mettere a disposizione dei volontari un Chatbot AI advisor che fornisce indicazioni sulle dotazioni e sui comportamenti da adottare prima di raggiungere il luogo dell’intervento. 
+- Mettere a disposizione dei volontari un Chatbot AI advisor che fornisce indicazioni sulle dotazioni e sui comportamenti da adottare prima di raggiungere il luogo dell’intervento.
 
-- Valorizzare il contributo dei volontari assegnando punti per i Need completati e mostrando una Scoreboard consultabile e filtrabile per categoria. 
+- Valorizzare il contributo dei volontari assegnando punti per i Need completati e mostrando una Scoreboard consultabile e filtrabile per categoria.
 
-Raduna si propone di risolvere il problema di seguito esposto. 
+Raduna si propone di risolvere il problema di seguito esposto.
 
-Attualmente, durante le crisi e le calamità naturali, la mobilitazione dei cittadini avviene spesso in modo frammentato e disorganizzato. Gli enti si trovano a gestire centinaia di contatti tramite canali eterogenei e non integrati, come gruppi di messaggistica istantanea, pagine social e moduli online generici. Tali soluzioni non permettono di censire le reali competenze e attrezzature dei volontari, di geolocalizzare puntualmente i bisogni, né di sapere in tempo reale quando un luogo ha raggiunto il numero di volontari necessario. Ciò causa rallentamenti, sovrapposizione di sforzi in alcune aree e totale carenza di supporto in altre, intralciando i soccorsi ufficiali. Di conseguenza, gli operatori degli enti devono disperdere risorse preziose in tentativi manuali di smistamento finché non individuano persone con le qualifiche idonee. 
+Attualmente, durante le crisi e le calamità naturali, la mobilitazione dei cittadini avviene spesso in modo frammentato e disorganizzato. Gli enti si trovano a gestire centinaia di contatti tramite canali eterogenei e non integrati, come gruppi di messaggistica istantanea, pagine social e moduli online generici. Tali soluzioni non permettono di censire le reali competenze e attrezzature dei volontari, di geolocalizzare puntualmente i bisogni, né di sapere in tempo reale quando un luogo ha raggiunto il numero di volontari necessario. Ciò causa rallentamenti, sovrapposizione di sforzi in alcune aree e totale carenza di supporto in altre, intralciando i soccorsi ufficiali. Di conseguenza, gli operatori degli enti devono disperdere risorse preziose in tentativi manuali di smistamento finché non individuano persone con le qualifiche idonee.
 
-Per ovviare a queste problematiche, Raduna non altera le procedure consolidate della Protezione Civile, bensì unifica in un’unica interfaccia digitale la gestione dei bisogni e il reclutamento qualificato dei volontari, offrendo agli enti una panoramica esaustiva e in tempo reale delle risorse disponibili e riducendo tempi e sforzi logistici. 
+Per ovviare a queste problematiche, Raduna non altera le procedure consolidate della Protezione Civile, bensì unifica in un’unica interfaccia digitale la gestione dei bisogni e il reclutamento qualificato dei volontari, offrendo agli enti una panoramica esaustiva e in tempo reale delle risorse disponibili e riducendo tempi e sforzi logistici.
 
-12 
+12
 
-###### **Vantaggi** 
+###### **Vantaggi**
 
-###### **Svantaggi** 
+###### **Svantaggi**
 
 |• Centralizzazione e tracciabilità:|• Dipendenza dalla connettività: in|
 |---|---|
@@ -298,101 +298,101 @@ Per ovviare a queste problematiche, Raduna non altera le procedure consolidate d
 
 
 
-Le seguenti attività non sono gestite dalla piattaforma Raduna: 
+Le seguenti attività non sono gestite dalla piattaforma Raduna:
 
-- **Gestione delle licenze e degli enti:** la sottoscrizione e il rinnovo delle licenze annuali, la registrazione degli enti sottoscrittori e la generazione dei codici licenza sono svolti dall’azienda fornitrice, al di fuori della piattaforma. Al momento della sottoscrizione, l’azienda rende disponibile al sistema il codice licenza associato all’ente. Il sistema si limita a verificarlo durante la registrazione del pubblico amministratore. 
+- **Gestione delle licenze e degli enti:** la sottoscrizione e il rinnovo delle licenze annuali, la registrazione degli enti sottoscrittori e la generazione dei codici licenza sono svolti dall’azienda fornitrice, al di fuori della piattaforma. Al momento della sottoscrizione, l’azienda rende disponibile al sistema il codice licenza associato all’ente. Il sistema si limita a verificarlo durante la registrazione del pubblico amministratore.
 
-- **Pagamenti:** la piattaforma non gestisce transazioni economiche. 
+- **Pagamenti:** la piattaforma non gestisce transazioni economiche.
 
-- **Gestione dei soccorsi ufficiali:** Raduna non sostituisce i sistemi interni della Protezione Civile e non coordina il personale già strutturato. Gestisce solo i cittadini volontari che si registrano alla piattaforma. 
+- **Gestione dei soccorsi ufficiali:** Raduna non sostituisce i sistemi interni della Protezione Civile e non coordina il personale già strutturato. Gestisce solo i cittadini volontari che si registrano alla piattaforma.
 
-- **Verifica delle competenze dichiarate:** il sistema non accerta la veridicità delle competenze e dei mezzi dichiarati dai volontari. 
+- **Verifica delle competenze dichiarate:** il sistema non accerta la veridicità delle competenze e dei mezzi dichiarati dai volontari.
 
-13 
+13
 
-#### 1.3 Obiettivi e criteri di successo 
+#### 1.3 Obiettivi e criteri di successo
 
-L’obiettivo del progetto è la creazione di una piattaforma Web-based conforme alle specifiche dello Statement of Work (SOW), destinata a supportare le attività di coordinamento dei volontari durante le calamità naturali e le emergenze ambientali. 
+L’obiettivo del progetto è la creazione di una piattaforma Web-based conforme alle specifiche dello Statement of Work (SOW), destinata a supportare le attività di coordinamento dei volontari durante le calamità naturali e le emergenze ambientali.
 
-Lo scopo principale del progetto è fungere da trait d’union tra la domanda di intervento espressa dagli enti preposti alla gestione delle emergenze e l’offerta spontanea di aiuto da parte dei cittadini, unificando in un unico ambiente operativo la pubblicazione dei Need, la raccolta delle candidature e il coordinamento dei volontari sul campo, così da ridurre significativamente il tempo di reazione e lo sforzo organizzativo. 
+Lo scopo principale del progetto è fungere da trait d’union tra la domanda di intervento espressa dagli enti preposti alla gestione delle emergenze e l’offerta spontanea di aiuto da parte dei cittadini, unificando in un unico ambiente operativo la pubblicazione dei Need, la raccolta delle candidature e il coordinamento dei volontari sul campo, così da ridurre significativamente il tempo di reazione e lo sforzo organizzativo.
 
-I criteri di successo stabiliti sono: 
+I criteri di successo stabiliti sono:
 
-- **Completezza e conformità alle specifiche:** tutti i requisiti funzionali con priorità Elevata devono essere implementati e tutta la documentazione di prodotto prevista dallo SOW (RAD, SDD, ODD, matrice di tracciabilità, documenti di test, manuali) deve essere completata e consegnata. 
+- **Completezza e conformità alle specifiche:** tutti i requisiti funzionali con priorità Elevata devono essere implementati e tutta la documentazione di prodotto prevista dallo SOW (RAD, SDD, ODD, matrice di tracciabilità, documenti di test, manuali) deve essere completata e consegnata.
 
-- **Qualità del software:** il sistema deve soddisfare i criteri di accettazione definiti nello SOW. In particolare, i casi d’uso specificati devono essere verificati tramite test di unità (category partition) e la qualità dell’implementazione deve essere controllata con strumenti dedicati. 
+- **Qualità del software:** il sistema deve soddisfare i criteri di accettazione definiti nello SOW. In particolare, i casi d’uso specificati devono essere verificati tramite test di unità (category partition) e la qualità dell’implementazione deve essere controllata con strumenti dedicati.
 
-- **Usabilità dell’interfaccia:** l’interfaccia deve essere semplice, chiara e responsive, così che un utente alla prima esperienza possa completare le operazioni principali (ad esempio la candidatura a un Need o il check-in sul luogo dell’intervento) senza assistenza, anche da smartphone e in contesti di urgenza. 
+- **Usabilità dell’interfaccia:** l’interfaccia deve essere semplice, chiara e responsive, così che un utente alla prima esperienza possa completare le operazioni principali (ad esempio la candidatura a un Need o il check-in sul luogo dell’intervento) senza assistenza, anche da smartphone e in contesti di urgenza.
 
-- **Rispetto delle scadenze e dell’effort:** il progetto deve essere completato e consegnato entro dicembre 2026, con avvio delle attività a ottobre 2026, mantenendo l’impegno complessivo in linea con le stime su cui si basa il budget di progetto. 
+- **Rispetto delle scadenze e dell’effort:** il progetto deve essere completato e consegnato entro dicembre 2026, con avvio delle attività a ottobre 2026, mantenendo l’impegno complessivo in linea con le stime su cui si basa il budget di progetto.
 
-- **Sostenibilità economica:** il sistema deve ripagarsi entro il primo anno dal rilascio, tramite la sottoscrizione delle licenze annuali da parte degli enti. 
+- **Sostenibilità economica:** il sistema deve ripagarsi entro il primo anno dal rilascio, tramite la sottoscrizione delle licenze annuali da parte degli enti.
 
-- **Approvazione del progetto:** il progetto deve essere approvato formalmente dagli Sponsor, previa verifica del rispetto dei criteri di accettazione. 
+- **Approvazione del progetto:** il progetto deve essere approvato formalmente dagli Sponsor, previa verifica del rispetto dei criteri di accettazione.
 
-#### 1.4 Definizioni, acronimi e abbreviazioni 
+#### 1.4 Definizioni, acronimi e abbreviazioni
 
-Di seguito una lista di definizioni, acronimi e abbreviazioni utilizzati nel presente documento. I termini di dominio sono definiti nel Glossario (sezione 4). 
+Di seguito una lista di definizioni, acronimi e abbreviazioni utilizzati nel presente documento. I termini di dominio sono definiti nel Glossario (sezione 4).
 
-- **AD:** Activity Diagram 
+- **AD:** Activity Diagram
 
-14 
+14
 
-- **AI:** Artificial Intelligence (Intelligenza Artificiale) 
+- **AI:** Artificial Intelligence (Intelligenza Artificiale)
 
-- **CD:** Class Diagram 
+- **CD:** Class Diagram
 
-- **FURPS+:** Functionality, Usability, Reliability, Performance, Supportability + (modello di classificazione dei requisiti) 
+- **FURPS+:** Functionality, Usability, Reliability, Performance, Supportability + (modello di classificazione dei requisiti)
 
-- **GDPR:** General Data Protection Regulation (Regolamento UE 2016/679) 
+- **GDPR:** General Data Protection Regulation (Regolamento UE 2016/679)
 
-- **GEM:** Gestione Emergenze e Monitoraggio 
+- **GEM:** Gestione Emergenze e Monitoraggio
 
-- **GN:** Gestione Need 
+- **GN:** Gestione Need
 
-- **GPA:** Gestione Partecipazione e Assegnazioni 
+- **GPA:** Gestione Partecipazione e Assegnazioni
 
-- **GPR:** Gestione Profili 
+- **GPR:** Gestione Profili
 
-- **GS:** Gestione Scoreboard 
+- **GS:** Gestione Scoreboard
 
-- **GSI:** Gestione Supporto Informativo 
+- **GSI:** Gestione Supporto Informativo
 
-- **MU:** Mock-up 
+- **MU:** Mock-up
 
-- **NP:** Navigational Path 
+- **NP:** Navigational Path
 
-- **ODD:** Object Design Document 
+- **ODD:** Object Design Document
 
-- **OM:** Object Model (Modello a Oggetti) 
+- **OM:** Object Model (Modello a Oggetti)
 
-- **RAD:** Requirements Analysis Document 
+- **RAD:** Requirements Analysis Document
 
-- **RF:** Requisito Funzionale 
+- **RF:** Requisito Funzionale
 
-- **RNF:** Requisito Non Funzionale 
+- **RNF:** Requisito Non Funzionale
 
-- **SaaS:** Software as a Service 
+- **SaaS:** Software as a Service
 
-- **SC:** Scenario 
+- **SC:** Scenario
 
-- **SCD:** Statechart Diagram 
+- **SCD:** Statechart Diagram
 
-- **SD:** Sequence Diagram 
+- **SD:** Sequence Diagram
 
-- **SDD:** System Design Document 
+- **SDD:** System Design Document
 
-- **SOW:** Statement of Work 
+- **SOW:** Statement of Work
 
-- **UC:** Use Case (Caso d’Uso) 
+- **UC:** Use Case (Caso d’Uso)
 
-- **UCD:** Use Case Diagram 
+- **UCD:** Use Case Diagram
 
-- **UE:** Unione Europea 
+- **UE:** Unione Europea
 
-#### 1.5 Riferimenti 
+#### 1.5 Riferimenti
 
-Di seguito sono riportati i riferimenti alle risorse che forniscono maggiori informazioni riguardo la stesura di questo documento. 
+Di seguito sono riportati i riferimenti alle risorse che forniscono maggiori informazioni riguardo la stesura di questo documento.
 
 |**Nome riferimento**|**Riferimento**|
 |---|---|
@@ -402,7 +402,7 @@ Di seguito sono riportati i riferimenti alle risorse che forniscono maggiori inf
 
 
 
-15 
+15
 
 ||edizione, Bernd Bruegge & Allen<br>Dutoit, 2014.|
 |---|---|
@@ -416,124 +416,124 @@ Di seguito sono riportati i riferimenti alle risorse che forniscono maggiori inf
 
 
 
-#### 1.6 Organizzazione del documento 
+#### 1.6 Organizzazione del documento
 
-Il presente documento è strutturato nel seguente modo: 
+Il presente documento è strutturato nel seguente modo:
 
-- **Introduzione:** la presente sezione contiene l’obiettivo e l’ambito del sistema, gli obiettivi e i criteri di successo del progetto, le definizioni, gli acronimi e le abbreviazioni, i riferimenti e l’organizzazione del documento. 
+- **Introduzione:** la presente sezione contiene l’obiettivo e l’ambito del sistema, gli obiettivi e i criteri di successo del progetto, le definizioni, gli acronimi e le abbreviazioni, i riferimenti e l’organizzazione del documento.
 
-- **Sistema corrente:** descrive il contesto operativo attuale, evidenziando le caratteristiche e le criticità strutturali che hanno portato alla nascita di Raduna. 
+- **Sistema corrente:** descrive il contesto operativo attuale, evidenziando le caratteristiche e le criticità strutturali che hanno portato alla nascita di Raduna.
 
-- **Sistema proposto:** descrive il nuovo sistema, presentando in modo esaustivo i requisiti funzionali e i requisiti non funzionali. Tramite scenari e use case vengono descritti gli attori del sistema e le loro modalità di interazione. Mediante il Modello ad Oggetti e il Modello Dinamico vengono 
+- **Sistema proposto:** descrive il nuovo sistema, presentando in modo esaustivo i requisiti funzionali e i requisiti non funzionali. Tramite scenari e use case vengono descritti gli attori del sistema e le loro modalità di interazione. Mediante il Modello ad Oggetti e il Modello Dinamico vengono
 
-16 
+16
 
-descritti, rispettivamente, la struttura e il comportamento del sistema dal punto di vista del dominio applicativo. Contiene inoltre la descrizione dell’interfaccia grafica utente, mostrata tramite mock-up e percorsi di navigazione. 
+descritti, rispettivamente, la struttura e il comportamento del sistema dal punto di vista del dominio applicativo. Contiene inoltre la descrizione dell’interfaccia grafica utente, mostrata tramite mock-up e percorsi di navigazione.
 
-o **Glossario:** descrive i termini tecnici e di dominio presenti nel RAD. 
+o **Glossario:** descrive i termini tecnici e di dominio presenti nel RAD.
 
-### **2 - Sistema corrente** 
+### **2 - Sistema corrente**
 
-Attualmente, durante le calamità naturali, gli enti preposti alla gestione delle emergenze (Comuni, Protezione Civile ed enti del terzo settore) gestiscono il reclutamento dei cittadini volontari attraverso strumenti digitali rudimentali e non integrati tra loro, come gruppi di messaggistica istantanea, pagine social e moduli online generici. Tra questi strumenti figura **HelpNeeded** , una piattaforma web essenziale, utilizzata da alcune realtà territoriali per raccogliere le disponibilità dei cittadini volontari. 
+Attualmente, durante le calamità naturali, gli enti preposti alla gestione delle emergenze (Comuni, Protezione Civile ed enti del terzo settore) gestiscono il reclutamento dei cittadini volontari attraverso strumenti digitali rudimentali e non integrati tra loro, come gruppi di messaggistica istantanea, pagine social e moduli online generici. Tra questi strumenti figura **HelpNeeded** , una piattaforma web essenziale, utilizzata da alcune realtà territoriali per raccogliere le disponibilità dei cittadini volontari.
 
-Accanto a questi strumenti, la Protezione Civile dispone di gestionali interni, riservati però al personale già censito e strutturato e non pensati per accogliere e coordinare i cittadini che si offrono spontaneamente durante un’emergenza. Il problema è reso più urgente dalla crescente frequenza di eventi climatici estremi, come le recenti alluvioni e frane in Emilia-Romagna, nelle Marche e a Ischia, che generano ogni volta un forte afflusso di volontari occasionali. 
+Accanto a questi strumenti, la Protezione Civile dispone di gestionali interni, riservati però al personale già censito e strutturato e non pensati per accogliere e coordinare i cittadini che si offrono spontaneamente durante un’emergenza. Il problema è reso più urgente dalla crescente frequenza di eventi climatici estremi, come le recenti alluvioni e frane in Emilia-Romagna, nelle Marche e a Ischia, che generano ogni volta un forte afflusso di volontari occasionali.
 
-La piattaforma **HelpNeeded** consente un’interazione estremamente limitata: l’utente può unicamente visualizzare una pagina descrittiva e compilare un modulo di registrazione inserendo nome, cognome, e-mail e indirizzo, per manifestare una generica disponibilità ad “aiutare il prossimo”. I dati inseriti vengono inviati via e-mail agli operatori dell’ente. Di seguito è riportata l’interfaccia grafica della pagina principale del sistema corrente. 
+La piattaforma **HelpNeeded** consente un’interazione estremamente limitata: l’utente può unicamente visualizzare una pagina descrittiva e compilare un modulo di registrazione inserendo nome, cognome, e-mail e indirizzo, per manifestare una generica disponibilità ad “aiutare il prossimo”. I dati inseriti vengono inviati via e-mail agli operatori dell’ente. Di seguito è riportata l’interfaccia grafica della pagina principale del sistema corrente.
 
 
 
 <!-- Start of picture text -->
 €@ HelpNeeded<br>Registrati come<br>volontario per aiutare il<br>prossimo<br>ye Oe FP _ a8;<br>oy + am “fv<br>ys) . -<br>wv AR¥\ \<br><!-- End of picture text -->
 
-Figura 1 – Pagina principale di HelpNeeded 
+Figura 1 – Pagina principale di HelpNeeded
 
-17 
+17
 
-Pur avendo introdotto una prima digitalizzazione rispetto al passaparola telefonico o cartaceo, **HelpNeeded** presenta criticità bloccanti: 
+Pur avendo introdotto una prima digitalizzazione rispetto al passaparola telefonico o cartaceo, **HelpNeeded** presenta criticità bloccanti:
 
-- **Assenza di profilazione delle competenze:** il modulo raccoglie solo informazioni anagrafiche generiche e non permette di specificare le competenze, le patenti speciali o i mezzi e le attrezzature in possesso del volontario. 
+- **Assenza di profilazione delle competenze:** il modulo raccoglie solo informazioni anagrafiche generiche e non permette di specificare le competenze, le patenti speciali o i mezzi e le attrezzature in possesso del volontario.
 
-- **Assenza di una gestione dei Need:** la piattaforma non offre una bacheca centralizzata dei bisogni specifici del territorio (ad esempio dove spalare o quanti volontari servono), rendendo impossibile un’assegnazione mirata. 
+- **Assenza di una gestione dei Need:** la piattaforma non offre una bacheca centralizzata dei bisogni specifici del territorio (ad esempio dove spalare o quanti volontari servono), rendendo impossibile un’assegnazione mirata.
 
-- **Flusso unidirezionale:** gli operatori ricevono i dati anagrafici via e-mail ma devono coordinare gli interventi al di fuori della piattaforma, tramite chiamate o messaggi sparsi, senza uno strumento di smistamento e senza poter dare al cittadino un riscontro in tempo reale. 
+- **Flusso unidirezionale:** gli operatori ricevono i dati anagrafici via e-mail ma devono coordinare gli interventi al di fuori della piattaforma, tramite chiamate o messaggi sparsi, senza uno strumento di smistamento e senza poter dare al cittadino un riscontro in tempo reale.
 
-- **Assenza di controllo sulla copertura:** il sistema non indica quando un luogo ha raggiunto il numero di volontari necessario, né permette di sapere chi è effettivamente presente sul posto, causando assembramenti in alcune zone e totale assenza di aiuto in altre. 
+- **Assenza di controllo sulla copertura:** il sistema non indica quando un luogo ha raggiunto il numero di volontari necessario, né permette di sapere chi è effettivamente presente sul posto, causando assembramenti in alcune zone e totale assenza di aiuto in altre.
 
-- **Assenza di supporto informativo:** il volontario non riceve indicazioni sulle dotazioni necessarie né sui comportamenti da adottare, e spesso raggiunge il luogo dell’intervento senza l’equipaggiamento adeguato. 
+- **Assenza di supporto informativo:** il volontario non riceve indicazioni sulle dotazioni necessarie né sui comportamenti da adottare, e spesso raggiunge il luogo dell’intervento senza l’equipaggiamento adeguato.
 
-Per superare i limiti strutturali e operativi di strumenti circoscritti come **HelpNeeded** , nasce **Raduna** . L'obiettivo del nuovo sistema è trasformare la semplice raccolta di nominativi in una soluzione web-based completa, capace di unire la gestione dinamica delle emergenze e dei relativi Need, la profilazione delle competenze dei volontari e il coordinamento delle risorse sul campo da parte dei pubblici amministratori. 
+Per superare i limiti strutturali e operativi di strumenti circoscritti come **HelpNeeded** , nasce **Raduna** . L'obiettivo del nuovo sistema è trasformare la semplice raccolta di nominativi in una soluzione web-based completa, capace di unire la gestione dinamica delle emergenze e dei relativi Need, la profilazione delle competenze dei volontari e il coordinamento delle risorse sul campo da parte dei pubblici amministratori.
 
-Raduna non è un’evoluzione di HelpNeeded e non si integra con esso né con gli altri canali informali: è una nuova piattaforma sviluppata da zero. I dati raccolti tramite questi strumenti non vengono importati, e i volontari che vi si erano registrati dovranno registrarsi su Raduna. 
+Raduna non è un’evoluzione di HelpNeeded e non si integra con esso né con gli altri canali informali: è una nuova piattaforma sviluppata da zero. I dati raccolti tramite questi strumenti non vengono importati, e i volontari che vi si erano registrati dovranno registrarsi su Raduna.
 
-### **3 - Sistema Proposto** 
+### **3 - Sistema Proposto**
 
-#### 3.1 - Sintesi della sezione 
+#### 3.1 - Sintesi della sezione
 
-La sezione seguente è organizzata in questo modo: 
+La sezione seguente è organizzata in questo modo:
 
-- **Requisiti funzionali:** descrizione delle interazioni tra il sistema e l’ambiente esterno, senza tenere conto dell’implementazione. 
+- **Requisiti funzionali:** descrizione delle interazioni tra il sistema e l’ambiente esterno, senza tenere conto dell’implementazione.
 
-- **Requisiti non funzionali:** descrizione degli aspetti del sistema non direttamente legati alle sue funzionalità, come usabilità, affidabilità, 
+- **Requisiti non funzionali:** descrizione degli aspetti del sistema non direttamente legati alle sue funzionalità, come usabilità, affidabilità,
 
-18 
+18
 
-prestazioni e supportabilità, e dei vincoli imposti dal cliente o dall’ambiente operativo (pseudo-requisiti), come quelli di implementazione e legali. 
+prestazioni e supportabilità, e dei vincoli imposti dal cliente o dall’ambiente operativo (pseudo-requisiti), come quelli di implementazione e legali.
 
-###### **Modello del sistema:** 
+###### **Modello del sistema:**
 
-- **Scenari:** descrizione informale e concreta di una singola funzionalità del sistema, dal punto di vista dell’utente finale. 
+- **Scenari:** descrizione informale e concreta di una singola funzionalità del sistema, dal punto di vista dell’utente finale.
 
-- **Modello dei casi d’uso:** insieme degli attori e dei casi d’uso del sistema, rappresentati tramite use case diagram e descritti testualmente, specificando il flusso principale degli eventi e gli eventuali flussi alternativi e di errore. 
+- **Modello dei casi d’uso:** insieme degli attori e dei casi d’uso del sistema, rappresentati tramite use case diagram e descritti testualmente, specificando il flusso principale degli eventi e gli eventuali flussi alternativi e di errore.
 
-- **Modello a oggetti:** descrizione degli oggetti del dominio applicativo, classificati in entity, boundary e control tramite le tabelle degli oggetti, e delle loro proprietà e relazioni tramite il class diagram. 
+- **Modello a oggetti:** descrizione degli oggetti del dominio applicativo, classificati in entity, boundary e control tramite le tabelle degli oggetti, e delle loro proprietà e relazioni tramite il class diagram.
 
-- **Modello dinamico:** descrizione del comportamento del sistema tramite sequence diagram, activity diagram e statechart diagram. 
+- **Modello dinamico:** descrizione del comportamento del sistema tramite sequence diagram, activity diagram e statechart diagram.
 
-- **Percorsi di navigazione (Navigational Path):** descrivono il percorso tra le pagine che un attore può effettuare all’interno del sistema. 
+- **Percorsi di navigazione (Navigational Path):** descrivono il percorso tra le pagine che un attore può effettuare all’interno del sistema.
 
-   - **Mock-up:** prototipi illustrativi dell’interfaccia grafica delle pagine web. 
+   - **Mock-up:** prototipi illustrativi dell’interfaccia grafica delle pagine web.
 
-#### 3.2 - Requisiti Funzionali 
+#### 3.2 - Requisiti Funzionali
 
-Nella sezione seguente sono analizzati i requisiti funzionali relativi al progetto. Per rendere più chiara la rappresentazione, i requisiti sono stati suddivisi nelle seguenti gestioni: 
+Nella sezione seguente sono analizzati i requisiti funzionali relativi al progetto. Per rendere più chiara la rappresentazione, i requisiti sono stati suddivisi nelle seguenti gestioni:
 
-- Gestione Need ( **GN** ) 
+- Gestione Need ( **GN** )
 
-- Gestione Profili ( **GPR** ) 
+- Gestione Profili ( **GPR** )
 
-- Gestione Partecipazione e Assegnazioni ( **GPA** ) 
+- Gestione Partecipazione e Assegnazioni ( **GPA** )
 
-- Gestione Emergenze e Monitoraggio ( **GEM** ) 
+- Gestione Emergenze e Monitoraggio ( **GEM** )
 
-- Gestione Supporto Informativo ( **GSI** ) 
+- Gestione Supporto Informativo ( **GSI** )
 
-- Gestione Scoreboard ( **GS** ) 
+- Gestione Scoreboard ( **GS** )
 
-Ogni requisito è identificato da un codice nella forma RF_<sigla della gestione>_<numero progressivo>; il codice di un requisito rimosso non viene riassegnato. A ciascun requisito è associata una priorità: 
+Ogni requisito è identificato da un codice nella forma RF_<sigla della gestione>_<numero progressivo>; il codice di un requisito rimosso non viene riassegnato. A ciascun requisito è associata una priorità:
 
-- **Elevata:** funzionalità essenziale, la cui implementazione è obbligatoria (criterio di successo “Completezza e conformità alle specifiche”, sezione 1.3); 
+- **Elevata:** funzionalità essenziale, la cui implementazione è obbligatoria (criterio di successo “Completezza e conformità alle specifiche”, sezione 1.3);
 
-- **Media:** funzionalità importante, da implementare dopo quelle a priorità Elevata; 
+- **Media:** funzionalità importante, da implementare dopo quelle a priorità Elevata;
 
-- **Bassa:** funzionalità accessoria, implementata solo se le risorse lo consentono. 
+- **Bassa:** funzionalità accessoria, implementata solo se le risorse lo consentono.
 
-##### 3.2.1 - Attori del Sistema 
+##### 3.2.1 - Attori del Sistema
 
-Di seguito, sono presentati gli attori individuati che interagiscono con il sistema: 
+Di seguito, sono presentati gli attori individuati che interagiscono con il sistema:
 
-19 
+19
 
-- **_Utente_** _:_ attore astratto che generalizza Volontario e Pubblico amministratore. Rappresenta qualsiasi persona registrata alla piattaforma ed è associato alle funzionalità che si svolgono in modo identico per entrambi, come il logout (si veda la nota della sezione 3.2.3). 
+- **_Utente_** _:_ attore astratto che generalizza Volontario e Pubblico amministratore. Rappresenta qualsiasi persona registrata alla piattaforma ed è associato alle funzionalità che si svolgono in modo identico per entrambi, come il logout (si veda la nota della sezione 3.2.3).
 
-- **_Volontario_** _:_ cittadino che si registra gratuitamente alla piattaforma indicando competenze e mezzi posseduti, per prestare aiuto durante le emergenze. Consulta e filtra i Need aperti, si candida ed effettua il check-in e il check-out sul luogo dell’intervento. Può inoltre consultare gli avvisi, interagire con il Chatbot AI advisor e visualizzare la Scoreboard. 
+- **_Volontario_** _:_ cittadino che si registra gratuitamente alla piattaforma indicando competenze e mezzi posseduti, per prestare aiuto durante le emergenze. Consulta e filtra i Need aperti, si candida ed effettua il check-in e il check-out sul luogo dell’intervento. Può inoltre consultare gli avvisi, interagire con il Chatbot AI advisor e visualizzare la Scoreboard.
 
-- **_Pubblico amministratore_** _:_ persona che opera per conto di un ente sottoscrittore (Comune, Protezione Civile o ente del terzo settore) e si registra alla piattaforma tramite il codice della licenza sottoscritta. Crea e gestisce le emergenze, pubblica, modifica e chiude i Need, monitora in tempo reale le risorse sul campo, pubblica avvisi e gestisce la valutazione finale e la chiusura dell’emergenza. Inoltre revisiona e accetta le candidature presentate dai Volontari nei riguardi dei Need e invia i solleciti per i Need ancora scoperti. Ogni ente sottoscrittore opera sulla piattaforma tramite un unico pubblico amministratore, che gestisce le emergenze, i Need, le candidature e gli avvisi del proprio ente. 
+- **_Pubblico amministratore_** _:_ persona che opera per conto di un ente sottoscrittore (Comune, Protezione Civile o ente del terzo settore) e si registra alla piattaforma tramite il codice della licenza sottoscritta. Crea e gestisce le emergenze, pubblica, modifica e chiude i Need, monitora in tempo reale le risorse sul campo, pubblica avvisi e gestisce la valutazione finale e la chiusura dell’emergenza. Inoltre revisiona e accetta le candidature presentate dai Volontari nei riguardi dei Need e invia i solleciti per i Need ancora scoperti. Ogni ente sottoscrittore opera sulla piattaforma tramite un unico pubblico amministratore, che gestisce le emergenze, i Need, le candidature e gli avvisi del proprio ente.
 
-##### 3.2.2 - RF_GN: Gestione Need 
+##### 3.2.2 - RF_GN: Gestione Need
 
-Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali sono state suddivise per gestione. 
+Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali sono state suddivise per gestione.
 
-20 
+20
 
 |**ID**|**NOME**|**DESCRIZIONE**|**ATTORE**|**PRIORITA’**|
 |---|---|---|---|---|
@@ -544,7 +544,7 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-21 
+21
 
 |RF_GN_5|Modifica<br>Need|Il sistema deve<br>permettere al<br>pubblico<br>amministratore di<br>modificare un<br>Need afferente al<br>proprio ente.|Pubblico<br>amministratore|Elevata|
 |---|---|---|---|---|
@@ -555,7 +555,7 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-22 
+22
 
 |||ciascun Need,<br>impostando il<br>Need come<br>"coperto" quando<br>raggiunge il<br>numero di<br>volontari richiesto<br>e di nuovo come<br>"aperto" quando il<br>numero scende<br>sotto quello<br>richiesto.|||
 |---|---|---|---|---|
@@ -564,11 +564,11 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-##### 3.2.3 - RF_GPR: Gestione Profili 
+##### 3.2.3 - RF_GPR: Gestione Profili
 
-**NOTA:** il logout (RF_GPR_3) è assegnato all'attore generalizzato Utente, poiché si svolge in modo identico per il volontario e per il pubblico amministratore. I requisiti di registrazione, accesso, modifica dei dati, cancellazione dell'account e visualizzazione dell'area personale, pur comuni ai due attori, sono stati mantenuti distinti perché i due attori forniscono e consultano dati differenti. 
+**NOTA:** il logout (RF_GPR_3) è assegnato all'attore generalizzato Utente, poiché si svolge in modo identico per il volontario e per il pubblico amministratore. I requisiti di registrazione, accesso, modifica dei dati, cancellazione dell'account e visualizzazione dell'area personale, pur comuni ai due attori, sono stati mantenuti distinti perché i due attori forniscono e consultano dati differenti.
 
-23 
+23
 
 |**ID**|**NOME**|**DESCRIZIONE**|**ATTORE**|**PRIORITA’**|
 |---|---|---|---|---|
@@ -581,7 +581,7 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-24 
+24
 
 |||area personale|||
 |---|---|---|---|---|
@@ -593,18 +593,18 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-25 
+25
 
 |RF_GPR_13|Gestione<br>disponibilità<br>volontario|Il sistema deve<br>permettere al<br>volontario di<br>indicare la propria<br>disponibilità a<br>ricevere solleciti.|Volontario|Elevata|
 |---|---|---|---|---|
 
 
 
-26 
+26
 
-- 3.2.4 - RF_GPA: Gestione Partecipazione e Assegnazioni 
+- 3.2.4 - RF_GPA: Gestione Partecipazione e Assegnazioni
 
-27 
+27
 
 |**ID**<br>RF_GPA_1|**NOME**<br>Candidatura<br>need|**DESCRIZIONE**<br>Il sistema deve<br>permettere al<br>volontario di<br>candidarsi a un<br>Need aperto.|**ATTORE**<br>Volontario|**PRIORITA’**<br>Elevata|
 |---|---|---|---|---|
@@ -616,7 +616,7 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-28 
+28
 
 |||partecipato a un<br>Need, alla chiusura<br>dello stesso.|||
 |---|---|---|---|---|
@@ -628,7 +628,7 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-29 
+29
 
 |||candidatura di un<br>volontario per uno<br>specifico Need,<br>notificando l'esito al<br>volontario. Alla<br>chiusura del Need,<br>le candidature<br>ancora in attesa di<br>valutazione<br>vengono rifiutate<br>automaticamente.|||
 |---|---|---|---|---|
@@ -637,11 +637,11 @@ Come già presentato nel punto 3.2, le tabelle contenenti i requisiti funzionali
 
 
 
-##### 3.2.5 – RF_GEM: Gestione Emergenze e Monitoraggio 
+##### 3.2.5 – RF_GEM: Gestione Emergenze e Monitoraggio
 
-La Gestione Emergenze e Monitoraggio raccoglie i requisiti relativi alle emergenze, che raggruppano i Need pubblicati da un ente in occasione di uno stesso evento calamitoso, e al controllo delle risorse impegnate sul campo. 
+La Gestione Emergenze e Monitoraggio raccoglie i requisiti relativi alle emergenze, che raggruppano i Need pubblicati da un ente in occasione di uno stesso evento calamitoso, e al controllo delle risorse impegnate sul campo.
 
-30 
+30
 
 |**ID**|**NOME**|**DESCRIZIONE**|**ATTORE**|**PRIORITA’**|
 |---|---|---|---|---|
@@ -652,7 +652,7 @@ La Gestione Emergenze e Monitoraggio raccoglie i requisiti relativi alle emergen
 
 
 
-31 
+31
 
 |RF_GEM_5|Valutazione<br>finale<br>emergenza|Il sistema deve<br>permettere al<br>pubblico<br>amministratore di<br>visualizzare un<br>riepilogo finale<br>dell’emergenza.|Pubblico<br>amministratore|Elevata|
 |---|---|---|---|---|
@@ -661,11 +661,11 @@ La Gestione Emergenze e Monitoraggio raccoglie i requisiti relativi alle emergen
 
 
 
-##### 3.2.6 – RF_GSI: Gestione Supporto Informativo 
+##### 3.2.6 – RF_GSI: Gestione Supporto Informativo
 
-La Gestione Supporto Informativo raccoglie i requisiti relativi agli strumenti che forniscono ai volontari le informazioni necessarie per intervenire in sicurezza: il Chatbot AI advisor e gli avvisi pubblicati dagli enti. 
+La Gestione Supporto Informativo raccoglie i requisiti relativi agli strumenti che forniscono ai volontari le informazioni necessarie per intervenire in sicurezza: il Chatbot AI advisor e gli avvisi pubblicati dagli enti.
 
-32 
+32
 
 |**ID**<br>RF_GSI_1|**NOME**<br>Consultazione<br>Chatbot AI<br>advisor|**DESCRIZIONE**<br>Il sistema deve<br>permettere al<br>volontario di<br>consultare il<br>Chatbot AI<br>advisor per<br>ricevere<br>indicazioni sulle<br>dotazioni e sui<br>comportamenti<br>da adottare<br>prima di<br>raggiungere il<br>luogo di un Need<br>segnalando che<br>tali indicazioni<br>non sostituiscono<br>quelle fornite<br>dalle autorità<br>competenti|**ATTORE**<br>Volontario|**PRIORITA’**<br>Elevata|
 |---|---|---|---|---|
@@ -674,7 +674,7 @@ La Gestione Supporto Informativo raccoglie i requisiti relativi agli strumenti c
 
 
 
-33 
+33
 
 |RF_GSI_4|Modifica e<br>rimozione<br>avviso|Il sistema deve<br>permettere al<br>pubblico<br>amministratore<br>di modificare o<br>rimuovere un<br>avviso da lui<br>pubblicato.|Pubblico<br>amministratore|Media|
 |---|---|---|---|---|
@@ -682,7 +682,7 @@ La Gestione Supporto Informativo raccoglie i requisiti relativi agli strumenti c
 
 
 
-34 
+34
 
 |**ID**|**NOME**|**DESCRIZIONE**|**ATTORE**|**PRIORITA’**|
 |---|---|---|---|---|
@@ -693,13 +693,13 @@ La Gestione Supporto Informativo raccoglie i requisiti relativi agli strumenti c
 
 
 
-3.2.7 - RF_GS: Gestione scoreboard 
+3.2.7 - RF_GS: Gestione scoreboard
 
-35 
+35
 
-#### 3.3 - Requisiti Non Funzionali 
+#### 3.3 - Requisiti Non Funzionali
 
-Di seguito viene presentato l’elenco dell’insieme dei requisiti non funzionali, seguendo il modello FURPS+. 
+Di seguito viene presentato l’elenco dell’insieme dei requisiti non funzionali, seguendo il modello FURPS+.
 
 |**ID**|**Nome**|**Descrizione**|**Priorità**|**Difficoltà**|
 |---|---|---|---|---|
@@ -708,9 +708,9 @@ Di seguito viene presentato l’elenco dell’insieme dei requisiti non funziona
 
 
 
-3.3.1 - Usabilità 
+3.3.1 - Usabilità
 
-36 
+36
 
 |**ID**|**Nome**|**Descrizione**|**Priorità**|**Difficoltà**|
 |---|---|---|---|---|
@@ -721,9 +721,9 @@ Di seguito viene presentato l’elenco dell’insieme dei requisiti non funziona
 
 
 
-3.3.2 - Affidabilità 
+3.3.2 - Affidabilità
 
-37 
+37
 
 |**ID**|**Nome**|**Descrizione**|**Priorità**|**Difficoltà**|
 |---|---|---|---|---|
@@ -733,16 +733,16 @@ Di seguito viene presentato l’elenco dell’insieme dei requisiti non funziona
 
 
 
-##### 3.3.3 - Prestazioni 
+##### 3.3.3 - Prestazioni
 
-##### 3.3.4 - Supportabilità 
+##### 3.3.4 - Supportabilità
 
 |**ID**<br>**Nome**<br>**Descrizione**<br>**Priorità**<br>**Difficoltà**|
 |---|
 
 
 
-38 
+38
 
 |RNF_S_1|Manutenibilità|Il sistema deve<br>garantire<br>una modularità<br>tale da<br>risultare<br>facilmente<br>manutenibile e<br>comprensibile,<br>attraverso la<br>suddivisione in<br>moduli<br>corrispondenti<br>alle gestioni<br>individuate..|Elevata|Elevata|
 |---|---|---|---|---|
@@ -750,7 +750,7 @@ Di seguito viene presentato l’elenco dell’insieme dei requisiti non funziona
 
 
 
-39 
+39
 
 |**ID**|**Nome**|**Descrizione**|**Priorità**|**Difficoltà**|
 |---|---|---|---|---|
@@ -760,9 +760,9 @@ Di seguito viene presentato l’elenco dell’insieme dei requisiti non funziona
 
 
 
-3.3.5 - Legali 
+3.3.5 - Legali
 
-40 
+40
 
 |**ID**|**Nome**|**Descrizione**|**Priorità**|**Difficoltà**|
 |---|---|---|---|---|
@@ -771,19 +771,19 @@ Di seguito viene presentato l’elenco dell’insieme dei requisiti non funziona
 
 
 
-##### 3.3.6 - Implementazione 
+##### 3.3.6 - Implementazione
 
-##### 3.4 - Modello del sistema 
+##### 3.4 - Modello del sistema
 
-##### 3.4.1 - Scenari 
+##### 3.4.1 - Scenari
 
-In questo paragrafo sono elencati alcuni scenari, divisi per gestione in accordo con quanto specificato nel paragrafo 3.2. Data la mole consistente di funzionalità, si è scelto di descrivere in dettaglio solo gli scenari ritenuti più significativi per i servizi offerti dalla piattaforma. 
+In questo paragrafo sono elencati alcuni scenari, divisi per gestione in accordo con quanto specificato nel paragrafo 3.2. Data la mole consistente di funzionalità, si è scelto di descrivere in dettaglio solo gli scenari ritenuti più significativi per i servizi offerti dalla piattaforma.
 
-41 
+41
 
-- _3.4.1.1 - SC_GN_1: Filtraggio Need per Categoria e Distanza_ 
+- _3.4.1.1 - SC_GN_1: Filtraggio Need per Categoria e Distanza_
 
-42 
+42
 
 |**Nome scenario: S**<br>**Par**|**C_GN_1 Filtraggio Need per C**<br>**tecipanti: Francesco -> Volon**<br>|**ategoria e Distanza**<br>**tario**<br>|
 |---|---|---|
@@ -795,7 +795,7 @@ In questo paragrafo sono elencati alcuni scenari, divisi per gestione in accordo
 
 
 
-43 
+43
 
 
 
@@ -806,13 +806,13 @@ In questo paragrafo sono elencati alcuni scenari, divisi per gestione in accordo
 
 
 
-44 
+44
 
-_3.4.1.2 - SC_GN_3: Pubblicazione Need_ 
+_3.4.1.2 - SC_GN_3: Pubblicazione Need_
 
-45 
+45
 
-###### **Nome scenario: Pubblicazione Need** 
+###### **Nome scenario: Pubblicazione Need**
 
 |**Partecipa**|**nti: Federico -> Pubblico Amm**<br>|**inistratore**<br>|
 |---|---|---|
@@ -823,7 +823,7 @@ _3.4.1.2 - SC_GN_3: Pubblicazione Need_
 
 
 
-46 
+46
 
 
 
@@ -835,11 +835,11 @@ _3.4.1.2 - SC_GN_3: Pubblicazione Need_
 
 
 
-47 
+47
 
-_3.4.1.3 - SC_GN_5: Modifica Need_ 
+_3.4.1.3 - SC_GN_5: Modifica Need_
 
-48 
+48
 
 |**Nom**<br>**Partecip**|**e scenario: SC_GN_5 Modifica**<br>**anti: Marco -> Pubblico ammi**<br>|**need**<br>**nistratore**<br>|
 |---|---|---|
@@ -851,7 +851,7 @@ _3.4.1.3 - SC_GN_5: Modifica Need_
 
 
 
-49 
+49
 
 
 
@@ -863,13 +863,13 @@ _3.4.1.3 - SC_GN_5: Modifica Need_
 
 
 
-50 
+50
 
-_3.4.1.4 - SC_GN_6: Chiusura Need_ 
+_3.4.1.4 - SC_GN_6: Chiusura Need_
 
-51 
+51
 
-###### **Nome scenario** : **SC_GN_6 Chiusura need** 
+###### **Nome scenario** : **SC_GN_6 Chiusura need**
 
 |**Partecip**|**anti: Alberto -> Pubblico amm**<br>|**inistratore**<br>|
 |---|---|---|
@@ -881,7 +881,7 @@ _3.4.1.4 - SC_GN_6: Chiusura Need_
 
 
 
-52 
+52
 
 
 
@@ -891,7 +891,7 @@ _3.4.1.4 - SC_GN_6: Chiusura Need_
 
 
 
-53 
+53
 
 |**Nome scenario: SC_GPR_2 Login Vo**<br>**Partecipanti: Luigi -> Volontar**<br>|**lontario**<br>**io**<br>|
 |---|---|
@@ -903,13 +903,13 @@ _3.4.1.4 - SC_GN_6: Chiusura Need_
 
 
 
-_3.4.1.5 - SC_GPR_2: Login Volontario_ 
+_3.4.1.5 - SC_GPR_2: Login Volontario_
 
-54 
+54
 
-###### _3.4.1.6 - SC_GPR_4: Modifica Profilo Volontario_ 
+###### _3.4.1.6 - SC_GPR_4: Modifica Profilo Volontario_
 
-55 
+55
 
 |**Nome scenario: SC_GPR_4 Modifica Profi**<br>**Partecipanti: Michele -> Volont**<br>|**lo Volontario**<br>**ario**<br>|
 |---|---|
@@ -921,11 +921,11 @@ _3.4.1.5 - SC_GPR_2: Login Volontario_
 
 
 
-56 
+56
 
-- _3.4.1.7 - SC_GPR_6: Visualizzazione Area Personale Volontario_ 
+- _3.4.1.7 - SC_GPR_6: Visualizzazione Area Personale Volontario_
 
-57 
+57
 
 |**Nome scenario: SC_**<br>**Pa**|**GPR_6 Visualizzazione Area**<br>**rtecipanti: Antonio -> Volont**<br>|**Personale Volontario**<br>**ario**<br>|
 |---|---|---|
@@ -935,7 +935,7 @@ _3.4.1.5 - SC_GPR_2: Login Volontario_
 
 
 
-58 
+58
 
 
 
@@ -944,11 +944,11 @@ _3.4.1.5 - SC_GPR_2: Login Volontario_
 <!-- Start of picture text -->
 Antonio verifica che tutte<br>le informazioni siano<br>corrette e, soddisfatto,<br>clicca sul pulsante "Torna<br>alla Home".<br>Il sistema reindirizza<br>Antonio alla pagina<br>principale della<br>piattaforma.<br><!-- End of picture text -->
 
-59 
+59
 
-###### _3.4.1.8 - SC_GPA_1: Candidatura Need_ 
+###### _3.4.1.8 - SC_GPA_1: Candidatura Need_
 
-60 
+60
 
 |**Nome scenario: SC_GPA_1 Candidat**<br>**Partecipanti: Luigi -> Volontar**<br>|**ura Need**<br>**io**<br>|
 |---|---|
@@ -959,7 +959,7 @@ Antonio verifica che tutte<br>le informazioni siano<br>corrette e, soddisfatto,<
 
 
 
-61 
+61
 
 
 
@@ -970,11 +970,11 @@ Antonio verifica che tutte<br>le informazioni siano<br>corrette e, soddisfatto,<
 
 
 
-62 
+62
 
-_3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico_ 
+_3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico_
 
-63 
+63
 
 |**Nome scenari**<br>**Partecipanti: Luigi -**|**o: SC_GPA_3** **Notifica Assegn**<br>**> Volontario, Giovanni-> Pub**<br>**Utente**|**azione Incarico**<br>**blico amministratore**<br>**Sistema**|
 |---|---|---|
@@ -984,7 +984,7 @@ _3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico_
 
 
 
-64 
+64
 
 
 
@@ -995,13 +995,13 @@ _3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico_
 
 
 
-65 
+65
 
-66 
+66
 
-- _3.4.1.10 - SC_GPA_5: Annullamento partecipazione ad un need_ 
+- _3.4.1.10 - SC_GPA_5: Annullamento partecipazione ad un need_
 
-67 
+67
 
 |**Nome scenario**: **SC**<br>**P**<br>|**_GPA_5 Annullamento partec**<br>**artecipanti: Anna -> Volontar**<br>|**ipazione ad un need**<br>**io**<br>|
 |---|---|---|
@@ -1013,7 +1013,7 @@ _3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico_
 
 
 
-68 
+68
 
 |Anna conferma<br>l’annullamento.||
 |---|---|
@@ -1021,11 +1021,11 @@ _3.4.1.9 - SC_GPA_3: Notifica Assegnazione Incarico_
 
 
 
-69 
+69
 
-_3.4.1.11 - SC_GPA_7: Accettazione candidatura volontario_ 
+_3.4.1.11 - SC_GPA_7: Accettazione candidatura volontario_
 
-70 
+70
 
 |**Nome scenario:**<br>**Partecip**|**SC_GPA_7 Accettazione cand**<br>**anti: Andrea -> Pubblico Amm**<br>|**idatura volontario**<br>**inistratore**<br>|
 |---|---|---|
@@ -1036,7 +1036,7 @@ _3.4.1.11 - SC_GPA_7: Accettazione candidatura volontario_
 
 
 
-71 
+71
 
 
 
@@ -1047,11 +1047,11 @@ _3.4.1.11 - SC_GPA_7: Accettazione candidatura volontario_
 
 
 
-72 
+72
 
-_3.4.1.12 - SC_GS_2: Filtraggio scoreboard per categoria_ 
+_3.4.1.12 - SC_GS_2: Filtraggio scoreboard per categoria_
 
-73 
+73
 
 |**Nome scenario: SC_GS_2 Filtraggio scoreboa**<br>**Partecipanti: Davide-> Volonta**<br>|**rd per categoria**<br>**rio**<br>|
 |---|---|
@@ -1063,76 +1063,76 @@ _3.4.1.12 - SC_GS_2: Filtraggio scoreboard per categoria_
 
 
 
-74 
+74
 
 
 
 <!-- Start of picture text -->
 Davide seleziona la<br>categoria "Alluvione" e<br>clicca sul pulsante "Applica<br>filtro".<br>Il sistema mostra, in ordine<br>decrescente di punteggio,<br>solo i volontari visibili nella<br>Scoreboard che hanno<br>accumulato punti in<br>emergenze della categoria<br>"Alluvione". Davide<br>compare al 4° posto con<br>110 punti.<br>Davide confronta i propri<br>punti con quelli degli altri<br>volontari della classifica.<br><!-- End of picture text -->
 
-##### 3.4.2 - Modello dei casi d’uso 
+##### 3.4.2 - Modello dei casi d’uso
 
-###### 3.4.2.1 - UCDs 
+###### 3.4.2.1 - UCDs
 
-Di seguito sono riportati gli UCDs per ciascuna delle gestioni individuate. 
+Di seguito sono riportati gli UCDs per ciascuna delle gestioni individuate.
 
-75 
+75
 
-###### 3.4.2.1.1 - UCD_GN 
+###### 3.4.2.1.1 - UCD_GN
 
 
 
 <!-- Start of picture text -->
 Raduna - Gestione Need<br>isualizzazione Need su<br>Mappa<br>Volontario<br><<extend>><br>Visualizzazione oe _......{. Filtraggio Need per<br>Lista Need <extend>> ategoria e per Distanza<br>Visualizzazione Dettagl)<br>il Need<br>Need —____ -eytande> --------{MMdicazioni Stradali verso<br>Modifica Need Chiusura Need<br>amministratp Pubblicazione Need Pubblicati<br>Pubblico . ! 7 Visualizzazione Need —<br><!-- End of picture text -->
 
-76 
+76
 
-###### 3.4.2.1.2 - UCD_GPR 
+###### 3.4.2.1.2 - UCD_GPR
 
 
 
 <!-- Start of picture text -->
 Raduna - Gestione<br>Profil<br>Registrazione volontario Login volontario<br>(Modifica profilo volontario<br>me Gesti 4 bila 7<br>Volontario<br>Cancellazione account Visualizzazione area<br>| = Se | |<br>Utente HD<br>| Registrazione pubblico Login pubblico |<br>amministratore amministratore<br>Modifica dati pubblico<br>amministratore<br>Pubblico<br>amministratore<br>amministratore<br>— pubblicoCancellazioneamministratre, acc o unt Personale pubbl ossualzzazione ic e 7<br><!-- End of picture text -->
 
-77 
+77
 
-3.4.2.1.3 - UCD_GPA 
+3.4.2.1.3 - UCD_GPA
 
 
 
 <!-- Start of picture text -->
 eens rosso<br>Candidatura need > <<include>> «-+----P-2-----2 need<br>Volontario ‘Check-in Need<br>‘Volontario include: Incarico<br><!-- End of picture text -->
 
-78 
+78
 
-###### 3.4.2.1.4 - UCD_GEM 
+###### 3.4.2.1.4 - UCD_GEM
 
 
 
 <!-- Start of picture text -->
 Raduna - Gestione<br>Emergenze e Monitoraggio,<br>Visualizzazione<br>emergenze attive<br>Volontario<br>| Creazione Emergenza Modifica Emergenza _<br>Visualizzazione Monitoraggio risorse sul<br>emergenze pubblico poet i<br>amministratore .<br>Pubblico amministratore<br>P| Valutazioneemergenzafinale Chiusura emergenza |<br><!-- End of picture text -->
 
-79 
+79
 
-###### 3.4.2.1.5 - UCD_GSI 
+###### 3.4.2.1.5 - UCD_GSI
 
 
 
 <!-- Start of picture text -->
 Raduna - Gestione Supporto<br>Informative<br>‘ConsultazioneadvisorChatbotAl Visualizzazione awisi<br>Volontario<br>k<br>Pubblico amministratore<br><!-- End of picture text -->
 
-###### 3.4.2.1.6 - UCD_GS 
+###### 3.4.2.1.6 - UCD_GS
 
 
 
 <!-- Start of picture text -->
 Raduna - Gestione Scoreboard<br>O Visualizzazione 2 ee >» ---filtraggio Scoreboard pel<br>‘Scoreboard extend: Categoria Raduna - Gestione Need<br>Volontario isibilita nella Scoreboard) ‘AsssegnazioneVolontarioPuntiPun \<}.~ «<iinclude: >> f=<br><!-- End of picture text -->
 
-80 
+80
 
-###### _3.4.2.2.1 - UC_GS_2 Filtraggio Scoreboard per categoria_ 
+###### _3.4.2.2.1 - UC_GS_2 Filtraggio Scoreboard per categoria_
 
-81 
+81
 
 ||**Filtraggio**<br>**Data**<br>**31/10/2026**|
 |---|---|
@@ -1153,7 +1153,7 @@ Raduna - Gestione Scoreboard<br>O Visualizzazione 2 ee >» ---filtraggio Scorebo
 
 
 
-82 
+82
 
 
 
@@ -1176,16 +1176,16 @@ Raduna - Gestione Scoreboard<br>O Visualizzazione 2 ee >» ---filtraggio Scorebo
 
 
 
-83 
+83
 
 
 
 <!-- Start of picture text -->
 Lo UC estende lo use case<br>“Visualizzazione Scoreboard” (RF_GS_1).<br>Una volta applicato, il filtro può essere<br>rimosso tramite il pulsante “Rimuovi<br>Note<br>filtro”, che riporta alla classifica generale.<br>La classifica, sia generale sia filtrata,<br>mostra solo i volontari che hanno scelto<br>di comparire nella Scoreboard (RF_GS_4).<br>Il risultato del filtraggio deve essere<br>Special Requirements<br>mostrato entro 3 secondi (RNF_P_1).<br><!-- End of picture text -->
 
-- _3.4.2.2.2 - UC_GN_1 Filtraggio Need per Categoria e per distanza_ 
+- _3.4.2.2.2 - UC_GN_1 Filtraggio Need per Categoria e per distanza_
 
-84 
+84
 
 ||**Filtraggio N**|**eed per**<br>**Data**<br>**31/10/2026**|
 |---|---|---|
@@ -1207,7 +1207,7 @@ Lo UC estende lo use case<br>“Visualizzazione Scoreboard” (RF_GS_1).<br>Una 
 
 
 
-85 
+85
 
 |**3**|**Volontario**|Seleziona una categoria e/o inserisce una distanza<br>massima e clicca sul pulsante di conferma.|
 |---|---|---|
@@ -1227,18 +1227,18 @@ Lo UC estende lo use case<br>“Visualizzazione Scoreboard” (RF_GS_1).<br>Una 
 
 
 
-86 
+86
 
 
 
 <!-- Start of picture text -->
 Mostra un messaggio di errore, invita il Volontario a<br>5.e2  Sistema  riprovare più tardi e mantiene visualizzata la lista<br>dei Need aperti.<br>Lo UC realizza il requisito RF_GN_7 ed<br>Note   estende lo use case “Visualizzazione lista<br>Need” (RF_GN_1).<br>Il risultato del filtraggio deve essere<br>Special Requirements<br>mostrato entro 3 secondi (RNF_P_1).<br><!-- End of picture text -->
 
-87 
+87
 
-_3.4.2.2.3 - UC_GN_3 Pubblicazione Need_ 
+_3.4.2.2.3 - UC_GN_3 Pubblicazione Need_
 
-88 
+88
 
 ||**Data**<br>**23/11/2026**|
 |---|---|
@@ -1259,7 +1259,7 @@ _3.4.2.2.3 - UC_GN_3 Pubblicazione Need_
 
 
 
-89 
+89
 
 |||● Emergenza (La cui scelta ricade sulle<br>emergenze attive gestite dal pubblico<br>amministratore)<br>● Nome del Need<br>● Indirizzo del luogo dell’intervento<br>● Descrizione<br>● Gravità (bassa, media, alta)<br>● Competenze richieste<br>● Mezzi e attrezzature necessari<br>● Numero di volontari richiesti|
 |---|---|---|
@@ -1278,7 +1278,7 @@ _3.4.2.2.3 - UC_GN_3 Pubblicazione Need_
 
 
 
-90 
+90
 
 |**4.a2**<br>**III Scenari**|**Sistema**<br>**o/Flusso di eventi**|Chiede la correzione dei dati. Il flusso riprende dal<br>passo 3.<br>**Alternativo:**Annullamento della pubblicazione|
 |---|---|---|
@@ -1291,11 +1291,11 @@ _3.4.2.2.3 - UC_GN_3 Pubblicazione Need_
 
 
 
-91 
+91
 
-_3.4.2.2.4 - UC_GN_5 Modifica Need_ 
+_3.4.2.2.4 - UC_GN_5 Modifica Need_
 
-92 
+92
 
 ||**Data**<br>**24/11/2026**|
 |---|---|
@@ -1315,7 +1315,7 @@ _3.4.2.2.4 - UC_GN_5 Modifica Need_
 
 
 
-93 
+93
 
 |**2**|**Sistema**|Mostra la lista dei Need attivi da lui pubblicati,<br>ciascuno con il proprio stato di copertura e il<br>pulsante "Modifica Need".|
 |---|---|---|
@@ -1334,7 +1334,7 @@ _3.4.2.2.4 - UC_GN_5 Modifica Need_
 
 
 
-94 
+94
 
 |**II Scen**<br>**6.a1**|**ario/Flusso di eve**<br>**Sistema**|**nti Alternativo**: Parametri inseriti non validi<br>Rileva campi obbligatori non compilati o valori non<br>validi (ad esempio un numero di volontari richiesti<br>inferiore a quello dei volontari già assegnati) ed<br>evidenzia i campi errati.|
 |---|---|---|
@@ -1347,11 +1347,11 @@ _3.4.2.2.4 - UC_GN_5 Modifica Need_
 
 
 
-95 
+95
 
-_3.4.2.2.5 - UC_GN_6 Chiusura Need_ 
+_3.4.2.2.5 - UC_GN_6 Chiusura Need_
 
-96 
+96
 
 ||**Data**<br>**23/11/26**|
 |---|---|
@@ -1371,7 +1371,7 @@ _3.4.2.2.5 - UC_GN_6 Chiusura Need_
 
 
 
-97 
+97
 
 |**3**|**Pubblico**<br>**Amministra**<br>**tore**|Individua il Need da chiudere e clicca sul pulsante<br>"Chiudi Need" ad esso associato.|
 |---|---|---|
@@ -1391,15 +1391,15 @@ _3.4.2.2.5 - UC_GN_6 Chiusura Need_
 
 
 
-98 
+98
 
-Lo UC include lo use case "Assegnazione punti volontario" (RF_GS_3): i punti sono calcolati in base alla gravità del Need e assegnati solo ai volontari che hanno effettuato il check-in. Al punto di estensione "Invio messaggio di ringraziamento" lo UC è esteso dallo use case "Messaggio di ringraziamento" **Note** (RF_GPA_6). Alla chiusura, le candidature ancora in attesa di valutazione vengono rifiutate automaticamente (RF_GPA_11). Se alcuni volontari non hanno effettuato il check-out, il Pubblico amministratore può registrarlo tramite lo use case "Registrazione check-out da parte del pubblico amministratore" (RF_GPA_14). **Special Requirements N/A** 
+Lo UC include lo use case "Assegnazione punti volontario" (RF_GS_3): i punti sono calcolati in base alla gravità del Need e assegnati solo ai volontari che hanno effettuato il check-in. Al punto di estensione "Invio messaggio di ringraziamento" lo UC è esteso dallo use case "Messaggio di ringraziamento" **Note** (RF_GPA_6). Alla chiusura, le candidature ancora in attesa di valutazione vengono rifiutate automaticamente (RF_GPA_11). Se alcuni volontari non hanno effettuato il check-out, il Pubblico amministratore può registrarlo tramite lo use case "Registrazione check-out da parte del pubblico amministratore" (RF_GPA_14). **Special Requirements N/A**
 
-99 
+99
 
-_3.4.2.2.6 - UC_GPR_2 Login Volontario_ 
+_3.4.2.2.6 - UC_GPR_2 Login Volontario_
 
-100 
+100
 
 ||**Data**<br>**01/11/2026**|
 |---|---|
@@ -1421,7 +1421,7 @@ _3.4.2.2.6 - UC_GPR_2 Login Volontario_
 
 
 
-101 
+101
 
 |**3**<br>**Volontario**|Inserisce le proprie credenziali e clicca sul<br>pulsante “Accedi”.|
 |---|---|
@@ -1442,7 +1442,7 @@ _3.4.2.2.6 - UC_GPR_2 Login Volontario_
 
 
 
-102 
+102
 
 ||password, per non rivelare quali indirizzi<br>sono registrati sulla piattaforma.|
 |---|---|
@@ -1450,9 +1450,9 @@ _3.4.2.2.6 - UC_GPR_2 Login Volontario_
 
 
 
-_3.4.2.2.7 - UC_GPA_1 Candidatura Need_ 
+_3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
-103 
+103
 
 ||**Data**<br>**24/11/2026**|
 |---|---|
@@ -1473,7 +1473,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-104 
+104
 
 |**2**|**Sistema**|Mostra i dettagli del Need (include "Visualizzazione<br>dettagli Need"): emergenza, indirizzo del luogo<br>dell'intervento, descrizione, gravità, competenze<br>richieste, mezzi e attrezzature necessari, numero di<br>volontari richiesti e già assegnati, insieme al<br>pulsante "Candidati".|
 |---|---|---|
@@ -1492,7 +1492,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-105 
+105
 
 |**4.b1**|**Sistema**|Rileva che il Need ha già raggiunto il numero di<br>volontari richiesto.|
 |---|---|---|
@@ -1507,11 +1507,11 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-106 
+106
 
-- 3.4.3 - Modello ad Oggetti 3.4.3.1 - Tabelle degli Oggetti 3.4.3.1.1 - OM_GPA Gestione Partecipazione e Assegnazioni 
+- 3.4.3 - Modello ad Oggetti 3.4.3.1 - Tabelle degli Oggetti 3.4.3.1.1 - OM_GPA Gestione Partecipazione e Assegnazioni
 
-107 
+107
 
 |**Nome Oggetto**|**Tipologia**|**Descrizione**|
 |---|---|---|
@@ -1522,7 +1522,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-108 
+108
 
 |CandidatiButton|Boundary|Pulsante che consente al<br>volontario di avviare la<br>candidatura al Need<br>visualizzato.|
 |---|---|---|
@@ -1536,7 +1536,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-109 
+109
 
 |InviaSollecitoButton|Boundary|Pulsante che consente al<br>pubblico amministratore<br>di inviare un sollecito ai<br>volontari idonei per un<br>Need che non ha ancora<br>raggiunto il numero di<br>volontari richiesto.|
 |---|---|---|
@@ -1550,7 +1550,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-110 
+110
 
 |EmailRingraziamentoNotice|Boundary|Messaggio di<br>ringraziamento inviato ai<br>volontari che hanno<br>partecipato a un Need,<br>alla sua chiusura, con<br>l’indicazione dei punti<br>ottenuti.|
 |---|---|---|
@@ -1563,7 +1563,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-111 
+111
 
 |EmailRifiutoCandidaturaNotice|Boundary|Email che comunica al<br>volontario il rifiuto della<br>propria candidatura.|
 |---|---|---|
@@ -1577,7 +1577,7 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-112 
+112
 
 |||dell'attività presso il<br>Need.|
 |---|---|---|
@@ -1588,11 +1588,11 @@ _3.4.2.2.7 - UC_GPA_1 Candidatura Need_
 
 
 
-113 
+113
 
-_3.4.3.1.2 - OM_GS Gestione Scoreboard_ 
+_3.4.3.1.2 - OM_GS Gestione Scoreboard_
 
-114 
+114
 
 |**Nome Oggetto**|**Tipologia**|**Descrizione**|
 |---|---|---|
@@ -1603,7 +1603,7 @@ _3.4.3.1.2 - OM_GS Gestione Scoreboard_
 
 
 
-115 
+115
 
 |||geografica interessata,<br>data di inizio e di<br>chiusura, stato (attiva,<br>chiusa). A un'emergenza<br>possono essere associati<br>zero o più Need.|
 |---|---|---|
@@ -1616,7 +1616,7 @@ _3.4.3.1.2 - OM_GS Gestione Scoreboard_
 
 
 
-116 
+116
 
 |||volontari ha accumulato<br>punti nella categoria,<br>restituisce una classifica<br>vuota.|
 |---|---|---|
@@ -1626,11 +1626,11 @@ _3.4.3.1.2 - OM_GS Gestione Scoreboard_
 
 
 
-117 
+117
 
-_3.4.3.1.3 - OM_GN Gestione Need_ 
+_3.4.3.1.3 - OM_GN Gestione Need_
 
-118 
+118
 
 |**Nome Oggetto**|**Tipologia**|**Descrizione**|
 |---|---|---|
@@ -1642,7 +1642,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-119 
+119
 
 |||accesso, contatto di<br>emergenza, posizione di<br>riferimento e raggio di<br>disponibilità,<br>competenze e mezzi<br>posseduti, disponibilità a<br>ricevere solleciti e scelta<br>di comparire o meno<br>nella Scoreboard.|
 |---|---|---|
@@ -1654,7 +1654,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-120 
+120
 
 |||dei Need aperti su una<br>mappa.|
 |---|---|---|
@@ -1668,7 +1668,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-121 
+121
 
 |ConfermaRimozioneNeedView|Boundary|Richiesta di conferma<br>della rimozione del Need<br>selezionato.|
 |---|---|---|
@@ -1682,7 +1682,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-122 
+122
 
 |ChiudiNeedButton|Boundary|Pulsante che consente al<br>pubblico amministratore<br>di avviare la chiusura di<br>un Need da lui<br>pubblicato.|
 |---|---|---|
@@ -1693,7 +1693,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-123 
+123
 
 |DettagliNeedView|Boundary|Schermata che mostra al<br>volontario i dettagli di un<br>Need selezionato.|
 |---|---|---|
@@ -1703,7 +1703,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-124 
+124
 
 |||_comandi per modificarli,_<br>_chiuderli o rimuoverli._|
 |---|---|---|
@@ -1713,7 +1713,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-3.4.3.1.4 - OM_GEM Gestione Emergenze e Monitoraggio 
+3.4.3.1.4 - OM_GEM Gestione Emergenze e Monitoraggio
 
 |**Nome Oggetto**|**Tipologia**|**Descrizione**|
 |---|---|---|
@@ -1724,7 +1724,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-125 
+125
 
 |||volontario a un Need:<br>stato (in attesa di<br>valutazione, accettata,<br>rifiutata, annullata), data<br>e ora di check-in e di<br>check-out, punti ottenuti<br>alla chiusura del Need.|
 |---|---|---|
@@ -1737,7 +1737,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-126 
+126
 
 |||stato “attiva”,<br>associandola al pubblico<br>amministratore.|
 |---|---|---|
@@ -1751,7 +1751,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-127 
+127
 
 |||numero di volontari<br>richiesti, assegnati e<br>presenti sul luogo<br>dell’intervento.|
 |---|---|---|
@@ -1765,7 +1765,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-128 
+128
 
 |||amministratore<br>l’avvenuta chiusura<br>dell’emergenza.|
 |---|---|---|
@@ -1775,7 +1775,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-###### _3.4.3.1.5 - OM_GSI Gestione Supporto Informativo_ 
+###### _3.4.3.1.5 - OM_GSI Gestione Supporto Informativo_
 
 |**Nome Oggetto**|**Tipologia**|**Descrizione**|
 |---|---|---|
@@ -1784,7 +1784,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-129 
+129
 
 |||possono essere associati<br>zero o più Need.|
 |---|---|---|
@@ -1795,7 +1795,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-130 
+130
 
 |PubblicoAmministratore|Entity|Entità che conserva i dati<br>di un pubblico<br>amministratore: dati<br>personali, credenziali di<br>accesso ed ente di<br>appartenenza.|
 |---|---|---|
@@ -1805,7 +1805,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-131 
+131
 
 |NuovoAvvisoButton|Boundary|Pulsante che consente al<br>pubblico amministratore<br>di avviare la<br>pubblicazione di un<br>nuovo avviso.|
 |---|---|---|
@@ -1818,7 +1818,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-132 
+132
 
 |VisualizzazioneAvvisiControl|Control|Gestisce il recupero degli<br>avvisi relativi alle<br>emergenze attive. Gli<br>avvisi delle emergenze<br>chiuse non vengono<br>mostrati.|
 |---|---|---|
@@ -1833,7 +1833,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-133 
+133
 
 |||l'avvenuta rimozione<br>dell'avviso.|
 |---|---|---|
@@ -1842,7 +1842,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-###### _3.4.3.1.6 - OM_GPR Gestione Profili_ 
+###### _3.4.3.1.6 - OM_GPR Gestione Profili_
 
 |**Nome Oggetto**|**Tipologia**|**Descrizione**|
 |---|---|---|
@@ -1852,7 +1852,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-134 
+134
 
 |||della sottoscrizione della<br>licenza, al di fuori delle<br>funzionalità della<br>piattaforma (sezione 1.2).|
 |---|---|---|
@@ -1868,7 +1868,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-135 
+135
 
 |ModificaProfiloVolontarioForm|Boundary|Modulo precompilato<br>con i dati del profilo del<br>volontario, che richiede<br>l’inserimento della<br>password per<br>confermare le modifiche.|
 |---|---|---|
@@ -1883,7 +1883,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-136 
+136
 
 |GestioneDisponibilitaControl|Control|Registra la disponibilità<br>del volontario a ricevere<br>solleciti.|
 |---|---|---|
@@ -1897,7 +1897,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-137 
+137
 
 |ConfermaModificaDatiNotice|Boundary|Messaggio che conferma<br>al pubblico<br>amministratore<br>l’avvenuto salvataggio<br>delle modifiche.|
 |---|---|---|
@@ -1910,7 +1910,7 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 
 
 
-138 
+138
 
 
 
@@ -1922,31 +1922,31 @@ _3.4.3.1.3 - OM_GN Gestione Need_
 <!-- Start of picture text -->
 on<br>password Sato<br>A<br>| | comarca eeteone<br>ams som cea<br>a i Neneen _<br>= easiest | nonvoenarees<br>crea» tana =<br>SS<br><!-- End of picture text -->
 
-139 
+139
 
-##### 3.4.4 - Modello Dinamico 
+##### 3.4.4 - Modello Dinamico
 
-###### 3.4.4.1. - Activity Diagram 
+###### 3.4.4.1. - Activity Diagram
 
-###### _3.4.4.1.1 - AD_GS_2 Filtraggio Scoreboard_ 
+###### _3.4.4.1.1 - AD_GS_2 Filtraggio Scoreboard_
 
 
 
 <!-- Start of picture text -->
 Volontario ‘Sistema<br>ditveggi ta Scoreboard<br>Moora un moaio peri fivaggo<br>|| elenco dele categorie i emergenza<br>tomes<br>; essere a<br>hon Pulao conera<br>Vera veka ta<br>CS teense<br>netcapers Scoreboardoa puntogg categeiaslonta ltcategoriael volarale emergence ceteoatavba fede compo “CatagoisGausa<br>A, teoentn<br>busememe) (A,RRecuperopeers rhuscho]nra Rilevairecuperun erroredt puneag durante<br>Rileva che nessun volontario Mostra la classifica dei volontari ‘Mostra un messaggio di errore &<br>isl‘cumneta patScreedpera categoriaha ancora checater hao seleonat,naccumula pur rng nla manne‘iettcavaizzata gone<br>sccompagnata do un messagg0<br>irate<br>Chae Wreae a rag<br>manne visa a<br>iti geraae<br><!-- End of picture text -->
 
-140 
+140
 
-###### 3.4.4.2. - Sequence Diagram 
+###### 3.4.4.2. - Sequence Diagram
 
-###### _3.4.4.2.1 - SD_GS_2 Filtraggio ScoreBoard_ 
+###### _3.4.4.2.1 - SD_GS_2 Filtraggio ScoreBoard_
 
 
 
 <!-- Start of picture text -->
 344.21-80_682 Fitraggio Scoreboard per categoria<br>Voiontx0 ‘ScoreboardView Categoria “Candidatura -Volontario<br>1 intraieceConComandoFito() (o)<br>2 ccreaten FrtraggioScoreboardContrl<br>3: getCategorie()<br>[J[s:tstacategarie re)<br>5: creaton(ataCatogoa) FrtroscoreboardForm<br>[oopJ fesssera non stenosis aaa non anni [<br>[resco& selezionaCategoriaE Conferma(categoria) po<br>7: applcaFo(categos)<br>|8_verificaCategoria(categoria)<br>i<br>[opt veeons egarseenonn<br>5 evdencaCampoERichiedCategra)<br>40% anna)<br>ooo adaeS—@éJ}SX——T_—__——[—}<br>a<br>12: chiudiModulo()<br>13: maneniClasiicaGenealed<br>is"<br>“14 gotCandidatwr8Catogoacatogaa)<br>Fa Tera nrcerpaor cc |<br>15 erreRecupero<br>16 mostaErore)<br>19 getvisbitaScoreboar)<br>[[2o:vstaa<br>21: caleoaPuntiPerVolotariistaCanddatire, vst)<br>[Cait Tinessun puntegaior<br>22 mosraClassifeaVuotaContessa9900<br>=<br>|23: ordinaDecrescente(classitica)<br>24 agora Caseia(clastica) i<br>< 25. mostaClassitea)0)<br><!-- End of picture text -->
 
-141 
+141
 
 
 
@@ -1955,62 +1955,62 @@ Volontario ‘Sistema<br>ditveggi ta Scoreboard<br>Moora un moaio peri fivaggo<b
 
 
 
-_3.4.4.2.3 -SD_GPA_1 - Candidatura need_ 
+_3.4.4.2.3 -SD_GPA_1 - Candidatura need_
 
 
 
 <!-- Start of picture text -->
 aE<br><!-- End of picture text -->
 
-In questa sezione sono presenti gli StateChart diagram, con lo scopo di descrivere formalmente il comportamento dei singoli oggetti 
+In questa sezione sono presenti gli StateChart diagram, con lo scopo di descrivere formalmente il comportamento dei singoli oggetti
 
-3.4.4.3. - Statechart diagram 
+3.4.4.3. - Statechart diagram
 
-142 
+142
 
-###### _3.4.4.3.1 - SCD_GN_1: Need_ 
+###### _3.4.4.3.1 - SCD_GN_1: Need_
 
 
 
 <!-- Start of picture text -->
 pubblicazioneNeed<br>annutamentoParteipazione (vlontar assegnao] /decrementaVolontarAssegnat<br>mmodificaNeed ! aggiomaDat!<br>Aperto °olontarssegnat i = voonanFichiest4<br>O accettazioneCandidatura Copertois<br>JincrementaVolontariAssegnati_ |\on'a"™sseanala  = volontanRichiest]amemas<br>chiusuraNeed<br>[Tut volta con checkin hano eft check ut<br>rimozioneNeed<br>°<br><!-- End of picture text -->
 
-143 
+143
 
-_3.4.4.3.2 - SCD_GPA_1: Candidatura_ 
+_3.4.4.3.2 - SCD_GPA_1: Candidatura_
 
 
 
 <!-- Start of picture text -->
 cancdatraNecd<br>Peston oe)<br>O Inattesa di checkin<br>titoConddatr, chackln eden i<br>‘oan ‘rogitraGheckn<br>rittata checkOutepsraCheckOut<br>Arita terminata<br>nnlamentoPtecpazione sssegnazionePuntipunt)reget<br>snnlamentoPartecipaon<br>Annulata Wed nis<br>timozioneNeed<br><!-- End of picture text -->
 
-###### 3.4.5. - Interfaccia Utente 
+###### 3.4.5. - Interfaccia Utente
 
-###### _3.4.5.1 - Path Navigazionali_ 
+###### _3.4.5.1 - Path Navigazionali_
 
-Di seguito sono riportati i navigational path atti a descrivere l’esperienza di navigazione di Volontari e Pubblica Amministrazione all’interno del sistema, delineando la sequenza logica e organizzata di passi che conduce dal punto di ingresso fino al raggiungimento di uno specifico obiettivo. 
+Di seguito sono riportati i navigational path atti a descrivere l’esperienza di navigazione di Volontari e Pubblica Amministrazione all’interno del sistema, delineando la sequenza logica e organizzata di passi che conduce dal punto di ingresso fino al raggiungimento di uno specifico obiettivo.
 
-144 
+144
 
-_3.4.5.1.1 - NP_GPR_1 Volontario_ 
+_3.4.5.1.1 - NP_GPR_1 Volontario_
 
 
 
 <!-- Start of picture text -->
 Gm)<br>GS) C=<br><!-- End of picture text -->
 
-_3.4.5.1.2 - NP_GPR_2 Pubblico Amministratore_ 
+_3.4.5.1.2 - NP_GPR_2 Pubblico Amministratore_
 
 
 
 <!-- Start of picture text -->
 ae<br>ce<br>ToSom} {erase=)<br>e3) >) eo! (mre)<br>— woananes ) oe)<br>1-ex) &= ;<br>= =| Ne &<br>om) GE)<br><!-- End of picture text -->
 
-###### _3.4.5.2 - Mock up_ 
+###### _3.4.5.2 - Mock up_
 
-Di seguito sono riportati i principali mock up esemplificativi ed utili alla visualizzazione del sistema. 
+Di seguito sono riportati i principali mock up esemplificativi ed utili alla visualizzazione del sistema.
 
-145 
+145
 
 
 
@@ -2022,7 +2022,7 @@ Di seguito sono riportati i principali mock up esemplificativi ed utili alla vis
 <!-- Start of picture text -->
 Raduna<br>Need vicino a te<br>| tuo tempo pud fare ladifferenza.<br>i rremoti<br>ALLUVION! +150 xP<br>{nl Aiutaaripartireil quartiere<br>2 Navile, Bologna - 2,4 km<br>TERREMOTI +200 xP<br>Porta beni essenziali<br>alle famiglie<br>aco San Donato - 6,8 km<br>Vedi Need<br>INCENOI +100 xP<br>Ripulisci i sentieri<br>dopo I'incendio<br>Colli bolognesi - 9,2 km<br>Vedi Need<br>a] th A<br>Need 2<br><!-- End of picture text -->
 
-146 
+146
 
 
 
@@ -2034,7 +2034,7 @@ Raduna<br>Notizie dalla comunita<br>Sey nndMaes,(es as =,<br>: Le Se rie<br>—~
 <!-- Start of picture text -->
 a<br>(J Raduna<br>Notizie dalla comunita<br>Lie"  Mao.=a fy 7 | QuaRTIERE .<br>“| Lee <e *s) iM<br>Lt gee fai<br>Piccoli gesti. Una<br>comunita pit forte.<br>PREVENZIONE i<br>i r<br>Cosa mettere nel kit<br>per le alluvioni?<br>Il primo soccorso mM<br>inizia dalla fiducia.<br>© oh a<br><!-- End of picture text -->
 
-147 
+147
 
 
 
@@ -2046,7 +2046,7 @@ Raduna<br>ScoreBoard<br>Ogni Need completato lascia il segno<br>Tuo marro<br>1.2
 <!-- Start of picture text -->
 JFD Raduna<br>ScoreBoard<br>Ogni Need completato lascia il segno.<br>‘Tuo mParro<br>1.240 #8<br>Livello5 «Al fianco della comunita<br>ScoreBoard<br>a g Elena Rossi 2.860<br>A 2 Marco Bianchi 2.540<br>Z Giulia Conti 2.310<br>a OS] Luca Ferrari 2.080<br>. Anna Romano 1.870<br>completat ”<br>SSBF 16 Need<br>8 o Sofia Moretti @D 1.240 |<br>L eh )<br>Need Notizie ScoreBoard Profilo<br><!-- End of picture text -->
 
-148 
+148
 
 
 
@@ -2058,7 +2058,7 @@ Fe<br>(J Raduna<br>|| tuo profilo Modifica<br>Il tuo impegno, un impatto concret
 <!-- Start of picture text -->
 Raduna<br>Il tuo profilo fcwe<br>Il tuo impegno, un impatto concret<br>5 Sofia Moretti<br>Volontaria - Bologna<br>Volontaria veriticata<br>Livello 5 1.240 XP<br>260 XP al livello 6<br>Informazioni personali<br>sofia.moretti@example.com<br>Bologna, Italia<br>Fine settimana<br>Le tue competenze<br>Logistica<br>Ultimo Need completato Tutti<br>ge Aiuto alluvione - Navile #150xP<br>Profilo<br><!-- End of picture text -->
 
-149 
+149
 
 
 
@@ -2070,7 +2070,7 @@ Raduna<br>Il tuo profilo fcwe<br>Il tuo impegno, un impatto concret<br>5 Sofia M
 <!-- Start of picture text -->
 @ Raduna D> soa ore<br>fom] Need vicino a te<br>Ow 4a N<br>~~ (es2)) Vy)<br>Aiuta il quartiere Porta beni essenziali Ripulisci i sentieri<br>aripartire alle famiglie dopo I'incendio<br>—=<br><!-- End of picture text -->
 
-150 
+150
 
 
 
@@ -2082,7 +2082,7 @@ Raduna @core morons<br>Notizie dalla comunita<br>Note ; oo<br>|<br>fh ; . aaa }<
 <!-- Start of picture text -->
 © Raduna D> sora Moret<br>Sm Notizie dalla comunita<br>@ 2 bear<br>a Py = '.@ —_—<br>* on in de ce a per le alluvioni?<br>Piccoli gesti. Una<br>comunita pit forte.<br>primo soccorso<br>inizia dalla fiducia.<br><!-- End of picture text -->
 
-151 
+151
 
 
 
@@ -2094,7 +2094,7 @@ Raduna @core rors<br>ScoreBoard<br>ScoreBoard =<br>Cesitee =<br>wy<br>; 1.240 »
 <!-- Start of picture text -->
 © Raduna Osos ore<br>ela ScoreBoard<br>Notizie<br>ScoreBoard<br>a 1.240» #8<br>Py @ Marco Bianchi 2.540 cee Nees meee<br>. & Gila Cont 2.310<br>a & Luca Ferrari 2.080 = Qaqog<br>o-— m ——s<br>8 Qe SofiaMoreti 1.240 |<br><!-- End of picture text -->
 
-152 
+152
 
 
 
@@ -2106,21 +2106,21 @@ Il tuo profilo Mocca<br>F.%. Sofia Moretti<br>fh Informazioni personali<br>12 36
 <!-- Start of picture text -->
 @ Raduna D> Sota ore<br>eine Il tuo profilo Motes<br>Informazioni personali<br>Ay reas G Sofia Moretti<br>Liao s 12103<br>12 36 #8<br>‘eso y completa Ore gectea osulne cate Le tue competenre:<br>Utime Need completato<br>e Auto atuvione - Navile +150xP<br><!-- End of picture text -->
 
-153 
+153
 
 
 
 <!-- Start of picture text -->
 &)Fe Raduna<br>€ Torna ai Need<br>ALLUVIONI +150 XP<br>Aiuta il quartiere<br>a ripartire<br>Navile, Bologna - 2,4 km<br>at Il tuo tempo pud fare<br>Sa~—a la differenza.<br>Di cosa c’é bisogno<br>Dopo Ialluvione, il quartiere ha bisogno di una mano.<br>Aiutaa ripulire gli spazi e a sostenere le persone<br>colpite, insieme agli altri volontari<br>Cosa farai<br>+ Rimuovere fango e piccoli detriti<br>* Riordinaregli spazi indicati<br>+ Supportare la distribuzione di beni<br>Come prepararti<br>Porta guanti da lavoro e scarpe chiuse. Segui le<br>indicazioni del coordinamento e accedi solo alle<br>aree autorizzate.<br>Unisciti ai volontari<br>3 volontari su 8 partecipano<br>5 posti disponibili<br>Orario e punto dncontro saranno<br>confermati dal coordinamento.<br>Completa il Need e ottieni +150 XP<br>News Classifica Profil<br><!-- End of picture text -->
 
-154 
+154
 
 
 
 <!-- Start of picture text -->
 (J- Raduna<br>€ Torna ai Need<br>ALLUVIONI +150 XP<br>Aiuta il quartiere<br>a ripartire<br>Navile, Bologna - 2,4 km<br>cayEL IltuoCsiiadifferenza. tempo pud fare<br>a<br>Di cosa c’é bisogno<br>Dopo ralluvione, il quartiere ha bisogno di una mano.<br>Aiuta a ripulire gli spazi e a sostenere le persone<br>colpite, insieme agli altri volontari.<br>Cosa farai<br>* Rimuovere fango e piccoli detriti<br>* Riordinare gli spazi indicati<br>* Supportare la distribuzione di beni<br>Come prepararti<br>Porta guanti da lavoro e scarpe chiuse. Segui le<br>indicazioni del coordinamento e accedi solo alle<br>aree autorizzate.<br>Unisciti ai volontari<br>3 volontari su 8 partecipano<br>5 posti disponibili<br>Orario e punto d'incontro saranno<br>confermati dal coordinamento.<br>Completa il Need e ottieni +150 XP<br>th a<br>News Classifica profilo.<br><!-- End of picture text -->
 
-155 
+155
 
 
 
@@ -2132,7 +2132,7 @@ Raduna @ oot ore<br>Aiuta il quartiere<br>5<br>th a ripartire Int<br>:<br>Unisci
 <!-- Start of picture text -->
 9 Raduna D sota ore<br>EE Notii aripartireAiuta il quartiere oOa><br>A Profile<br>Unisciti ai volontari<br>Dicosa c’é bisogno 3 volontari su 8 partecipano<br>Cosa farai<br>Come prepararti<br><!-- End of picture text -->
 
-156 
+156
 
 
 
@@ -2144,7 +2144,7 @@ Raduna @ wet ore<br>Aiuta il quartiere<br>5<br>th a ripartire Int<br>:<br>Unisci
 <!-- Start of picture text -->
 9 Raduna D sota ore<br>BE Notii Aiutaaripartireil quartiere oOa<br>A Profilo<br>Unisciti ai volontari<br>Dicosa c’é bisogno 3 volontari su 8 partecipar<br>Cosa farai<br>Come prepararti<br><!-- End of picture text -->
 
-157 
+157
 
 
 
@@ -2156,7 +2156,7 @@ v<br>rom AssistenteAssistentevirtuale Raduna IA Nuova<br>Per le emergenze chiama
 <!-- Start of picture text -->
 AssistenteAssistente virtuale Raduna IA ie<br>Per le emergenze chiama il 112.<br>Lassistente non sostituisce i soccorsi.<br>Raduna ia<br>Ciao Sofia! Ti aiuto a prepararti per dare una<br>mano!<br>Sto andando ad un’ alluvione a Navile,<br>cosa devo portare?<br>aduna ia<br>Prima di partire, contatta il coordinamento:<br>intervieni solo se autorizzata.<br>Porta con te:<br>* Guanti da lavoro e calzature protettive<br>impermeabili<br>* Abiti coprenti, un cambio asciutto e acqua<br>potabile.<br>* Telefono carico e power bank.<br>Conferma i DPI richiesti con il<br>coordinamento. Non entrare nell'acqua<br>alluvionale o in edifici danneggiati<br>Cosa devo portare? Come partecipo?<br>©2) |=] dh AQ<br><!-- End of picture text -->
 
-158 
+158
 
 
 
@@ -2168,11 +2168,11 @@ AssistenteAssistente virtuale Raduna IA ie<br>Per le emergenze chiama il 112.<br
 <!-- Start of picture text -->
 Raduna @ eter<br>Assistente IA aor chat<br>erminecna come posso sitar<br>AssistentotA sto andandoad un atuvioneaNave, cosa devo portare? ce unlona Rad<br><!-- End of picture text -->
 
-159 
+159
 
-### **4 - Glossario** 
+### **4 - Glossario**
 
-Di seguito sono definiti i termini di dominio utilizzati nel presente documento. 
+Di seguito sono definiti i termini di dominio utilizzati nel presente documento.
 
 |**Termine**|**Definizione**|
 |---|---|
@@ -2190,7 +2190,7 @@ Di seguito sono definiti i termini di dominio utilizzati nel presente documento.
 
 
 
-160 
+160
 
 |Emergenza|Evento calamitoso (ad esempio<br>un’alluvione o un terremoto) creato e<br>gestito da un pubblico<br>amministratore, che raggruppa i Need<br>pubblicati per farvi fronte.|
 |---|---|
@@ -2208,7 +2208,7 @@ Di seguito sono definiti i termini di dominio utilizzati nel presente documento.
 
 
 
-161 
+161
 
 ||modo decrescente per punti<br>accumulati, filtrabile per categoria di<br>emergenza.|
 |---|---|
@@ -2220,5 +2220,4 @@ Di seguito sono definiti i termini di dominio utilizzati nel presente documento.
 
 
 
-162 
-
+162
