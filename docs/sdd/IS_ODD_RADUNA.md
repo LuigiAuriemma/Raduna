@@ -1,81 +1,96 @@
+# RADUNA – Cenni di Object Design Document (ODD)
 
+> Versione Markdown dell'ODD aggiornato, ripulita per la consultazione da parte degli agenti.
+> Le immagini sono sostituite da descrizioni testuali, confrontate con i modelli in `docs/modelli/`.
+> Le righe che iniziano con "Nota di conversione" non fanno parte del documento originale.
 
-# **_RADUNA CENNI DI OBJECT DESIGN DOCUMENT_** 
+## Revision History
 
-## **Revision History** 
-
-|**Data**|**Versione**|**Descrizione**|**Autori**|
+| Data | Versione | Descrizione | Autori |
 |---|---|---|---|
-|26/11/2026|0.1|Prima stesura del<br>documento.<br>Aggiunta del 1 Design<br>Pattern: Observer|GDC,SS|
-|26/11/2026|0.2|Aggiunta del 2 Design<br>Pattern: Proxy<br>Aggiunto sommario.|EM,FS|
+| 26/11/2026 | 0.1 | Prima stesura del documento. Aggiunta del 1° Design Pattern: Observer | GDC, SS |
+| 26/11/2026 | 0.2 | Aggiunta del 2° Design Pattern: Proxy. Aggiunto sommario. | EM, FS |
 
+## Team Members
 
+| Acronimo | Ruolo |
+|---|---|
+| CA | Team Member, gestione backend |
+| RB | Team Member, gestione frontend |
+| GDC | Team Member |
+| SS | Team Member |
+| FS | Team Member, gestione frontend |
+| EM | Team Member, gestione backend/database |
 
-## **Sommario** 
+## 1 - Design pattern: Observer
 
-|**REVISION HISTORY …………………………………………………………………………………………………..2**|
-|---|
-|**SOMMARIO ………………………………………………………………………………………………………….……2**|
-|**TEAM MEMBERS ………………………………………………………………………………………………………3**|
-|**1 - Design pattern: Observer …………………………………………………………………………..………4**|
-|**2 - Design pattern: Proxy……..……………………………………………………………………………..……6**|
+In Raduna, ogni Pubblico Amministratore ha la possibilità di chiudere un Need al termine dell'intervento operativo sul campo. La chiusura di un Need comporta automaticamente l'esecuzione di più operazioni verso i volontari coinvolti: l'assegnazione dei punti in classifica in base alla gravità del Need per i volontari che hanno effettuato il check-in, l'invio di un messaggio email di ringraziamento ai partecipanti e il rifiuto automatico delle candidature ancora in attesa di valutazione.
 
+Senza un modello strutturato, il sistema potrebbe diventare rigido e difficile da manutenere poiché la chiusura di ciascun Need richiederebbe di invocare direttamente e pedissequamente tutti i componenti dei diversi sottosistemi interessati (Gestione Scoreboard e Gestione Partecipazione e Assegnazioni), creando un forte accoppiamento.
 
+Questo meccanismo di aggiornamento e notificazione alla chiusura di un Need rientra perfettamente nelle casistiche affrontate dal design pattern Observer. Si ricorda che quest'ultimo è utilizzato per definire una relazione uno a molti tra oggetti, in cui un oggetto detto "Subject" mantiene una lista di altri oggetti dipendenti, detti "Observer", e li notifica automaticamente ogni volta che si verifica un cambiamento di stato (nel caso di Raduna, il passaggio dello stato del Need a "chiuso").
 
-## **Team Members** 
+Ad esempio: si supponga che un Pubblico Amministratore chiuda un Need di gravità media a cui hanno partecipato 12 volontari. Al cambio di stato del Need, tutti gli observer registrati vengono notificati automaticamente: l'observer della Scoreboard accredita 20 punti a ciascuno dei 12 volontari con check-in, mentre l'observer delle partecipazioni invia loro l'email di ringraziamento e rifiuta le eventuali candidature rimaste in sospeso.
 
-|**Nome**|**Ruolo**|**Acronimo**|**Contatti**|
-|---|---|---|---|
-|Carmine Amato|Team Member,<br>gestione backend|CA|C.AMATO43@STU<br>DENTI.UNISA.IT|
-|Raffaele Barbaro|Team Member,<br>gestione frontend|RB|R.BARBARO2@ST<br>UDENTI.UNISA.IT|
-|Giuseppe Di<br>Capua|Team Member|GDC|G.DICAPUA18@ST<br>UDENTI.UNISA.IT|
-|Simone Soldà|Team Member|SS|S.SOLDA1@STUDE<br>NTI.UNISA.IT|
-|Francesco<br>Sannella|Team Member,<br>gestione frontend|FS|F.SANNELLA@ST<br>UDENTI.UNISA.IT|
-|Enrico Marrazzo|Team<br>Member,gestione<br>backend/database|EM|E.MARRAZZO6@S<br>TUDENTI.UNISA.IT|
+### Diagramma: Design Pattern Observer (schema generale)
 
+- **Subject**: mantiene `observers` (1..*); metodi `Attach(Observer): void`, `Detach(Observer): void`, `Notify(): void`. In `Notify()`: `foreach (o in observers) { o.Update(); }`.
+- **ConcreteSubject** (estende Subject): attributo `subjectState`; metodi `GetState()`, che restituisce `subjectState`, e `SetState()`.
+- **Observer** (interfaccia): `Update(): void`.
+- **ConcreteObserver** (implementa Observer): attributo `observerState` e riferimento `subject` al ConcreteSubject; costruttore `ConcreteObserver(ConcreteSubject)`, metodo `Update(): void`.
 
+### Diagramma: Design Pattern Observer in Raduna
 
-## **1 - Design pattern: Observer** 
+Modello: `docs/modelli/observer.drawio.xml`.
 
-In Raduna, ogni Pubblico Amministratore ha la possibilità di chiudere un Need al termine dell’intervento operativo sul campo. La chiusura di un Need comporta automaticamente l’esecuzione di più operazioni verso i volontari coinvolti: l’assegnazione dei punti in classifica in base alla gravità del Need per i volontari che hanno effettuato il check-in, l’invio di un messaggio email di ringraziamento ai partecipanti e il rifiuto automatico delle candidature ancora in attesa di valutazione. 
+- **ObservableNeed** (interfaccia, ruolo Subject):
+  - `attach(NeedObserver): void`
+  - `detach(NeedObserver): void`
+  - `notify(): void`
+- **Need** (implementa ObservableNeed, ruolo ConcreteSubject):
+  - attributi: `nome: String`, `descrizione: String`, `indirizzoIntervento: String`, `gravita: String`, `numeroVolontariRichiesti: int`, `numeroVolontariAssegnati: int`, `stato: String`, `observers: NeedObserver[0..*]`
+  - metodi: `attach(NeedObserver): void`, `detach(NeedObserver): void`, `notify(): void`, `chiudiNeed(): void`
+- **NeedObserver** (interfaccia, ruolo Observer): `update(Need): void`
+- **AssegnazionePuntiObserver** (implementa NeedObserver): attributo `need: ObservableNeed`; metodo `update(Need): void`.
+- **RingraziamentoObserver** (implementa NeedObserver): attributo `need: ObservableNeed`; metodo `update(Need): void`.
 
-Senza un modello strutturato, il sistema potrebbe diventare rigido e difficile da manutenere poiché la chiusura di ciascun Need richiederebbe di invocare direttamente e pedissequamente tutti i componenti dei diversi sottosistemi interessati (Gestione Scoreboard e Gestione Partecipazione e Assegnazioni), creando un forte accoppiamento. 
+Relazioni: il soggetto **notifica** i propri `observers` (0..*); ogni observer concreto **osserva** un `need`.
 
-Questo meccanismo di aggiornamento e notificazione alla chiusura di un Need rientra perfettamente nelle casistiche affrontate dal design pattern Observer. Si ricorda che quest’ultimo è utilizzato per definire una relazione uno a molti tra oggetti, in cui un oggetto detto "Subject" mantiene una lista di altri oggetti dipendenti, detti "Observer", e li notifica automaticamente ogni volta che si verifica un cambiamento di stato (nel caso di Raduna, il passaggio dello stato del Need a "chiuso"). 
+> Nota di conversione: il testo affida agli observer anche il rifiuto automatico delle candidature in attesa, ma il diagramma non indica quale classe lo esegue.
 
-Ad esempio: si supponga che un Pubblico Amministratore chiuda un Need di gravità media a cui hanno partecipato 12 volontari. Al cambio di stato del Need, tutti gli observer registrati vengono notificati automaticamente: l’observer della Scoreboard accredita 20 punti a ciascuno dei 12 volontari con check-in, mentre l’observer delle partecipazioni invia loro l’email di ringraziamento e rifiuta le eventuali candidature rimaste in sospeso. 
+## 2 - Design pattern: Proxy
 
+In Raduna, ogni Pubblico Amministratore opera per conto di un singolo ente sottoscrittore e può agire soltanto sulle risorse che appartengono al proprio ente. In particolare può modificare, rimuovere e chiudere esclusivamente i Need pubblicati dal proprio ente. Sempre e solo per i volontari assegnati a quei Need, può consultare il recapito telefonico e il contatto di emergenza e registrarne il check-out quando non è stato effettuato. Queste operazioni non possono essere eseguite dai Volontari.
 
+Senza un modello strutturato, il sistema potrebbe diventare rigido e difficile da manutenere. Ciascuna operazione del sottosistema Gestione Need dovrebbe infatti verificare da sé, in modo ripetuto, il ruolo dell'utente e l'ente di appartenenza della risorsa, mescolando i controlli di sicurezza con la logica di business. Ogni nuova funzionalità richiederebbe di replicare gli stessi controlli, con il rischio concreto di dimenticarne qualcuno e di esporre dati sensibili dei volontari, in contrasto con l'obiettivo di design "Sicurezza e protezione dati" e con il GDPR.
 
-<!-- Start of picture text -->
-DESIGN PATTERN OBSERVER<br>Subject<br>Notify() {<br>foreach (o in observers) { + Attach(Observer): void<br>一o.Update(); + Notify(): void+ Detach(Observer): void<br>-observers<br>1..*<br>««Interface»»<br>Observer<br>+ Update(): void<br>ConcreteObserver<br>- observerState<br>+ ConcreteObserver(ConcreteSubject)<br>+ Update(): void<br>-subject<br>ConcreteSubject<br>+ subjectState<br>+ GetState()<br>+ SetState()<br>GetState() {<br>return subjectState;<br>{<br>DESIGN PATTERN OBSERVER DI RADUNA<br><!-- End of picture text -->
+Questo meccanismo di controllo degli accessi rientra perfettamente nelle casistiche affrontate dal design pattern **Proxy**, più nello specifico dal **Protection Proxy**. Si ricorda che quest'ultimo è utilizzato per fornire un oggetto sostituto, detto "Proxy", che espone la stessa interfaccia dell'oggetto reale, detto "RealSubject", e ne controlla l'accesso. Il Proxy riceve le richieste del client e verifica che questo disponga dei permessi necessari. Solo in caso affermativo inoltra la richiesta al RealSubject, altrimenti la rifiuta. Nel caso di Raduna, il controllo verifica che l'utente sia un Pubblico Amministratore e che la risorsa richiesta appartenga al suo ente.
 
+Ad esempio: si supponga che durante un'alluvione due enti gestiscano Need nella stessa zona, il Comune di Salerno e la Protezione Civile di Napoli. Il Pubblico Amministratore del Comune di Salerno prova a visualizzare il recapito telefonico e il contatto di emergenza dei 15 volontari assegnati a un Need pubblicato dalla Protezione Civile di Napoli. La richiesta viene **intercettata dal Proxy**, che rileva che il Need **non appartiene** all'ente del richiedente e la **rifiuta** senza mai inoltrarla all'oggetto reale. I **dati personali** dei volontari restano così **riservati**. Allo stesso modo, se lo stesso Pubblico Amministratore tentasse di chiudere quel Need, il Proxy bloccherebbe l'operazione. Di conseguenza non verrebbero notificati gli observer descritti nel capitolo 1 e non verrebbero assegnati punti né inviate email di ringraziamento in modo improprio.
 
+### Diagramma: Design Pattern Proxy (schema generale)
 
-<!-- Start of picture text -->
-<<|nterface>><br>ObservableNeed<br>+ attach(NeedObserver): void<br>+ detach(NeedObserver): void<br>+ notify(): void△<br>Need<br>- nome: String<br>- descrizione: String<br>- indirizzolntervento: String<br>- gravita: String<br>- numeroVolontariRichiesti: int<br>- numeroVolontariAssegnati: int<br>- stato: String<br>- observers: NeedObserver[0.."]<br>+ detach(NeedObserver): void+ attach(NeedObserver): void osserva-need<br>+ notify(): void<br>+ chiudiNeed(): void<br>notifica<br>-observers<br>0..<br>«<Interface>»<br>NeedObserver<br>+ update(Need): void<br>AssegnazionePuntiObserver RingraziamentoObserver<br>- need: ObservableNeed - need: ObservableNeed<br>+ update(Need): void + update(Need): void<br><!-- End of picture text -->
+Modello: `docs/modelli/DiagrammaDesignPatternProxy.drawio.xml`.
 
-## **2 - Design pattern: Proxy** 
+- **Client**: usa ServiceInterface.
+- **ServiceInterface** (interfaccia): `operation()`.
+- **Service** (implementa ServiceInterface, ruolo RealSubject): `operation()`.
+- **Proxy** (implementa ServiceInterface): attributo `realService: Service`; costruttore `Proxy(s: Service)`, metodi `checkAccess()` e `operation()`. In `operation()`: `if (checkAccess()) { realService.operation(); }`.
 
-In Raduna, ogni Pubblico Amministratore opera per conto di un singolo ente sottoscrittore e può agire soltanto sulle risorse che appartengono al proprio ente. In particolare può modificare, rimuovere e chiudere esclusivamente i Need pubblicati dal proprio ente. Sempre e solo per i volontari assegnati a quei Need, può consultare il recapito telefonico e il contatto di emergenza e registrarne il check-out quando non è stato effettuato. Queste operazioni non possono essere eseguite dai Volontari. 
+### Diagramma: Design Pattern Proxy in Raduna
 
-Senza un modello strutturato, il sistema potrebbe diventare rigido e difficile da manutenere. Ciascuna operazione del sottosistema Gestione Need dovrebbe infatti verificare da sé, in modo ripetuto, il ruolo dell'utente e l'ente di appartenenza della risorsa, mescolando i controlli di sicurezza con la logica di business. Ogni nuova funzionalità richiederebbe di replicare gli stessi controlli, con il rischio concreto di dimenticarne qualcuno e di esporre dati sensibili dei volontari, in contrasto con l'obiettivo di design "Sicurezza e protezione dati" e con il GDPR. 
+Modello: `docs/modelli/ImplementazioneProxyLambda.drawio.xml`.
 
-Questo meccanismo di controllo degli accessi rientra perfettamente nelle casistiche affrontate dal design pattern **Proxy** , più nello specifico dal **Protection Proxy** . Si ricorda che quest'ultimo è utilizzato per fornire un oggetto sostituto, 
+- **DatiNeedControl** (ruolo Client): usa l'interfaccia GestioneNeed.
+- **GestioneNeed** (interfaccia):
+  - `modificaNeed(Need): void`
+  - `rimuoviNeed(Need): void`
+  - `chiudiNeed(Need): void`
+  - `getRecapitiVolontari(Need): List<Volontario>`
+  - `registraCheckOut(Need, Volontario): void`
+- **RealGestioneNeed** (implementa GestioneNeed, ruolo RealSubject): gli stessi cinque metodi.
+- **GestioneNeedProxy** (implementa GestioneNeed, ruolo Proxy):
+  - attributi: `gestioneNeed: RealGestioneNeed`, `utente: Utente`
+  - metodi: gli stessi cinque, più `verificaAccesso(Need): boolean`
 
-detto "Proxy", che espone la stessa interfaccia dell'oggetto reale, detto "RealSubject", e ne controlla l'accesso. Il Proxy riceve le richieste del client e verifica che questo disponga dei permessi necessari. Solo in caso affermativo inoltra la richiesta al RealSubject, altrimenti la rifiuta. Nel caso di Raduna, il controllo verifica che l'utente sia un Pubblico Amministratore e che la risorsa richiesta appartenga al suo ente. 
-
-Ad esempio: si supponga che durante un'alluvione due enti gestiscano Need nella stessa zona, il Comune di Salerno e la Protezione Civile di Napoli. Il Pubblico Amministratore del Comune di Salerno prova a visualizzare il recapito telefonico e il contatto di emergenza dei 15 volontari assegnati a un Need pubblicato dalla Protezione Civile di Napoli. La richiesta viene **intercettata dal Proxy** , che rileva che il Need **non appartiene** all'ente del richiedente e la **rifiuta** senza mai inoltrarla all'oggetto reale. I **dati personali** dei volontari restano così **riservati** . Allo stesso modo, se lo stesso Pubblico Amministratore tentasse di chiudere quel Need, il Proxy bloccherebbe l'operazione. Di conseguenza non verrebbero notificati gli observer descritti nel capitolo 1 e non verrebbero assegnati punti né inviate email 
-
-di ringraziamento in modo improprio. 
-
-
-
-<!-- Start of picture text -->
-DESIGN PATTERN PROXY<br><<Interface>><br>Servicelnterface<br>Client<br>+operation()<br>Proxy Service<br>- realService: Service<br>+ Proxy (s: Service) + operation()<br>+checkAccess()<br>+operation()<br>if (checkAccess())<br>realService.operation()<br>DESIGN PATTERN PROXY IN RADUNA<br><!-- End of picture text -->
-
-
-
-<!-- Start of picture text -->
-<<Interface>><br>GestioneNeed<br>DatiNeedControl + modificaNeed(Need): void<br>+ rimuoviNeed(Need): void<br>+ chiudiNeed(Need): void<br>+ getRecapitiVolontari(Need):List<Volontario><br>+registraCheckOut(Need,Volontario): void<br>GestioneNeedProxy RealGestioneNeed<br>-gestioneNeed:RealGestioneNeed<br>-utente:Utente + modificaNeed(Need): void<br>+ rimuoviNeed(Need): void<br>+ chiudiNeed(Need): void<br>+ rimuoviNeed(Need): void+ modificaNeed(Need): void + getRecapitiVolontari(Need):List<Volontario>+registraCheckOut(Need,Volontario): void<br>+ chiudiNeed(Need): void<br>+ getRecapitiVolontari(Need):List<Volontario><br>+ registraCheckOut(Need,Volontario): void<br>+ verificaAccesso(Need): boolean<br>if(verificaAccesso(Need)<br>gestioneNeed.chiudiNeed(Need);<br><!-- End of picture text -->
-
+Esempio nel diagramma: `if (verificaAccesso(need)) { gestioneNeed.chiudiNeed(need); }`.
