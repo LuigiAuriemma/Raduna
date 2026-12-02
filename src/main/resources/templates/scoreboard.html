@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scoreboard</title>
+</head>
+<body>
+<main>
+    <h1>Scoreboard</h1>
+
+    <p th:if="${#lists.isEmpty(classifica)}" role="status">
+        Nessun volontario presente nella Scoreboard.
+    </p>
+
+    <div class="table-container" th:unless="${#lists.isEmpty(classifica)}">
+        <table>
+            <caption>Classifica generale dei volontari per punti totali</caption>
+            <thead>
+            <tr>
+                <th scope="col">Posizione</th>
+                <th scope="col">Nome</th>
+                <th scope="col">Cognome</th>
+                <th scope="col">Punti</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="voce : ${classifica}">
+                <td th:text="${voce.posizione}"></td>
+                <td th:text="${voce.nome}"></td>
+                <td th:text="${voce.cognome}"></td>
+                <td th:text="${voce.puntiTotali}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

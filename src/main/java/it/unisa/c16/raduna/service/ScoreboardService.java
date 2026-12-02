@@ -1,6 +1,7 @@
 package it.unisa.c16.raduna.service;
 
 import it.unisa.c16.raduna.model.Candidatura;
+import it.unisa.c16.raduna.model.VoceScoreboard;
 import it.unisa.c16.raduna.storage.CandidaturaDAO;
 import java.util.List;
 import java.util.Locale;
@@ -14,6 +15,11 @@ public class ScoreboardService implements NeedObserver {
 
     public ScoreboardService(final CandidaturaDAO candidaturaDAO) {
         this.candidaturaDAO = candidaturaDAO;
+    }
+
+    @Transactional(readOnly = true)
+    public List<VoceScoreboard> visualizzaScoreboard() {
+        return List.copyOf(candidaturaDAO.recuperaClassificaGenerale());
     }
 
     @Override
