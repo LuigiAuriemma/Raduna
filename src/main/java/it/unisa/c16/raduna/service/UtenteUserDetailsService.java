@@ -19,6 +19,10 @@ public class UtenteUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) {
+        if (email == null || email.isBlank()) {
+            throw new UsernameNotFoundException("Credenziali non valide.");
+        }
+
         CredenzialiUtente credenziali = utenteDao.findCredentialsByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("Utente non trovato"));
         String authority = switch (credenziali.tipoUtente()) {
@@ -26,7 +30,6 @@ public class UtenteUserDetailsService implements UserDetailsService {
             case "PUBBLICO_AMMINISTRATORE" -> "ROLE_PUBBLICO_AMMINISTRATORE";
             default -> throw new IllegalStateException("Tipo utente non supportato");
         };
-
         return User.withUsername(credenziali.email())
                 .password(credenziali.passwordHash())
                 .authorities(authority)

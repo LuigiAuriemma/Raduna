@@ -15,6 +15,13 @@ public class UtenteDao {
             """;
     private static final String EXISTS_BY_EMAIL_SQL =
             "SELECT EXISTS (SELECT 1 FROM utente WHERE email = ?)";
+    private static final String EXISTS_PUBLIC_ADMIN_BY_EMAIL_SQL = """
+            SELECT EXISTS (
+                SELECT 1 FROM utente
+                WHERE email = ?
+                  AND tipoUtente = 'PUBBLICO_AMMINISTRATORE'
+            )
+            """;
     private static final String EXISTS_ADMIN_FOR_ENTITY_SQL = """
             SELECT EXISTS (
                 SELECT 1 FROM utente
@@ -49,6 +56,12 @@ public class UtenteDao {
     public boolean existsByEmail(String email) {
         Integer result = jdbcTemplate.queryForObject(
                 EXISTS_BY_EMAIL_SQL, Integer.class, email);
+        return Integer.valueOf(1).equals(result);
+    }
+
+    public boolean existsPublicAdministratorByEmail(String email) {
+        Integer result = jdbcTemplate.queryForObject(
+                EXISTS_PUBLIC_ADMIN_BY_EMAIL_SQL, Integer.class, email);
         return Integer.valueOf(1).equals(result);
     }
 
