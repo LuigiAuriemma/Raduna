@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="UVuIM_UJjOebO-EJ23Ie">
+    <mxGraphModel dx="1824" dy="670" grid="1" gridSize="6" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e5v1JoAuMKnY3MUOtaA4-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="338" width="636" x="264" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="e5v1JoAuMKnY3MUOtaA4-1" parent="1" style="ellipse;html=1;shape=startState;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="348" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e5v1JoAuMKnY3MUOtaA4-2" edge="1" parent="1" source="e5v1JoAuMKnY3MUOtaA4-1" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=-4;exitPerimeter=0;entryX=0.155;entryY=0.001;entryDx=0;entryDy=0;" target="e5v1JoAuMKnY3MUOtaA4-9" value="">
+          <mxGeometry relative="1" x="-0.2368" as="geometry">
+            <mxPoint x="348" y="155" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5v1JoAuMKnY3MUOtaA4-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="pubblicazioneNeed" vertex="1">
+          <mxGeometry height="30" width="60" x="388" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-3" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.127;entryDx=0;entryDy=0;" target="e5v1JoAuMKnY3MUOtaA4-9" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="899.28" y="199" as="sourcePoint" />
+            <mxPoint x="263.56" y="195.27" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-4" parent="1" style="ellipse;html=1;shape=startState;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="283" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;Attivo&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="60" x="318" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Aperto&lt;br&gt;&lt;br&gt;&lt;div&gt;accettazioneCandidatura&lt;/div&gt;&lt;div&gt;/incrementaVolontariAssegnati&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="176" x="372" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-7" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" x="-0.284" as="geometry">
+            <mxPoint x="310.17" y="351.98" as="sourcePoint" />
+            <mxPoint x="373.52" y="352.9" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="rimozioneNeed" vertex="1">
+          <mxGeometry height="30" width="60" x="367" y="566" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-10" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" x="0.4879" as="geometry">
+            <mxPoint x="547.95" y="334.11" as="sourcePoint" />
+            <mxPoint x="696.66" y="333.78" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Coperto" vertex="1">
+          <mxGeometry height="98" width="153" x="697" y="302" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-12" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" x="0.5323" as="geometry">
+            <mxPoint x="697.55" y="379.12" as="sourcePoint" />
+            <mxPoint x="548.75" y="379.12" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;[volontariAssegnati = volontariRichiesti]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="243" x="500" y="307" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;[volontariAssegnati &amp;lt; volontariRichiesti]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="243" x="500" y="351" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-15" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;defaultLabelBackgroundColor=page;entryX=0.475;entryY=0.026;entryDx=0;entryDy=0;" target="vicLl3BQkzccRo525V8Z-16" value="">
+          <mxGeometry relative="1" x="0.0673" as="geometry">
+            <mxPoint x="736.06" y="494.29" as="sourcePoint" />
+            <mxPoint x="697" y="579.14" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Chiuso" vertex="1">
+          <mxGeometry height="98" width="141" x="669" y="602" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="chiusuraNeed" vertex="1">
+          <mxGeometry height="30" width="60" x="756" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div align=&quot;left&quot;&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;annullamentoPartecipazione [volontario assegnato] / decrementaVolontariAssegnati&lt;/font&gt;&lt;/div&gt;&lt;div align=&quot;center&quot;&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;modificaNeed / aggiornaDati&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="342" x="553" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-22" edge="1" parent="1" source="e5v1JoAuMKnY3MUOtaA4-9" style="edgeStyle=orthogonalEdgeStyle;html=1;verticalAlign=bottom;endArrow=open;endSize=8;rounded=0;defaultLabelBackgroundColor=page;exitX=0.132;exitY=1.001;exitDx=0;exitDy=0;" target="UqqkhYRve1IH9udFdFt1-24" value="">
+          <mxGeometry relative="1" x="0.1406" as="geometry">
+            <mxPoint x="348" y="494" as="sourcePoint" />
+            <mxPoint x="348" y="643" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UqqkhYRve1IH9udFdFt1-24" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="333" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;[Tutti i volontari con check-in hanno effettuato il check-out]&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="218" x="741" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="vicLl3BQkzccRo525V8Z-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="." vertex="1">
+          <mxGeometry height="30" width="60" x="168" y="426" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
