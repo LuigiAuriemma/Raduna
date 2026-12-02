@@ -27,6 +27,8 @@ public class SecurityConfiguration {
                 .permitAll()
                 .requestMatchers(HttpMethod.POST, "/pubblico-amministratore/registrazione")
                 .permitAll()
+                .requestMatchers("/pubblico-amministratore/emergenze/**")
+                .hasRole("PUBBLICO_AMMINISTRATORE")
                 .requestMatchers(
                         "/css/**",
                         "/js/**",
