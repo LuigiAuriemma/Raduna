@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="HqgG672IlhzOqmF4xgxP">
+    <mxGraphModel dx="811" dy="644" grid="1" gridSize="1" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="008CPbXOduhesUnf6p-W-1" edge="1" parent="1" source="008CPbXOduhesUnf6p-W-18" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.223;entryDx=0;entryDy=0;entryPerimeter=0;" target="008CPbXOduhesUnf6p-W-4" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="301" y="162" as="sourcePoint" />
+            <mxPoint x="415" y="163" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-2" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=43;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;br&gt;GestioneNeed" vertex="1">
+          <mxGeometry height="137" width="263" x="400" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-3" parent="008CPbXOduhesUnf6p-W-2" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="263" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-4" parent="008CPbXOduhesUnf6p-W-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ modificaNeed(Need): void&lt;/div&gt;&lt;div&gt;+ rimuoviNeed(Need): void&lt;/div&gt;&lt;div&gt;+ chiudiNeed(Need): void&lt;/div&gt;&lt;div&gt;+ getRecapitiVolontari(Need):List&amp;lt;Volontario&amp;gt;&lt;/div&gt;&lt;div&gt;+registraCheckOut(Need,Volontario): void&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="86" width="263" y="51" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-5" edge="1" parent="1" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="550" y="280" as="sourcePoint" />
+            <mxPoint x="550" y="207" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-7" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="365" y="307" as="sourcePoint" />
+            <mxPoint x="365" y="279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-8" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="366" y="278" as="sourcePoint" />
+            <mxPoint x="710" y="278" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-9" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="710" y="310" as="sourcePoint" />
+            <mxPoint x="710" y="279" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-10" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="GestioneNeedProxy" vertex="1">
+          <mxGeometry height="205" width="265" x="236" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-11" parent="008CPbXOduhesUnf6p-W-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;-gestioneNeed:RealGestioneNeed&lt;/div&gt;&lt;div&gt;-utente:Utente&lt;/div&gt;" vertex="1">
+          <mxGeometry height="44" width="265" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-12" parent="008CPbXOduhesUnf6p-W-10" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="265" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-13" parent="008CPbXOduhesUnf6p-W-10" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;+ modificaNeed(Need): void&lt;/div&gt;&lt;div&gt;+ rimuoviNeed(Need): void&lt;/div&gt;&lt;div&gt;+ chiudiNeed(Need): void&lt;/div&gt;&lt;div&gt;+ getRecapitiVolontari(Need):List&amp;lt;Volontario&amp;gt;&lt;/div&gt;&lt;div&gt;+ registraCheckOut(Need,Volontario): void&lt;/div&gt;&lt;div&gt;+ verificaAccesso(Need): boolean&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;br&gt;&lt;/div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="127" width="265" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-18" parent="1" style="html=1;whiteSpace=wrap;" value="DatiNeedControl" vertex="1">
+          <mxGeometry height="32.5" width="110" x="142" y="122.25" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-19" edge="1" parent="1" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=0;edgeStyle=orthogonalEdgeStyle;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="502" y="366" as="sourcePoint" />
+            <mxPoint x="576" y="366" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-26" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="RealGestioneNeed" vertex="1">
+          <mxGeometry height="124" width="263" x="576" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-27" parent="008CPbXOduhesUnf6p-W-26" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="263" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="008CPbXOduhesUnf6p-W-28" parent="008CPbXOduhesUnf6p-W-26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="&lt;div&gt;+ modificaNeed(Need): void&lt;/div&gt;&lt;div&gt;+ rimuoviNeed(Need): void&lt;/div&gt;&lt;div&gt;+ chiudiNeed(Need): void&lt;/div&gt;&lt;div&gt;+ getRecapitiVolontari(Need):List&amp;lt;Volontario&amp;gt;&lt;/div&gt;&lt;div&gt;+registraCheckOut(Need,Volontario): void&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="86" width="263" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="BsxF6qIYQQr4-pvBWG3P-1" parent="1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.document" value="" vertex="1">
+          <mxGeometry height="114" width="191" x="343" y="562" as="geometry" />
+        </mxCell>
+        <mxCell id="BsxF6qIYQQr4-pvBWG3P-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;if(verificaAccesso(Need)&lt;/div&gt;&lt;div&gt;{&lt;/div&gt;&lt;div&gt;gestioneNeed.chiudiNeed(Need);&lt;/div&gt;&lt;div&gt;}&lt;/div&gt;" vertex="1">
+          <mxGeometry height="107" width="261" x="308" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="BsxF6qIYQQr4-pvBWG3P-3" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="432" y="561" as="sourcePoint" />
+            <mxPoint x="432" y="509" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
