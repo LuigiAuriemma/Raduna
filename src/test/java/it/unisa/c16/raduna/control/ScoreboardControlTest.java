@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -38,9 +39,19 @@ class ScoreboardControlTest {
     @Test
     @DisplayName("Una richiesta anonima viene reindirizzata al login")
     void accessoAnonimoVieneReindirizzatoAlLogin() throws Exception {
-        mockMvc.perform(get("/scoreboard"))
+        mockMvc.perform(get("/volontario/scoreboard"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
+    @DisplayName("Un pubblico amministratore non può accedere alla Scoreboard")
+    void accessoPubblicoAmministratoreVieneNegato() throws Exception {
+        mockMvc.perform(get("/volontario/scoreboard")
+                        .with(user("pa@example.invalid").roles("PUBBLICO_AMMINISTRATORE")))
+                .andExpect(status().isForbidden());
+
+        verifyNoInteractions(scoreboardService);
     }
 
     @Test
@@ -51,7 +62,7 @@ class ScoreboardControlTest {
                 new VoceScoreboard(2, "Luca", "Rossi", 0));
         when(scoreboardService.visualizzaScoreboard()).thenReturn(classifica);
 
-        mockMvc.perform(get("/scoreboard")
+        mockMvc.perform(get("/volontario/scoreboard")
                         .with(user("volontario@example.invalid").roles("VOLONTARIO")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("scoreboard"))
@@ -84,7 +95,7 @@ class ScoreboardControlTest {
     void classificaVuotaMostraMessaggioInformativo() throws Exception {
         when(scoreboardService.visualizzaScoreboard()).thenReturn(List.of());
 
-        mockMvc.perform(get("/scoreboard")
+        mockMvc.perform(get("/volontario/scoreboard")
                         .with(user("volontario@example.invalid").roles("VOLONTARIO")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("scoreboard"))

@@ -14,7 +14,7 @@ public class ScoreboardControl {
         this.service = service;
     }
 
-    @GetMapping("/scoreboard")
+    @GetMapping("/volontario/scoreboard")
     public String mostraScoreboard(final Model model) {
         model.addAttribute("classifica", service.visualizzaScoreboard());
         return "scoreboard";
