@@ -21,6 +21,25 @@ public class CandidaturaDAO {
             ORDER BY puntiTotali DESC, u.cognome ASC, u.nome ASC, u.email ASC
             """;
 
+    private static final String RECUPERA_CLASSIFICA_CATEGORIA_SQL = """
+            SELECT u.nome, u.cognome,
+                   SUM(c.puntiOttenuti) AS puntiTotali
+            FROM utente u
+            INNER JOIN candidatura c
+                ON c.emailVolontario = u.email
+                AND c.tipoVolontario = u.tipoUtente
+            INNER JOIN need n
+                ON c.idNeed = n.idNeed
+            INNER JOIN emergenza e
+                ON n.idEmergenza = e.idEmergenza
+            WHERE u.tipoUtente = 'VOLONTARIO'
+                AND u.visibilitaScoreboard = TRUE
+                AND e.nomeCategoria = ?
+            GROUP BY u.email, u.nome, u.cognome
+            HAVING SUM(c.puntiOttenuti) > 0
+            ORDER BY puntiTotali DESC, u.cognome ASC, u.nome ASC, u.email ASC
+            """;
+
     private static final String AGGIORNA_PUNTI_SQL = """
             UPDATE candidatura
             SET puntiOttenuti = ?
@@ -41,6 +60,18 @@ public class CandidaturaDAO {
                         resultSet.getString("nome"),
                         resultSet.getString("cognome"),
                         resultSet.getInt("puntiTotali")));
+    }
+
+    public List<VoceScoreboard> recuperaClassificaPerCategoria(
+            final String nomeCategoria) {
+        return jdbcTemplate.query(
+                RECUPERA_CLASSIFICA_CATEGORIA_SQL,
+                (resultSet, rowNum) -> new VoceScoreboard(
+                        rowNum + 1,
+                        resultSet.getString("nome"),
+                        resultSet.getString("cognome"),
+                        resultSet.getInt("puntiTotali")),
+                nomeCategoria);
     }
 
     public int aggiornaPuntiOttenuti(final long idCandidatura, final int punti) {

@@ -9,13 +9,57 @@
 <main>
     <h1>Scoreboard</h1>
 
-    <p th:if="${#lists.isEmpty(classifica)}" role="status">
+    <p th:if="${errore != null and campoErrore != 'categoria'}"
+       th:text="${errore}" role="alert"></p>
+
+    <a th:if="${!mostraFiltro and !filtroAttivo}"
+       th:href="@{/volontario/scoreboard(mostraFiltro=true)}">Filtra Scoreboard</a>
+
+    <section th:if="${mostraFiltro}">
+        <form th:action="@{/volontario/scoreboard/filtro}" method="get">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria" required
+                    th:classappend="${campoErrore == 'categoria'} ? 'is-invalid'"
+                    th:attr="aria-invalid=${campoErrore == 'categoria'} ? 'true',
+                             aria-describedby=${campoErrore == 'categoria'} ? 'erroreCategoria'">
+                <option value="">Seleziona una categoria</option>
+                <option th:each="categoria : ${categorie}"
+                        th:value="${categoria}"
+                        th:text="${categoria}"
+                        th:selected="${categoriaSelezionata == categoria}"></option>
+            </select>
+            <p id="erroreCategoria"
+               th:if="${campoErrore == 'categoria'}"
+               th:text="${errore}" role="alert"></p>
+            <p th:if="${#lists.isEmpty(categorie)}" role="status">
+                Nessuna categoria disponibile.
+            </p>
+            <button type="submit" name="azione" value="Conferma">Conferma</button>
+            <button type="submit" name="azione" value="Annulla" formnovalidate>Annulla</button>
+        </form>
+    </section>
+
+    <p th:if="${filtroAttivo}"
+       th:text="|Categoria: ${categoriaSelezionata}|"></p>
+    <a th:if="${filtroAttivo}"
+       th:href="@{/volontario/scoreboard}">Rimuovi filtro</a>
+
+    <p th:if="${classificaDisponibile and #lists.isEmpty(classifica) and !filtroAttivo}"
+       role="status">
         Nessun volontario presente nella Scoreboard.
     </p>
+    <p th:if="${classificaDisponibile and #lists.isEmpty(classifica) and filtroAttivo}"
+       role="status">
+        Nessun volontario visibile ha ancora accumulato punti per la categoria selezionata.
+    </p>
 
-    <div class="table-container" th:unless="${#lists.isEmpty(classifica)}">
+    <div class="table-container" th:if="${!#lists.isEmpty(classifica)}">
         <table>
-            <caption>Classifica generale dei volontari per punti totali</caption>
+            <caption th:if="${!filtroAttivo}">
+                Classifica generale dei volontari per punti totali
+            </caption>
+            <caption th:if="${filtroAttivo}"
+                     th:text="|Classifica per categoria: ${categoriaSelezionata}|"></caption>
             <thead>
             <tr>
                 <th scope="col">Posizione</th>
