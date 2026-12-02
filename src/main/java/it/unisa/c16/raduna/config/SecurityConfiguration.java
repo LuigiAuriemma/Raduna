@@ -1,11 +1,14 @@
 package it.unisa.c16.raduna.config;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -13,6 +16,9 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
+
+    private static final String PUBLIC_ADMIN_ROLE = "ROLE_PUBBLICO_AMMINISTRATORE";
+    private static final String VOLUNTEER_ROLE = "ROLE_VOLONTARIO";
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -23,6 +29,8 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
+                .requestMatchers("/login")
+                .permitAll()
                 .requestMatchers(HttpMethod.GET, "/pubblico-amministratore/registrazione")
                 .permitAll()
                 .requestMatchers(HttpMethod.POST, "/pubblico-amministratore/registrazione")
@@ -35,9 +43,49 @@ public class SecurityConfiguration {
                         "/favicon.ico",
                         "/error")
                 .permitAll()
+                .requestMatchers("/pubblico-amministratore/**")
+                .hasAuthority(PUBLIC_ADMIN_ROLE)
+                .requestMatchers("/volontario/**")
+                .hasAuthority(VOLUNTEER_ROLE)
                 .anyRequest()
                 .authenticated())
-                .formLogin(Customizer.withDefaults());
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .usernameParameter("email")
+                        .passwordParameter("password")
+                        .successHandler((request, response, authentication) -> {
+                            String dashboard = dashboardPath(authentication);
+                            if (dashboard == null) {
+                                response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                                return;
+                            }
+                            response.sendRedirect(request.getContextPath() + dashboard);
+                        })
+                        .failureHandler((request, response, exception) -> {
+                            String errore = exception instanceof AuthenticationServiceException
+                                    ? "tecnico"
+                                    : "credenziali";
+                            response.sendRedirect(
+                                    request.getContextPath() + "/login?errore=" + errore);
+                        })
+                        .permitAll());
         return http.build();
+    }
+
+    private String dashboardPath(Authentication authentication) {
+        if (hasAuthority(authentication, PUBLIC_ADMIN_ROLE)) {
+            return "/pubblico-amministratore/dashboard";
+        }
+        if (hasAuthority(authentication, VOLUNTEER_ROLE)) {
+            return "/volontario/dashboard";
+        }
+        return null;
+    }
+
+    private boolean hasAuthority(Authentication authentication, String authority) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(grantedAuthority ->
+                        authority.equals(grantedAuthority.getAuthority()));
     }
 }
