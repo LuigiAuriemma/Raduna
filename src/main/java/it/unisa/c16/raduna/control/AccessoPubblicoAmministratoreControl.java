@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -20,6 +21,25 @@ public class AccessoPubblicoAmministratoreControl {
     public AccessoPubblicoAmministratoreControl(
             RegistrazionePubblicoAmministratoreService service) {
         this.service = service;
+    }
+
+    @GetMapping("/login")
+    public String mostraLogin(
+            @RequestParam(name = "errore", required = false) String errore,
+            Model model) {
+        if ("credenziali".equals(errore)) {
+            model.addAttribute("errore", "Credenziali errate");
+        } else if ("tecnico".equals(errore)) {
+            model.addAttribute(
+                    "errore",
+                    "Si è verificato un errore durante l'accesso. Riprova più tardi.");
+        }
+        return "login";
+    }
+
+    @GetMapping("/pubblico-amministratore/dashboard")
+    public String mostraDashboardPubblicoAmministratore() {
+        return "dashboard-pubblico-amministratore";
     }
 
     @GetMapping("/pubblico-amministratore/registrazione")
@@ -41,7 +61,7 @@ public class AccessoPubblicoAmministratoreControl {
                     form.getPassword(),
                     form.getCodiceLicenza());
             redirectAttributes.addFlashAttribute("messaggio", "Registrazione completata");
-            return "redirect:/pubblico-amministratore/registrazione";
+            return "redirect:/login";
         } catch (RegistrazioneException exception) {
             form.setPassword("");
             model.addAttribute("errore", exception.getMessage());

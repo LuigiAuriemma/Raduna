@@ -4,6 +4,8 @@ public record CredenzialiUtente(String email, String passwordHash, String tipoUt
 
     @Override
     public String toString() {
-        return "CredenzialiUtente[email=" + email + ", tipoUtente=" + tipoUtente + "]";
+        return "CredenzialiUtente[email=" + email
+                + ", passwordHash=[REDACTED]"
+                + ", tipoUtente=" + tipoUtente + "]";
     }
 }

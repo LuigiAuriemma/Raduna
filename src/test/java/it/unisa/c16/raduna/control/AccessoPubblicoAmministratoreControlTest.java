@@ -71,7 +71,7 @@ class AccessoPubblicoAmministratoreControlTest {
                         .param("password", VALID_PASSWORD)
                         .param("codiceLicenza", VALID_LICENSE))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl(REGISTRATION_URL))
+                .andExpect(redirectedUrl("/login"))
                 .andExpect(flash().attribute("messaggio", "Registrazione completata"));
 
         verify(service).registra(

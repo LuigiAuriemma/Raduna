@@ -1,7 +1,6 @@
 package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.domain.CredenzialiUtente;
-import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -9,6 +8,11 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class UtenteDao {
 
+    private static final String FIND_CREDENTIALS_BY_EMAIL_SQL = """
+            SELECT email, password, tipoUtente
+            FROM utente
+            WHERE email = ?
+            """;
     private static final String EXISTS_BY_EMAIL_SQL =
             "SELECT EXISTS (SELECT 1 FROM utente WHERE email = ?)";
     private static final String EXISTS_PUBLIC_ADMIN_BY_EMAIL_SQL = """
@@ -17,11 +21,6 @@ public class UtenteDao {
                 WHERE email = ?
                   AND tipoUtente = 'PUBBLICO_AMMINISTRATORE'
             )
-            """;
-    private static final String FIND_CREDENTIALS_BY_EMAIL_SQL = """
-            SELECT email, password, tipoUtente
-            FROM utente
-            WHERE email = ?
             """;
     private static final String EXISTS_ADMIN_FOR_ENTITY_SQL = """
             SELECT EXISTS (
@@ -42,6 +41,18 @@ public class UtenteDao {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    public Optional<CredenzialiUtente> findCredentialsByEmail(String email) {
+        return jdbcTemplate.query(
+                        FIND_CREDENTIALS_BY_EMAIL_SQL,
+                        (resultSet, rowNumber) -> new CredenzialiUtente(
+                                resultSet.getString("email"),
+                                resultSet.getString("password"),
+                                resultSet.getString("tipoUtente")),
+                        email)
+                .stream()
+                .findFirst();
+    }
+
     public boolean existsByEmail(String email) {
         Integer result = jdbcTemplate.queryForObject(
                 EXISTS_BY_EMAIL_SQL, Integer.class, email);
@@ -52,17 +63,6 @@ public class UtenteDao {
         Integer result = jdbcTemplate.queryForObject(
                 EXISTS_PUBLIC_ADMIN_BY_EMAIL_SQL, Integer.class, email);
         return Integer.valueOf(1).equals(result);
-    }
-
-    public Optional<CredenzialiUtente> findCredentialsByEmail(String email) {
-        List<CredenzialiUtente> credentials = jdbcTemplate.query(
-                FIND_CREDENTIALS_BY_EMAIL_SQL,
-                (resultSet, rowNumber) -> new CredenzialiUtente(
-                        resultSet.getString("email"),
-                        resultSet.getString("password"),
-                        resultSet.getString("tipoUtente")),
-                email);
-        return credentials.stream().findFirst();
     }
 
     public boolean existsPublicAdministratorForEnte(String nomeEnte) {

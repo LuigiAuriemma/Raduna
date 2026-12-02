@@ -23,17 +23,16 @@ public class UtenteUserDetailsService implements UserDetailsService {
             throw new UsernameNotFoundException("Credenziali non valide.");
         }
 
-        CredenzialiUtente credentials = utenteDao.findCredentialsByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Credenziali non valide."));
-        String role = switch (credentials.tipoUtente()) {
-            case "PUBBLICO_AMMINISTRATORE" -> "PUBBLICO_AMMINISTRATORE";
-            case "VOLONTARIO" -> "VOLONTARIO";
-            default -> throw new UsernameNotFoundException("Credenziali non valide.");
+        CredenzialiUtente credenziali = utenteDao.findCredentialsByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Utente non trovato"));
+        String authority = switch (credenziali.tipoUtente()) {
+            case "VOLONTARIO" -> "ROLE_VOLONTARIO";
+            case "PUBBLICO_AMMINISTRATORE" -> "ROLE_PUBBLICO_AMMINISTRATORE";
+            default -> throw new IllegalStateException("Tipo utente non supportato");
         };
-
-        return User.withUsername(credentials.email())
-                .password(credentials.passwordHash())
-                .roles(role)
+        return User.withUsername(credenziali.email())
+                .password(credenziali.passwordHash())
+                .authorities(authority)
                 .build();
     }
 }
