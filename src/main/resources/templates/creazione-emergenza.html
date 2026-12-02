@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>Creazione emergenza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f7f9fc;
+            --card: #ffffff;
+            --field: #f1f4f9;
+            --border: #e1e7ef;
+            --text: #0f1b2d;
+            --muted: #64748b;
+            --primary: #245a85;
+            --accent: #ef7b2e;
+            --accent-hover: #dc6a1e;
+            --danger: #b00020;
+            --danger-bg: #fdecef;
+            --ok: #1d6b45;
+            --ok-bg: #e7f5ee;
+            --shadow: 0 1px 2px rgba(15, 27, 45, .04), 0 8px 24px rgba(15, 27, 45, .06);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0b1426;
+                --card: #16213a;
+                --field: #0f192e;
+                --border: #26334d;
+                --text: #f1f5f9;
+                --muted: #94a3b8;
+                --primary: #2c6a99;
+                --danger: #ff8fa3;
+                --danger-bg: #3a1a26;
+                --ok: #7fdcaa;
+                --ok-bg: #12342a;
+                --shadow: none;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            padding: calc(.9rem + env(safe-area-inset-top, 0px)) 1.25rem .9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar svg { width: 34px; height: 34px; flex: none; }
+
+        .topbar span {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        main {
+            max-width: 34rem;
+            margin: 0 auto;
+            padding: 1.75rem 1.25rem 3rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .sottotitolo {
+            margin: .4rem 0 1.5rem;
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            padding: 1.4rem 1.25rem 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .campo { display: flex; flex-direction: column; gap: .4rem; }
+
+        label {
+            font-size: .85rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            font: inherit;
+            color: var(--text);
+            background: var(--field);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: .8rem 1rem;
+            transition: border-color .15s, box-shadow .15s;
+        }
+
+        textarea { min-height: 7rem; resize: vertical; }
+
+        input[type="date"] { min-height: 3rem; }
+
+        input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+        }
+
+        .is-invalid {
+            border: 2px solid var(--danger);
+            padding: calc(.8rem - 1px) calc(1rem - 1px);
+        }
+
+        button[type="submit"] {
+            margin-top: .4rem;
+            width: 100%;
+            font: inherit;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
+            border: 0;
+            border-radius: 999px;
+            padding: .9rem 1.25rem;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        button[type="submit"]:hover:not(:disabled) { background: var(--accent-hover); }
+
+        button[type="submit"]:disabled {
+            background: var(--field);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            cursor: not-allowed;
+        }
+
+        button[type="submit"]:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        @media (min-width: 640px) {
+            main { padding-top: 2.5rem; }
+            form { padding: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 3C12.3 3 6.5 8.8 6.5 16.2c0 9.1 10.2 18.6 12.4 20.5.6.5 1.4.5 2 0 2.2-1.9 12.6-11.4 12.6-20.5C33.5 8.8 27.7 3 20 3z" fill="#245a85"/>
+        <path d="M20 8c-4.4 0-8 3.4-8 7.8 0 5.2 5.6 11 7.1 12.3.5.4 1.3.4 1.8 0C22.4 26.8 28 21 28 15.8 28 11.4 24.4 8 20 8z" fill="#ef7b2e"/>
+        <circle cx="20" cy="15.5" r="3.6" fill="#fff"/>
+    </svg>
+    <span>Raduna</span>
+</header>
+
+<main>
+    <h1>Nuova emergenza</h1>
+    <p class="sottotitolo">Descrivi l’emergenza per attivare i volontari.</p>
+    <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+
+    <form th:action="@{/pubblico-amministratore/emergenze/nuova}"
+          th:object="${form}" method="post" id="formEmergenza">
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" th:field="*{nome}" maxlength="45" required
+                   th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+        </div>
+
+        <div class="campo">
+            <label for="areaGeografica">Area geografica</label>
+            <textarea id="areaGeografica" th:field="*{areaGeografica}" required
+                      th:classappend="${campoErrore == 'areaGeografica'} ? 'is-invalid'"
+                      th:attr="aria-invalid=${campoErrore == 'areaGeografica'} ? 'true'"></textarea>
+        </div>
+
+        <div class="campo">
+            <label for="dataInizio">Data di inizio</label>
+            <input id="dataInizio" type="date" th:field="*{dataInizio}" required
+                   th:classappend="${campoErrore == 'dataInizio'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'dataInizio'} ? 'true'">
+        </div>
+
+        <div class="campo">
+            <label for="nomeCategoria">Categoria</label>
+            <select id="nomeCategoria" th:field="*{nomeCategoria}" required
+                    th:classappend="${campoErrore == 'nomeCategoria'} ? 'is-invalid'"
+                    th:attr="aria-invalid=${campoErrore == 'nomeCategoria'} ? 'true'">
+                <option value="">Seleziona una categoria</option>
+                <option th:each="categoria : ${categorie}"
+                        th:value="${categoria}"
+                        th:text="${categoria}"></option>
+            </select>
+            <p th:if="${#lists.isEmpty(categorie)}" role="status">
+                Nessuna categoria disponibile.
+            </p>
+        </div>
+
+        <button type="submit">Crea emergenza</button>
+    </form>
+</main>
+
+<script>
+    (function () {
+        var form = document.getElementById('formEmergenza');
+        var button = form.querySelector('button[type="submit"]');
+        var fields = form.querySelectorAll('input, textarea, select');
+
+        function update() {
+            var complete = Array.prototype.every.call(fields, function (f) {
+                return f.value.trim() !== '';
+            });
+            button.disabled = !complete;
+        }
+
+        form.addEventListener('input', update);
+        form.addEventListener('change', update);
+        update();
+    })();
+</script>
+</body>
+</html>
