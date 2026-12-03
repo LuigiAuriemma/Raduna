@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import it.unisa.c16.raduna.config.SecurityConfiguration;
 import it.unisa.c16.raduna.model.VoceScoreboard;
 import it.unisa.c16.raduna.service.FiltroScoreboardException;
+import it.unisa.c16.raduna.service.LoginInputValidator;
 import it.unisa.c16.raduna.service.ScoreboardService;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
@@ -27,11 +28,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(controllers = ScoreboardControl.class)
-@Import(SecurityConfiguration.class)
+@Import({SecurityConfiguration.class, LoginInputValidator.class})
 class ScoreboardFiltraggioControlTest {
 
     private static final String SCOREBOARD_URL = "/volontario/scoreboard";
@@ -46,6 +48,9 @@ class ScoreboardFiltraggioControlTest {
 
     @MockitoBean
     private ScoreboardService scoreboardService;
+
+    @MockitoBean
+    private UserDetailsService userDetailsService;
 
     @Test
     @DisplayName("Un utente anonimo non accede al filtro Scoreboard")

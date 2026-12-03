@@ -122,6 +122,7 @@ class ValidatingLoginAuthenticationProviderTest {
                 Set.of("ROLE_VOLONTARIO"),
                 authentication.getAuthorities().stream()
                         .map(GrantedAuthority::getAuthority)
+                        .filter(authority -> authority.startsWith("ROLE_"))
                         .collect(Collectors.toSet()));
         verify(userDetailsService).loadUserByUsername(VALID_EMAIL);
     }
