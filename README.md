@@ -137,7 +137,7 @@ SHOW GRANTS FOR 'raduna_app'@'localhost';
 
 Sostituire il segnaposto prima dell'esecuzione con una password scelta localmente, usando l'escaping SQL previsto dal client se necessario; non salvare il comando compilato nel repository. Questi sono comandi di provisioning, da eseguire una volta: se l'utente esiste già, verificarne identità e privilegi prima di riutilizzarlo. Non eliminarlo né sovrascriverne la password alla cieca.
 
-L'account applicativo ha soltanto privilegi sui dati del database `raduna`, senza privilegi globali o di creazione delle tabelle. Lo scheletro attuale non contiene tabelle e non esegue operazioni di dominio; i privilegi andranno riesaminati con i DAO approvati. Non vengono introdotti schemi o migrazioni.
+L'account applicativo ha soltanto privilegi sui dati del database `raduna`, senza privilegi globali o di creazione o modifica delle tabelle. Lo schema applicativo è definito in `src/db/database.sql` e i dati iniziali in `src/db/seed.sql`; per una nuova installazione, eseguire questi script con un account amministrativo locale, non con l'account applicativo. Verificare i privilegi necessari rispetto ai DAO e alle funzionalità presenti.
 
 Verificare separatamente l'account applicativo, usando lo stesso host e porta dell'URL JDBC:
 
@@ -153,6 +153,12 @@ SELECT 1;
 Su macOS e altri sistemi Unix, il client con `localhost` può usare un socket locale e ignorare la porta. L'opzione `--protocol=TCP` forza invece la [connessione TCP](https://dev.mysql.com/doc/refman/en/connecting.html). Usare lo stesso host e la stessa porta di `RADUNA_DB_URL`: il comando sopra corrisponde a `jdbc:mysql://localhost:3306/raduna`; se si modifica l'URL, adeguare anche il test.
 
 Il database deve essere `raduna` e l'ultima query deve restituire `1`. Questa verifica controlla l'accesso dal client MySQL, non il DataSource Spring Boot.
+
+#### Schema applicativo e dati GeoNames
+
+Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/seed.sql`. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
+
+La tabella `zona_cap` deve essere popolata esternamente mediante uno script SQL standard preparato a partire dal dataset `src/db/data/IT.txt`. Lo script di popolamento non è incluso né eseguito dal repository: l'applicazione non legge `IT.txt` e presuppone che `zona_cap` contenga già i dati prima dell'avvio.
 
 ### Variabili d'ambiente
 
