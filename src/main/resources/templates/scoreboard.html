@@ -1,83 +1,100 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Scoreboard</title>
-</head>
+<head th:replace="~{fragments/base :: head('Scoreboard')}"></head>
 <body>
-<main>
-    <h1>Scoreboard</h1>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('scoreboard')}"></nav>
+    <main class="pagina">
+        <h1 class="mb-6">Scoreboard</h1>
 
-    <p th:if="${errore != null and campoErrore != 'categoria'}"
-       th:text="${errore}" role="alert"></p>
+        <p th:if="${errore != null and campoErrore != 'categoria'}"
+           th:text="${errore}" class="messaggio messaggio-errore mb-4" role="alert"></p>
 
-    <a th:if="${!mostraFiltro and !filtroAttivo}"
-       th:href="@{/volontario/scoreboard(mostraFiltro=true)}">Filtra Scoreboard</a>
+        <a th:if="${!mostraFiltro and !filtroAttivo}"
+           th:href="@{/volontario/scoreboard(mostraFiltro=true)}"
+           class="btn btn-primario mb-6">Filtra Scoreboard</a>
 
-    <section th:if="${mostraFiltro}">
-        <form th:action="@{/volontario/scoreboard/filtro}" method="get">
-            <label for="categoria">Categoria</label>
-            <select id="categoria" name="categoria" required
-                    th:classappend="${campoErrore == 'categoria'} ? 'is-invalid'"
-                    th:attr="aria-invalid=${campoErrore == 'categoria'} ? 'true',
-                             aria-describedby=${campoErrore == 'categoria'} ? 'erroreCategoria'">
-                <option value="">Seleziona una categoria</option>
-                <option th:each="categoria : ${categorie}"
-                        th:value="${categoria}"
-                        th:text="${categoria}"
-                        th:selected="${categoriaSelezionata == categoria}"></option>
-            </select>
-            <p id="erroreCategoria"
-               th:if="${campoErrore == 'categoria'}"
-               th:text="${errore}" role="alert"></p>
-            <p th:if="${#lists.isEmpty(categorie)}" role="status">
-                Nessuna categoria disponibile.
-            </p>
-            <button type="submit" name="azione" value="Conferma">Conferma</button>
-            <button type="submit" name="azione" value="Annulla" formnovalidate>Annulla</button>
-        </form>
-    </section>
+        <section th:if="${mostraFiltro}" class="scheda mb-6">
+            <form th:action="@{/volontario/scoreboard/filtro}" method="get" class="space-y-5">
+                <div>
+                    <label class="etichetta" for="categoria">Categoria</label>
+                    <select class="campo" id="categoria" name="categoria" required
+                            th:classappend="${campoErrore == 'categoria'} ? 'is-invalid'"
+                            th:attr="aria-invalid=${campoErrore == 'categoria'} ? 'true',
+                                     aria-describedby=${campoErrore == 'categoria'} ? 'erroreCategoria'">
+                        <option value="">Seleziona una categoria</option>
+                        <option th:each="categoria : ${categorie}"
+                                th:value="${categoria}"
+                                th:text="${categoria}"
+                                th:selected="${categoriaSelezionata == categoria}"></option>
+                    </select>
+                    <p id="erroreCategoria"
+                       th:if="${campoErrore == 'categoria'}"
+                       th:text="${errore}"
+                       class="messaggio messaggio-errore mt-3"
+                       role="alert"></p>
+                    <p th:if="${#lists.isEmpty(categorie)}"
+                       class="messaggio messaggio-avviso mt-3"
+                       role="status">
+                        Nessuna categoria disponibile.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primario"
+                            name="azione" value="Conferma">Conferma</button>
+                    <button type="submit" class="btn btn-secondario"
+                            name="azione" value="Annulla" formnovalidate>Annulla</button>
+                </div>
+            </form>
+        </section>
 
-    <p th:if="${filtroAttivo}"
-       th:text="|Categoria: ${categoriaSelezionata}|"></p>
-    <a th:if="${filtroAttivo}"
-       th:href="@{/volontario/scoreboard}">Rimuovi filtro</a>
+        <p th:if="${filtroAttivo}"
+           th:text="|Categoria: ${categoriaSelezionata}|"
+           class="mb-3 text-muted"></p>
+        <a th:if="${filtroAttivo}"
+           th:href="@{/volontario/scoreboard}"
+           class="btn btn-secondario mb-6">Rimuovi filtro</a>
 
-    <p th:if="${classificaDisponibile and #lists.isEmpty(classifica) and !filtroAttivo}"
-       role="status">
-        Nessun volontario presente nella Scoreboard.
-    </p>
-    <p th:if="${classificaDisponibile and #lists.isEmpty(classifica) and filtroAttivo}"
-       role="status">
-        Nessun volontario visibile ha ancora accumulato punti per la categoria selezionata.
-    </p>
+        <p th:if="${classificaDisponibile and #lists.isEmpty(classifica) and !filtroAttivo}"
+           class="messaggio messaggio-avviso mb-6"
+           role="status">
+            Nessun volontario presente nella Scoreboard.
+        </p>
+        <p th:if="${classificaDisponibile and #lists.isEmpty(classifica) and filtroAttivo}"
+           class="messaggio messaggio-avviso mb-6"
+           role="status">
+            Nessun volontario visibile ha ancora accumulato punti per la categoria selezionata.
+        </p>
 
-    <div class="table-container" th:if="${!#lists.isEmpty(classifica)}">
-        <table>
-            <caption th:if="${!filtroAttivo}">
-                Classifica generale dei volontari per punti totali
-            </caption>
-            <caption th:if="${filtroAttivo}"
-                     th:text="|Classifica per categoria: ${categoriaSelezionata}|"></caption>
-            <thead>
-            <tr>
-                <th scope="col">Posizione</th>
-                <th scope="col">Nome</th>
-                <th scope="col">Cognome</th>
-                <th scope="col">Punti</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="voce : ${classifica}">
-                <td th:text="${voce.posizione}"></td>
-                <td th:text="${voce.nome}"></td>
-                <td th:text="${voce.cognome}"></td>
-                <td th:text="${voce.puntiTotali}"></td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-</main>
+        <div class="scheda overflow-x-auto" th:if="${!#lists.isEmpty(classifica)}">
+            <table class="tabella">
+                <caption th:if="${!filtroAttivo}"
+                         class="mb-3 text-left text-sm text-muted">
+                    Classifica generale dei volontari per punti totali
+                </caption>
+                <caption th:if="${filtroAttivo}"
+                         class="mb-3 text-left text-sm text-muted"
+                         th:text="|Classifica per categoria: ${categoriaSelezionata}|"></caption>
+                <thead>
+                <tr>
+                    <th scope="col">Posizione</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Cognome</th>
+                    <th scope="col">Punti</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="voce : ${classifica}">
+                    <td th:text="${voce.posizione}"></td>
+                    <td th:text="${voce.nome}"></td>
+                    <td th:text="${voce.cognome}"></td>
+                    <td th:text="${voce.puntiTotali}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
 </body>
 </html>
