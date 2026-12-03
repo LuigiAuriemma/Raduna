@@ -19,6 +19,11 @@
         <li th:each="volontario : ${volontariSenzaCheckout}"
             th:text="${volontario}"></li>
     </ul>
+    <p>
+        <a th:href="@{/pubblico-amministratore/needs/nuovo}">
+            Pubblica un nuovo Need
+        </a>
+    </p>
     <p th:if="${#lists.isEmpty(needs)}" role="status">
         Non ci sono Need pubblicati per il tuo ente.
     </p>
