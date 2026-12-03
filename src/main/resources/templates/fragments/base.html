@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<!--/*
+    Base grafica comune delle pagine di Raduna (Tailwind CSS 4).
+
+    Pagina pubblica, ad esempio la registrazione:
+        <head th:replace="~{fragments/base :: head('Titolo')}"></head>
+        <body>
+        <header th:replace="~{fragments/base :: intestazione(false)}"></header>
+        <main class="pagina-stretta"> ... </main>
+        </body>
+
+    Pagina riservata, con menu e pulsante "Esci":
+        <head th:replace="~{fragments/base :: head('Titolo')}"></head>
+        <body>
+        <header th:replace="~{fragments/base :: intestazione(true)}"></header>
+        <div class="area-riservata">
+            <nav th:replace="~{fragments/base :: menuVolontario('scoreboard')}"></nav>
+            <main class="pagina"> ... </main>
+        </div>
+        </body>
+
+    Menu del pubblico amministratore: menuAmministratore('needs').
+    Il parametro indica la voce attiva; usare '' se nessuna voce corrisponde.
+
+    Nelle pagine usare i nomi della palette (bg-primary, text-muted, ...), non i codici colore.
+    Sull'arancio (bg-accent) usare text-ink, mai text-white. Scritte arancioni: text-accent-text.
+*/-->
+<head th:fragment="head(titolo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${titolo} - Raduna|">Raduna</title>
+    <link rel="icon" type="image/png" th:href="@{/images/logo-raduna.png}">
+    <style type="text/tailwindcss">
+        @theme {
+            --color-primary: #224e70;
+            --color-primary-hover: #1a3d58;
+            --color-primary-soft: #ebf3f9;
+
+            --color-accent: #e97430;
+            --color-accent-hover: #dc6a1e;
+            --color-accent-soft: #fff3e9;
+            --color-accent-text: #a8440c;
+
+            --color-ink: #0e162a;
+            --color-muted: #465468;
+            --color-page: #f7f9fb;
+            --color-surface: #ffffff;
+            --color-line: #dde5ed;
+            --color-field: #7b8a9c;
+
+            --color-success: #1d6b45;
+            --color-success-soft: #e7f5ee;
+            --color-warning: #7a5200;
+            --color-warning-soft: #fff7e5;
+            --color-danger: #b00020;
+            --color-danger-soft: #fdecef;
+        }
+
+        @layer base {
+            body { @apply min-h-screen bg-page text-ink antialiased; }
+            h1 { @apply text-3xl font-bold; }
+            h2 { @apply text-xl font-semibold; }
+            :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+        }
+
+        @layer components {
+            .area-riservata { @apply md:flex md:min-h-[calc(100vh-4.5rem)]; }
+            .pagina { @apply w-full min-w-0 flex-1 px-4 py-8 md:px-10; }
+            .pagina-stretta { @apply mx-auto w-full max-w-xl px-4 py-8; }
+            .scheda { @apply rounded-2xl border border-line bg-surface p-5 sm:p-6; }
+            .collegamento { @apply font-medium text-primary underline hover:text-primary-hover; }
+
+            .btn {
+                @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg
+                       px-5 py-2 text-center font-semibold;
+            }
+            .btn-primario { @apply bg-primary text-white hover:bg-primary-hover; }
+            .btn-accento { @apply bg-accent text-ink hover:bg-accent-hover; }
+            .btn-secondario {
+                @apply border border-field bg-surface text-primary hover:bg-primary-soft;
+            }
+            .btn-pericolo { @apply bg-danger text-white hover:bg-danger/90; }
+
+            .etichetta { @apply mb-1 block font-medium; }
+            .aiuto { @apply mt-1 block text-sm text-muted; }
+            .campo {
+                @apply block min-h-11 w-full rounded-lg border border-field bg-surface px-3 py-2;
+            }
+            .is-invalid { @apply border-danger outline-1 outline-danger; }
+
+            .messaggio { @apply rounded-lg px-4 py-3 font-medium; }
+            .messaggio-ok { @apply bg-success-soft text-success; }
+            .messaggio-avviso { @apply bg-warning-soft text-warning; }
+            .messaggio-errore { @apply bg-danger-soft text-danger; }
+
+            .tabella { @apply w-full border-collapse text-left; }
+            .tabella th { @apply border-b border-field px-3 py-2 text-sm font-semibold text-muted; }
+            .tabella td { @apply border-b border-line px-3 py-3; }
+
+            .voce-menu {
+                @apply block whitespace-nowrap rounded-lg px-4 py-3 font-medium text-muted
+                       hover:bg-primary-soft hover:text-primary;
+            }
+            .voce-menu[aria-current="page"] { @apply bg-primary text-white; }
+        }
+    </style>
+    <script th:src="@{/js/vendor/tailwindcss-browser.js}"></script>
+</head>
+<body>
+
+<header th:fragment="intestazione(autenticato)" class="border-b border-line bg-surface">
+    <div class="flex items-center justify-between px-4 py-3 md:px-6">
+        <a th:href="@{/login}" th:unless="${autenticato}" class="flex items-center gap-2">
+            <img th:src="@{/images/logo-raduna.png}" alt="" class="h-10 w-auto">
+            <span class="text-xl font-bold">Raduna</span>
+        </a>
+        <div th:if="${autenticato}" class="flex items-center gap-2">
+            <img th:src="@{/images/logo-raduna.png}" alt="" class="h-10 w-auto">
+            <span class="text-xl font-bold">Raduna</span>
+        </div>
+        <form th:if="${autenticato}" th:action="@{/logout}" method="post">
+            <button type="submit" class="btn btn-secondario">Esci</button>
+        </form>
+    </div>
+</header>
+
+<nav th:fragment="menuVolontario(attiva)" aria-label="Menu principale"
+     class="border-b border-line p-3 md:w-60 md:shrink-0 md:border-r md:border-b-0 md:p-4">
+    <ul class="flex gap-1 overflow-x-auto p-1 md:flex-col">
+        <li>
+            <a class="voce-menu" th:href="@{/volontario/dashboard}"
+               th:attr="aria-current=${attiva == 'dashboard'} ? 'page'">Dashboard</a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/volontario/scoreboard}"
+               th:attr="aria-current=${attiva == 'scoreboard'} ? 'page'">Scoreboard</a>
+        </li>
+    </ul>
+</nav>
+
+<nav th:fragment="menuAmministratore(attiva)" aria-label="Menu principale"
+     class="border-b border-line p-3 md:w-60 md:shrink-0 md:border-r md:border-b-0 md:p-4">
+    <ul class="flex gap-1 overflow-x-auto p-1 md:flex-col">
+        <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/dashboard}"
+               th:attr="aria-current=${attiva == 'dashboard'} ? 'page'">Dashboard</a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/needs}"
+               th:attr="aria-current=${attiva == 'needs'} ? 'page'">Need del tuo ente</a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/needs/nuovo}"
+               th:attr="aria-current=${attiva == 'nuovo-need'} ? 'page'">Pubblica un Need</a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/emergenze/nuova}"
+               th:attr="aria-current=${attiva == 'nuova-emergenza'} ? 'page'">Nuova emergenza</a>
+        </li>
+    </ul>
+</nav>
+
+</body>
+</html>
