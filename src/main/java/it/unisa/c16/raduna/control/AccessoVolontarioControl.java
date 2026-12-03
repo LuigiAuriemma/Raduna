@@ -14,6 +14,8 @@ public class AccessoVolontarioControl {
 
     private static final String REGISTRATION_PATH = "/volontario/registrazione";
     private static final String REGISTRATION_VIEW = "registrazione-volontario";
+    private static final String DASHBOARD_PATH = "/volontario/dashboard";
+    private static final String DASHBOARD_VIEW = "dashboard-volontario";
 
     private final RegistrazioneVolontarioService service;
 
@@ -25,6 +27,11 @@ public class AccessoVolontarioControl {
     public String mostraRegistrazione(
             @ModelAttribute("form") RegistrazioneVolontarioForm form) {
         return REGISTRATION_VIEW;
+    }
+
+    @GetMapping(DASHBOARD_PATH)
+    public String mostraDashboard() {
+        return DASHBOARD_VIEW;
     }
 
     @PostMapping(REGISTRATION_PATH)

@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login</title>
+    <style>
+        .is-invalid {
+            outline: 2px solid #b00020;
+        }
+    </style>
 </head>
 <body>
 <main>
@@ -14,11 +19,17 @@
 
     <form th:action="@{/login}" method="post">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="username" required>
+        <input id="email" name="email" type="email" autocomplete="username"
+               minlength="6" maxlength="254" required
+               th:classappend="${campoErrore == 'email'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'email'} ? 'true'">
 
         <label for="password">Password</label>
         <input id="password" name="password" type="password"
-               autocomplete="current-password" required>
+               autocomplete="current-password" minlength="8" maxlength="64"
+               pattern="\S+" required
+               th:classappend="${campoErrore == 'password'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'password'} ? 'true'">
 
         <button type="submit">Accedi</button>
     </form>
