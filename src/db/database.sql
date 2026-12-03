@@ -10,10 +10,12 @@
 -- Ricrea lo schema eliminando prima i dati e le tabelle esistenti.
 DROP TABLE IF EXISTS avviso;
 DROP TABLE IF EXISTS candidatura;
+DROP TABLE IF EXISTS need_mezzo_richiesto;
 DROP TABLE IF EXISTS need_competenza_richiesta;
 DROP TABLE IF EXISTS volontario_mezzo_posseduto;
 DROP TABLE IF EXISTS volontario_competenza_posseduta;
 DROP TABLE IF EXISTS need;
+DROP TABLE IF EXISTS zona_cap;
 DROP TABLE IF EXISTS emergenza;
 DROP TABLE IF EXISTS volontario;
 DROP TABLE IF EXISTS pubblico_amministratore;
@@ -101,13 +103,26 @@ CREATE TABLE emergenza (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE zona_cap (
+    cap CHAR(5) NOT NULL,
+    localita VARCHAR(100) NOT NULL,
+    latitudine DECIMAL(9, 6) NOT NULL,
+    longitudine DECIMAL(9, 6) NOT NULL,
+    PRIMARY KEY (cap),
+    CONSTRAINT chk_zona_cap_formato
+        CHECK (cap REGEXP '^[0-9]{5}$'),
+    CONSTRAINT chk_zona_cap_latitudine
+        CHECK (latitudine BETWEEN -90 AND 90),
+    CONSTRAINT chk_zona_cap_longitudine
+        CHECK (longitudine BETWEEN -180 AND 180)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE need (
     idNeed INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    nome VARCHAR(45) NOT NULL,
-    descrizione LONGTEXT NOT NULL,
-    indirizzoIntervento VARCHAR(45) NOT NULL,
-    posizioneGeografica LONGTEXT NOT NULL,
-    mezziRichiesti VARCHAR(45) NULL,
+    nome VARCHAR(40) NOT NULL,
+    descrizione VARCHAR(256) NOT NULL,
+    indirizzoIntervento VARCHAR(255) NOT NULL,
+    cap CHAR(5) NOT NULL,
     gravita VARCHAR(45) NOT NULL,
     numeroVolontariRichiesti INT UNSIGNED NOT NULL,
     numeroVolontariAssegnati INT UNSIGNED NOT NULL DEFAULT 0,
@@ -115,10 +130,21 @@ CREATE TABLE need (
     idEmergenza INT UNSIGNED NOT NULL,
     PRIMARY KEY (idNeed),
     KEY idx_need_emergenza (idEmergenza),
+    KEY idx_need_cap (cap),
+    CONSTRAINT chk_need_nome_lunghezza
+        CHECK (CHAR_LENGTH(nome) BETWEEN 2 AND 40),
+    CONSTRAINT chk_need_descrizione_lunghezza
+        CHECK (CHAR_LENGTH(descrizione) BETWEEN 1 AND 256),
+    CONSTRAINT chk_need_indirizzo_lunghezza
+        CHECK (CHAR_LENGTH(indirizzoIntervento) BETWEEN 15 AND 255),
     CONSTRAINT chk_need_volontari_richiesti
-        CHECK (numeroVolontariRichiesti > 0),
+        CHECK (numeroVolontariRichiesti BETWEEN 1 AND 100),
     CONSTRAINT chk_need_volontari_assegnati
         CHECK (numeroVolontariAssegnati <= numeroVolontariRichiesti),
+    CONSTRAINT fk_need_zona_cap
+        FOREIGN KEY (cap) REFERENCES zona_cap (cap)
+        ON UPDATE RESTRICT
+        ON DELETE RESTRICT,
     CONSTRAINT fk_need_emergenza
         FOREIGN KEY (idEmergenza) REFERENCES emergenza (idEmergenza)
         ON UPDATE RESTRICT
@@ -198,9 +224,19 @@ CREATE TABLE volontario_mezzo_posseduto (
 
 CREATE TABLE need_competenza_richiesta (
     idNeed INT UNSIGNED NOT NULL,
-    competenza VARCHAR(30) NOT NULL,
+    competenza VARCHAR(45) NOT NULL,
     PRIMARY KEY (idNeed, competenza),
     CONSTRAINT fk_competenza_need
+        FOREIGN KEY (idNeed) REFERENCES need (idNeed)
+        ON UPDATE RESTRICT
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE need_mezzo_richiesto (
+    idNeed INT UNSIGNED NOT NULL,
+    mezzo VARCHAR(45) NOT NULL,
+    PRIMARY KEY (idNeed, mezzo),
+    CONSTRAINT fk_mezzo_need
         FOREIGN KEY (idNeed) REFERENCES need (idNeed)
         ON UPDATE RESTRICT
         ON DELETE CASCADE

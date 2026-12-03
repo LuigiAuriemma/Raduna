@@ -8,9 +8,16 @@
 <body>
 <main>
     <h1>Need del proprio ente</h1>
+    <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
     <p>
         <a th:href="@{/pubblico-amministratore/dashboard}">
             Torna alla dashboard
+        </a>
+    </p>
+    <p>
+        <a th:href="@{/pubblico-amministratore/needs/nuovo}">
+            Pubblica un nuovo Need
         </a>
     </p>
     <p th:if="${#lists.isEmpty(needs)}" role="status">

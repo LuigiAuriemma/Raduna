@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riepilogo pubblicazione Need</title>
+</head>
+<body>
+<main>
+    <h1>Riepilogo pubblicazione Need</h1>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+
+    <dl>
+        <dt>Emergenza</dt>
+        <dd th:text="${riepilogo.nomeEmergenza}"></dd>
+        <dt>Nome</dt>
+        <dd th:text="${riepilogo.nome}"></dd>
+        <dt>Indirizzo</dt>
+        <dd th:text="${riepilogo.indirizzoIntervento}"></dd>
+        <dt>CAP</dt>
+        <dd th:text="${riepilogo.cap}"></dd>
+        <dt>Descrizione</dt>
+        <dd th:text="${riepilogo.descrizione}"></dd>
+        <dt>Gravità</dt>
+        <dd th:text="${#strings.capitalize(riepilogo.gravita)}"></dd>
+        <dt>Competenze richieste</dt>
+        <dd>
+            <ul>
+                <li th:each="competenza : ${riepilogo.competenzeRichieste}"
+                    th:text="${competenza}"></li>
+            </ul>
+        </dd>
+        <dt>Mezzi e attrezzature necessari</dt>
+        <dd>
+            <span th:if="${#lists.isEmpty(riepilogo.mezziRichiesti)}">Nessuno</span>
+            <ul th:unless="${#lists.isEmpty(riepilogo.mezziRichiesti)}">
+                <li th:each="mezzo : ${riepilogo.mezziRichiesti}"
+                    th:text="${mezzo}"></li>
+            </ul>
+        </dd>
+        <dt>Volontari richiesti</dt>
+        <dd th:text="${riepilogo.numeroVolontariRichiesti}"></dd>
+    </dl>
+
+    <form th:action="@{/pubblico-amministratore/needs/nuovo/indietro}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Indietro</button>
+    </form>
+    <form th:action="@{/pubblico-amministratore/needs/nuovo/pubblica}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Pubblica Need</button>
+    </form>
+    <form th:action="@{/pubblico-amministratore/needs/nuovo/annulla}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Annulla</button>
+    </form>
+</main>
+</body>
+</html>
