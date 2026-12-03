@@ -1,6 +1,8 @@
 package it.unisa.c16.raduna.storage;
 
+import it.unisa.c16.raduna.model.Candidatura;
 import it.unisa.c16.raduna.model.VoceScoreboard;
+import java.sql.Timestamp;
 import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -46,6 +48,21 @@ public class CandidaturaDAO {
             WHERE idCandidatura = ?
             """;
 
+    private static final String FIND_BY_NEED_FOR_CLOSURE_SQL = """
+            SELECT idCandidatura, stato, dataOraCheckIn, dataOraCheckOut,
+                   puntiOttenuti, emailVolontario, tipoVolontario, idNeed
+            FROM candidatura
+            WHERE idNeed = ?
+            FOR UPDATE
+            """;
+
+    private static final String REJECT_PENDING_BY_NEED_SQL = """
+            UPDATE candidatura
+            SET stato = 'Rifiutata'
+            WHERE idNeed = ?
+              AND stato = 'In attesa di valutazione'
+            """;
+
     private final JdbcTemplate jdbcTemplate;
 
     public CandidaturaDAO(final JdbcTemplate jdbcTemplate) {
@@ -72,6 +89,29 @@ public class CandidaturaDAO {
                         resultSet.getString("cognome"),
                         resultSet.getInt("puntiTotali")),
                 nomeCategoria);
+    }
+
+    public List<Candidatura> findByNeedForClosure(final long idNeed) {
+        return jdbcTemplate.query(
+                FIND_BY_NEED_FOR_CLOSURE_SQL,
+                (resultSet, rowNumber) -> {
+                    final Timestamp checkIn = resultSet.getTimestamp("dataOraCheckIn");
+                    final Timestamp checkOut = resultSet.getTimestamp("dataOraCheckOut");
+                    return new Candidatura(
+                            resultSet.getLong("idCandidatura"),
+                            resultSet.getString("stato"),
+                            checkIn == null ? null : checkIn.toLocalDateTime(),
+                            checkOut == null ? null : checkOut.toLocalDateTime(),
+                            resultSet.getInt("puntiOttenuti"),
+                            resultSet.getString("emailVolontario"),
+                            resultSet.getString("tipoVolontario"),
+                            resultSet.getLong("idNeed"));
+                },
+                idNeed);
+    }
+
+    public int rejectPendingByNeed(final long idNeed) {
+        return jdbcTemplate.update(REJECT_PENDING_BY_NEED_SQL, idNeed);
     }
 
     public int aggiornaPuntiOttenuti(final long idCandidatura, final int punti) {
