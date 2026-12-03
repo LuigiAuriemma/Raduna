@@ -10,6 +10,7 @@
     <h1>Login</h1>
 
     <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>
+    <p th:if="${param.logout}" role="status">Logout effettuato.</p>
     <p th:if="${errore}" th:text="${errore}" role="alert"></p>
 
     <form th:action="@{/login}" method="post">

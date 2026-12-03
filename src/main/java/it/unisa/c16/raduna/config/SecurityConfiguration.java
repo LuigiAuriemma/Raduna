@@ -1,5 +1,6 @@
 package it.unisa.c16.raduna.config;
 
+import it.unisa.c16.raduna.control.LogoutControl;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,6 +20,12 @@ public class SecurityConfiguration {
 
     private static final String PUBLIC_ADMIN_ROLE = "ROLE_PUBBLICO_AMMINISTRATORE";
     private static final String VOLUNTEER_ROLE = "ROLE_VOLONTARIO";
+
+    private final LogoutControl logoutControl;
+
+    public SecurityConfiguration(LogoutControl logoutControl) {
+        this.logoutControl = logoutControl;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -75,7 +82,14 @@ public class SecurityConfiguration {
                             response.sendRedirect(
                                     request.getContextPath() + "/login?errore=" + errore);
                         })
-                        .permitAll());
+                        .permitAll())
+                        .logout(logout -> logout
+                                .logoutUrl("/logout")
+                                .invalidateHttpSession(true)
+                                .clearAuthentication(true)
+                                .deleteCookies("JSESSIONID")
+                                .logoutSuccessHandler(logoutControl)
+                                .permitAll());
         return http.build();
     }
 
