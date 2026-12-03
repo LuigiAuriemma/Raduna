@@ -1,5 +1,6 @@
 package it.unisa.c16.raduna.storage;
 
+import it.unisa.c16.raduna.model.CoperturaNeed;
 import it.unisa.c16.raduna.model.NeedDaPubblicare;
 import it.unisa.c16.raduna.model.NeedPubblicato;
 import java.sql.Statement;
@@ -57,6 +58,45 @@ public class NeedDao {
             WHERE e.emailCreatore = ?
               AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
             ORDER BY n.idNeed ASC
+            """;
+    private static final String FIND_COVERAGE_BY_NEED_ID_SQL = """
+            SELECT idNeed, numeroVolontariAssegnati, numeroVolontariRichiesti, stato
+            FROM need
+            WHERE idNeed = ?
+            """;
+    private static final String FIND_COVERAGE_BY_ADMIN_EMAIL_SQL = """
+            SELECT n.idNeed, n.numeroVolontariAssegnati,
+                   n.numeroVolontariRichiesti, n.stato
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE e.emailCreatore = ?
+              AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
+            ORDER BY n.idNeed ASC
+            """;
+    private static final String INCREMENT_ASSIGNED_VOLUNTEERS_SQL = """
+            UPDATE need
+            SET stato = CASE
+                    WHEN numeroVolontariAssegnati + 1 = numeroVolontariRichiesti
+                    THEN 'coperto'
+                    ELSE 'aperto'
+                END,
+                numeroVolontariAssegnati = numeroVolontariAssegnati + 1
+            WHERE idNeed = ?
+              AND stato = 'aperto'
+              AND numeroVolontariAssegnati < numeroVolontariRichiesti
+            """;
+    private static final String DECREMENT_ASSIGNED_VOLUNTEERS_SQL = """
+            UPDATE need
+            SET stato = CASE
+                    WHEN stato = 'chiuso' THEN 'chiuso'
+                    WHEN numeroVolontariAssegnati - 1 < numeroVolontariRichiesti
+                    THEN 'aperto'
+                    ELSE stato
+                END,
+                numeroVolontariAssegnati = numeroVolontariAssegnati - 1
+            WHERE idNeed = ?
+              AND numeroVolontariAssegnati > 0
+              AND stato IN ('aperto', 'coperto', 'chiuso')
             """;
 
     private final JdbcTemplate jdbcTemplate;
@@ -153,5 +193,37 @@ public class NeedDao {
                         resultSet.getInt("numeroVolontariAssegnati"),
                         resultSet.getString("stato")),
                 emailAmministratore);
+    }
+
+    public Optional<CoperturaNeed> findCoverageByNeedId(final long idNeed) {
+        return jdbcTemplate.query(
+                        FIND_COVERAGE_BY_NEED_ID_SQL,
+                        (resultSet, rowNumber) -> new CoperturaNeed(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getInt("numeroVolontariAssegnati"),
+                                resultSet.getInt("numeroVolontariRichiesti"),
+                                resultSet.getString("stato")),
+                        idNeed)
+                .stream()
+                .findFirst();
+    }
+
+    public List<CoperturaNeed> findCoverageByAdminEmail(final String emailAmministratore) {
+        return jdbcTemplate.query(
+                FIND_COVERAGE_BY_ADMIN_EMAIL_SQL,
+                (resultSet, rowNumber) -> new CoperturaNeed(
+                        resultSet.getLong("idNeed"),
+                        resultSet.getInt("numeroVolontariAssegnati"),
+                        resultSet.getInt("numeroVolontariRichiesti"),
+                        resultSet.getString("stato")),
+                emailAmministratore);
+    }
+
+    public int incrementAssignedVolunteers(final long idNeed) {
+        return jdbcTemplate.update(INCREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
+    }
+
+    public int decrementAssignedVolunteers(final long idNeed) {
+        return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
     }
 }
