@@ -195,7 +195,7 @@ Non inserire password nell'URL JDBC, negli argomenti Java/Maven o nei file versi
 
 ### Invio email (SMTP)
 
-L'applicazione invia email alla chiusura di un Need. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
+L'applicazione invia email alla chiusura di un Need e all'assegnazione di un incarico. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
 
 | Variabile | Contenuto | Predefinito |
 | --- | --- | --- |
@@ -206,6 +206,7 @@ L'applicazione invia email alla chiusura di un Need. La configurazione è facolt
 | `RADUNA_SMTP_AUTH` | Autenticazione SMTP | `true` |
 | `RADUNA_SMTP_STARTTLS` | STARTTLS, obbligatorio se attivo | `true` |
 | `RADUNA_MAIL_FROM` | Indirizzo mittente | vuoto |
+| `RADUNA_APP_BASE_URL` | URL base pubblico dell'applicazione per i link nelle email | `http://localhost:8080` |
 
 Impostarle nella stessa sessione delle variabili del database. Non inserire password nei file versionati.
 
