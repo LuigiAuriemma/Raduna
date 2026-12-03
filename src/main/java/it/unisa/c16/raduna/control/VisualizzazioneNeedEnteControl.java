@@ -1,8 +1,5 @@
 package it.unisa.c16.raduna.control;
 
-import it.unisa.c16.raduna.service.ChiusuraNeedException;
-import it.unisa.c16.raduna.service.ChiusuraNeedService;
-import it.unisa.c16.raduna.service.VisualizzazioneNeedEnteService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -18,6 +15,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import it.unisa.c16.raduna.service.ChiusuraNeedException;
+import it.unisa.c16.raduna.service.ChiusuraNeedService;
+import it.unisa.c16.raduna.service.VisualizzazioneNeedEnteService;
 
 @Controller
 public class VisualizzazioneNeedEnteControl {
@@ -63,8 +64,6 @@ public class VisualizzazioneNeedEnteControl {
             redirectAttributes.addFlashAttribute(
                     "volontariSenzaCheckout",
                     exception.getVolontariSenzaCheckout());
-        } catch (DataAccessException | TransactionException
-                 | IllegalStateException | IllegalArgumentException exception) {
         } catch (DataAccessException | TransactionException
                  | IllegalStateException | IllegalArgumentException exception) {
             LOGGER.error("Errore durante la chiusura del Need {}.", idNeed, exception);
