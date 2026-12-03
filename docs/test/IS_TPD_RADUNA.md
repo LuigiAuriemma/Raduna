@@ -1,8 +1,8 @@
-9 
+9
 
-# **_RADUNA TEST PLAN DOCUMENT_** 
+# **_RADUNA TEST PLAN DOCUMENT_**
 
-## **Revision History** 
+## **Revision History**
 
 |**Data**|**Versione**|**Descrizione**|**Autori**|
 |---|---|---|---|
@@ -15,7 +15,7 @@
 
 
 
-## **Team Members** 
+## **Team Members**
 
 |**Nome**|**Ruolo**|**Acronimo**|**Contatti**|
 |---|---|---|---|
@@ -28,7 +28,7 @@
 
 
 
-## **Sommario** 
+## **Sommario**
 
 |**REVISION HISTORY ………………………………………………………………………………………………….2**|
 |---|
@@ -41,7 +41,7 @@
 
 
 
-## **1 - Introduzione** 
+## **1 - Introduzione**
 
 Raduna è una piattaforma progettata per coordinare in modo tempestivo, ordinato e sicuro i cittadini volontari e i mezzi a loro disposizione durante calamità naturali ed emergenze ambientali caricate dai pubblici amministratori appartenenti agli enti preposti alle gestioni delle stesse (Comuni, Protezione Civile ed enti del terzo settore.). Per raggiungere questi obiettivi, la piattaforma consente ai Volontari registrati di visualizzare i Need e candidarsi ad essi; i pubblici amministratori, d’altro canto, potranno aggiungere e modificare le emergenze e Need, con la possibilità di approvare le candidature dei volontari e di chiudere un Need una volta confermato il suo corretto avvenimento da parte dei Volontari. 
 
@@ -55,9 +55,9 @@ Le attività di testing riguarderanno le seguenti gestioni:
 
 - Gestione Profili (GPR) 
 
-## **2 - Relazione con gli altri** 
+## **2 - Relazione con gli altri**
 
-## **documenti** 
+## **documenti**
 
 Nella tabella a seguire sono presenti tutti gli altri artefatti di documentazione relativi alla piattaforma Raduna a cui si farà riferimento in questo documento. 
 
@@ -70,9 +70,9 @@ Nella tabella a seguire sono presenti tutti gli altri artefatti di documentazion
 
 
 
-## **3 - Feature da testare/da non** 
+## **3 - Feature da testare/da non**
 
-## **testare** 
+## **testare**
 
 In questo capitolo sono elencate tutte le funzionalità su cui si effettuerà il testing: 
 
@@ -90,13 +90,13 @@ In questo capitolo sono elencate tutte le funzionalità su cui si effettuerà il
 
    - Chiusura Need 
 
-- **Gestione Profili** 
+- **Gestione Profili**
 
-   - Login Volontario 
+   - Login Volontario
 
 Le funzionalità di cui non si andrà a effettuare il testing riguardano requisiti funzionali di bassa o media priorità, e in generale i requisiti non riguardanti le descrizioni dettagliate degli use case definiti nel RAD. 
 
-## **4 - Criterio Passed/Failed** 
+## **4 - Criterio Passed/Failed**
 
 L’esito di un test case viene determinato confrontando il risultato ottenuto con quello atteso, anche definito oracolo, in base ai requisiti. 
 
@@ -104,7 +104,7 @@ Un test viene considerato **Passed** se, dato un input al sistema, l’output ot
 
 Un test viene considerato **Failed** se, dato un input al sistema, l’output ottenuto è identico all’output atteso dall’oracolo. 
 
-## **5 - Approccio di testing** 
+## **5 - Approccio di testing**
 
 5.1 - Testing di unità 
 
@@ -112,13 +112,13 @@ Attraverso il white-box testing, verrà eseguita la fase di testing di unità al
 
 Le tecnologie utilizzate in questa fase sono: **Mochito** e **Junit** 
 
-## **6 - Test case** 
+## **6 - Test case**
 
 Per sviluppare i test case, è stato scelto l’uso del metodo category partition. Per ogni funzionalità da testare sono definite due tabelle, una in cui sono identificati i parametri, le categorie e le scelte e una in cui sono rappresentati i test frame. 
 
-### 6.1 - Gestione Scoreboard 
+### 6.1 - Gestione Scoreboard
 
-#### 6.1.1 - Filtraggio scoreboard per categoria 
+#### 6.1.1 - Filtraggio scoreboard per categoria
 
 |**TC_GS_1**<br>**Parametro: Selezione Categoria**<br>**Formato: Valore dall’elenco {Alluvioni, Terremoti, Incendi…} o nullo**|
 |---|
@@ -130,7 +130,7 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 
 
 
-2. QP>0 (Almeno un volontario con punti) [PROPERTY_QP2_OK] **Parametro: Errore di Sistema Formato: Booleano (simulazione fallimento connessione/query) Nome Categoria Scelte categoria** 1. ERR==true (Errore tecnico) [error] Eccezione [ERR] 2. ERR==false (Nessun errore) [PROPERTY_ERR_OK] 
+2. QP>0 (Almeno un volontario con punti) [PROPERTY_QP2_OK] **Parametro: Errore di Sistema Formato: Booleano (simulazione fallimento connessione/query) Nome Categoria Scelte categoria** 1. ERR==true (Errore tecnico) [error] Eccezione [ERR] 2. ERR==false (Nessun errore) [PROPERTY_ERR_OK]
 
 |**Test Case ID**|**Test Frame**|**Esito**|
 |---|---|---|
@@ -142,9 +142,9 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 
 
 
-### 6.2 - Gestione Need 
+### 6.2 - Gestione Need
 
-#### 6.2.1 - Filtraggio Need per Categoria e per distanza 
+#### 6.2.1 - Filtraggio Need per Categoria e per distanza
 
 |**TC_GN1**<br>**Parametro: Selezione Categoria**|
 |---|
@@ -190,7 +190,7 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 
 
 
-#### 6.2.2 - Pubblicazione Need 
+#### 6.2.2 - Pubblicazione Need
 
 
 
@@ -237,7 +237,7 @@ TC_GN2<br>Parametro: Emergenza<br>Formato: X = {Lista di Emergenze relative all�
 
 
 
-6.2.3 - Modifica Need 
+6.2.3 - Modifica Need
 
 |**Fo**|**TC_GN3**<br>**Parametro: Azione utente**<br>**rmato: X ={"Annulla", "Avanti"}**|
 |---|---|
@@ -335,7 +335,7 @@ TC_GN2<br>Parametro: Emergenza<br>Formato: X = {Lista di Emergenze relative all�
 
 
 
-#### 6.2.4 - Chiusura Need 
+#### 6.2.4 - Chiusura Need
 
 
 
@@ -359,7 +359,7 @@ _Nota: per “n” si intende il numero di volontari assegnati al need in questi
 
 6.3 - Gestione Profili 
 
-6.3.1 - Login Volontario 
+6.3.1 - Login Volontario
 
 |**Para**<br>**Formato:^[a-zA-Z0-9._**<br>|**TC_GPR**<br>**metro: Email**<br>**%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$**<br>|
 |---|---|
@@ -391,5 +391,5 @@ _Nota: per “n” si intende il numero di volontari assegnati al need in questi
 
 
 
-corretto (autenticazione TC_GPR_8 FE2, LE3, LP3, EE2, CP2 riuscita e reindirizzamento all'area personale) 
+corretto (autenticazione TC_GPR_8 FE2, LE3, LP3, EE2, CP2 riuscita e reindirizzamento all'area personale)
 

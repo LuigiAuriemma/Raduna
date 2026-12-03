@@ -1,10 +1,10 @@
 
 
-# **_RADUNA_** 
+# **_RADUNA_**
 
-# **_SYSTEM DESIGN DOCUMENT_** 
+# **_SYSTEM DESIGN DOCUMENT_**
 
-## **Revision History** 
+## **Revision History**
 
 |**Data**|**Versione**|**Descrizione**|**Autori**|
 |---|---|---|---|
@@ -18,7 +18,7 @@
 
 
 
-2 
+2
 
 |22/11/2026|0.8|Aggiunti sezione<br>definizioni,acroni<br>mi e<br>abbreviazioni, i<br>riferimenti, la<br>panoramica e il<br>glossario.|GDC|
 |---|---|---|---|
@@ -27,7 +27,7 @@
 
 
 
-## **Team Members** 
+## **Team Members**
 
 |**Nome**|**Ruolo**|**Acronimo**|**Contatti**|
 |---|---|---|---|
@@ -40,39 +40,39 @@
 
 
 
-3 
+3
 
-## **Sommario** 
+## **Sommario**
 
-**REVISION HISTORY …………………………………………………………………………………………………..1 TEAM MEMBERS ………………………………………………………………………………………………………2 SOMMARIO ………………………………………………………………………………………………………….……2** 
+**REVISION HISTORY …………………………………………………………………………………………………..1 TEAM MEMBERS ………………………………………………………………………………………………………2 SOMMARIO ………………………………………………………………………………………………………….……2**
 
-4 
+4
 
-## **1 - Introduzione** 
+## **1 - Introduzione**
 
-### 1.1 Scopo del sistema 
+### 1.1 Scopo del sistema
 
-Raduna è una piattaforma web dedicata al coordinamento dei cittadini volontari e delle risorse durante calamità naturali ed emergenze ambientali, progettata per mettere in contatto in modo strutturato e tempestivo gli enti territoriali competenti con chi si mobilita per prestare aiuto. 
+Raduna è una piattaforma web dedicata al coordinamento dei cittadini volontari e delle risorse durante calamità naturali ed emergenze ambientali, progettata per mettere in contatto in modo strutturato e tempestivo gli enti territoriali competenti con chi si mobilita per prestare aiuto.
 
-La piattaforma centralizza i flussi comunicativi e logistici degli interventi, consentendo ai pubblici amministratori di organizzare, assegnare e monitorare le risorse sul territorio e ai volontari di individuare le attività compatibili con le proprie competenze. 
+La piattaforma centralizza i flussi comunicativi e logistici degli interventi, consentendo ai pubblici amministratori di organizzare, assegnare e monitorare le risorse sul territorio e ai volontari di individuare le attività compatibili con le proprie competenze.
 
-Le funzionalità principali offerte dal sistema comprendono: 
+Le funzionalità principali offerte dal sistema comprendono:
 
-- gestione della registrazione, dell'accesso e dei profili di volontari e pubblici amministratori; 
+- gestione della registrazione, dell'accesso e dei profili di volontari e pubblici amministratori;
 
-- creazione e amministrazione delle emergenze, con monitoraggio in tempo reale delle risorse impiegate sul campo; 
+- creazione e amministrazione delle emergenze, con monitoraggio in tempo reale delle risorse impiegate sul campo;
 
-- pubblicazione, consultazione e filtraggio dei Need territoriali; 
+- pubblicazione, consultazione e filtraggio dei Need territoriali;
 
-- gestione delle candidature, delle assegnazioni agli incarichi, delle notifiche e delle operazioni di check-in e check-out; 
+- gestione delle candidature, delle assegnazioni agli incarichi, delle notifiche e delle operazioni di check-in e check-out;
 
-- supporto informativo tramite avvisi istituzionali e consultazione del Chatbot AI Advisor integrato; 
+- supporto informativo tramite avvisi istituzionali e consultazione del Chatbot AI Advisor integrato;
 
-- attribuzione dei punteggi e consultazione della Scoreboard dedicata ai volontari. 
+- attribuzione dei punteggi e consultazione della Scoreboard dedicata ai volontari.
 
-5 
+5
 
-### 1.2 Obiettivi di design 
+### 1.2 Obiettivi di design
 
 |**Rank**|**ID**|**ID Design**<br>**Goal**|**Descrizione**|**Categoria**|**RNF di**<br>**origine**|
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-6 
+6
 
 ||||strutturati in<br>moduli ad alta<br>coesione e basso<br>accoppiamento<br>per facilitare<br>interventi<br>correttivi ed<br>evolutivi,<br>garantendo<br>l'utilizzo e la<br>manutenzione<br>del sistema per<br>almeno 3 anni<br>dal rilascio.|||
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-7 
+7
 
 |||informativa|garantire che le<br>informazioni sui<br>Need mostrati<br>agli utenti<br>corrispondano<br>sempre<br>all'ultimo<br>aggiornamento<br>inserito dagli<br>enti.|lity||
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-8 
+8
 
 ||||macchina.|||
 |---|---|---|---|---|---|
@@ -112,9 +112,9 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-9 
+9
 
-### 1.2.1 Trade-off 
+### 1.2.1 Trade-off
 
 |**Trade-off**|**Descrizione**|
 |---|---|
@@ -123,7 +123,7 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-10 
+10
 
 |**Sicurezza e conformità**<br>**legale vs rapidità d'uso**|Trattando dati sensibili dei volontari e operando con<br>enti istituzionali sottoscrittori, si è scelto di<br>privilegiare la Sicurezza e protezione dati e la<br>Conformità Legale rispetto alla massima<br>immediatezza d'accesso. Ciò comporta<br>l'introduzione di controlli di validazione rigorosi<br>sulle licenze degli enti, crittografia delle credenziali,<br>verifiche delle autorizzazioni e vincoli strutturali per<br>il rispetto di GDPR, AI Act e Legge Stanca. Sebbene<br>tali misure aggiungano passaggi nelle procedure di<br>registrazione e modifica, garantiscono l'affidabilità,<br>l'inclusività e la riservatezza richieste dal contesto<br>operativo.|
 |---|---|
@@ -132,69 +132,69 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-### 1.3 Definizioni 
+### 1.3 Definizioni
 
-- **Sottosistema** : Insieme di classi, associazioni, operazioni e vincoli correlati, organizzati per responsabilità e caratterizzati dai servizi offerti agli altri sottosistemi. 
+- **Sottosistema** : Insieme di classi, associazioni, operazioni e vincoli correlati, organizzati per responsabilità e caratterizzati dai servizi offerti agli altri sottosistemi.
 
-- **Servizio e interfaccia** : Un servizio è un insieme di operazioni correlate per uno scopo comune. L'interfaccia definisce le operazioni accessibili agli altri sottosistemi. 
+- **Servizio e interfaccia** : Un servizio è un insieme di operazioni correlate per uno scopo comune. L'interfaccia definisce le operazioni accessibili agli altri sottosistemi.
 
-- **Design Goal** : Caratteristica di qualità o criterio progettuale prioritizzato, derivato principalmente dai requisiti non funzionali e anche da esigenze di dominio, cliente e progetto. 
+- **Design Goal** : Caratteristica di qualità o criterio progettuale prioritizzato, derivato principalmente dai requisiti non funzionali e anche da esigenze di dominio, cliente e progetto.
 
-- **Dati Persistenti** : dati che sopravvivono all'esecuzione del programma che li ha creati e che vengono memorizzati in modo permanente su una base di dati. 
+- **Dati Persistenti** : dati che sopravvivono all'esecuzione del programma che li ha creati e che vengono memorizzati in modo permanente su una base di dati.
 
-11 
+11
 
-- **Mapping Hardware/Software** : studio e definizione dell'allocazione delle componenti logiche (software) sui nodi fisici (hardware) che compongono l'infrastruttura del sistema. 
+- **Mapping Hardware/Software** : studio e definizione dell'allocazione delle componenti logiche (software) sui nodi fisici (hardware) che compongono l'infrastruttura del sistema.
 
-- **Architettura Three-Tier chiusa** : pattern architetturale stratificato su tre livelli (Interface, Application Logic, Storage) in cui ogni livello può invocare esclusivamente i servizi offerti dal livello immediatamente sottostante. 
+- **Architettura Three-Tier chiusa** : pattern architetturale stratificato su tre livelli (Interface, Application Logic, Storage) in cui ogni livello può invocare esclusivamente i servizi offerti dal livello immediatamente sottostante.
 
-- **Need** : richiesta operativa o necessità specifica pubblicata da un ente della Pubblica Amministrazione durante un'emergenza, per la quale i volontari possono candidarsi. 
+- **Need** : richiesta operativa o necessità specifica pubblicata da un ente della Pubblica Amministrazione durante un'emergenza, per la quale i volontari possono candidarsi.
 
-- **Chatbot AI Advisor** : assistente virtuale basato su intelligenza artificiale, sviluppato internamente (in-house), dedicato al supporto informativo per gli utenti della piattaforma. 
+- **Chatbot AI Advisor** : assistente virtuale basato su intelligenza artificiale, sviluppato internamente (in-house), dedicato al supporto informativo per gli utenti della piattaforma.
 
-### Acronimi e abbreviazioni 
+### Acronimi e abbreviazioni
 
-- **SDD** : _System Design Document_ 
+- **SDD** : _System Design Document_
 
-- **RAD** : _Requirements Analysis Document_ 
+- **RAD** : _Requirements Analysis Document_
 
-- **SOW** : _Statement of Work_ 
+- **SOW** : _Statement of Work_
 
-- **RNF** : Requisiti Non Funzionali 
+- **RNF** : Requisiti Non Funzionali
 
-- **PA** : Pubblica Amministrazione 
+- **PA** : Pubblica Amministrazione
 
-- **GDPR** : _General Data Protection Regulation_ (Regolamento Generale sulla Protezione dei Dati) 
+- **GDPR** : _General Data Protection Regulation_ (Regolamento Generale sulla Protezione dei Dati)
 
-- **AI** : _Artificial Intelligence_ (Intelligenza Artificiale) 
+- **AI** : _Artificial Intelligence_ (Intelligenza Artificiale)
 
-- **DBMS** : _Database Management System_ 
+- **DBMS** : _Database Management System_
 
-- **UML** : _Unified Modeling Language_ 
+- **UML** : _Unified Modeling Language_
 
-- **HTTPS** : _HyperText Transfer Protocol Secure_ 
+- **HTTPS** : _HyperText Transfer Protocol Secure_
 
-- **JDBC** : _Java Database Connectivity_ 
+- **JDBC** : _Java Database Connectivity_
 
-- **GPR** : Gestore Profili (sottosistema) 
+- **GPR** : Gestore Profili (sottosistema)
 
-- **GPA** : Gestore Partecipazione e Assegnazioni (sottosistema) 
+- **GPA** : Gestore Partecipazione e Assegnazioni (sottosistema)
 
-- **GSI** : Gestore Supporto Informativo (sottosistema) 
+- **GSI** : Gestore Supporto Informativo (sottosistema)
 
-- **GS** : Gestore Scoreboard (sottosistema) 
+- **GS** : Gestore Scoreboard (sottosistema)
 
-- **GN** : Gestore Need (sottosistema) 
+- **GN** : Gestore Need (sottosistema)
 
-- **GEM** : Gestore Emergenze e Monitoraggio (sottosistema) 
+- **GEM** : Gestore Emergenze e Monitoraggio (sottosistema)
 
-- **GDB** : Gestore Persistenza (sottosistema) 
+- **GDB** : Gestore Persistenza (sottosistema)
 
-### 1.4 Riferimenti 
+### 1.4 Riferimenti
 
-**Nome riferimento Riferimento** 
+**Nome riferimento Riferimento**
 
-12 
+12
 
 |**Libro**|“Object-Oriented Software<br>Engineering: Conquering Complex<br>and Changing Systems”, terza<br>edizione, Bernd Bruegge & Allen<br>Dutoit, 2014.|
 |---|---|
@@ -203,57 +203,57 @@ Le funzionalità principali offerte dal sistema comprendono:
 
 
 
-### 1.5 Panoramica 
+### 1.5 Panoramica
 
-Il System Design Document (SDD) è strutturato nei seguenti quattro capitoli: 
+Il System Design Document (SDD) è strutturato nei seguenti quattro capitoli:
 
-- **Capitolo 1** – Introduzione: presenta le finalità del sistema, gli obiettivi di design e i compromessi progettuali (trade-off) adottati. 
+- **Capitolo 1** – Introduzione: presenta le finalità del sistema, gli obiettivi di design e i compromessi progettuali (trade-off) adottati.
 
-- **Capitolo 2** – Architettura del sistema corrente: descrive la struttura e l'organizzazione del sistema attualmente in uso. 
+- **Capitolo 2** – Architettura del sistema corrente: descrive la struttura e l'organizzazione del sistema attualmente in uso.
 
-- **Capitolo 3** – Architettura del sistema proposto: illustra l'architettura progettata per Raduna, dettagliando le strategie di design e i servizi offerti. 
+- **Capitolo 3** – Architettura del sistema proposto: illustra l'architettura progettata per Raduna, dettagliando le strategie di design e i servizi offerti.
 
-- **Capitolo 4** – Glossario: raccoglie e definisce i termini tecnici e di dominio impiegati nel documento. 
+- **Capitolo 4** – Glossario: raccoglie e definisce i termini tecnici e di dominio impiegati nel documento.
 
-## **2 - Architettura del sistema** 
+## **2 - Architettura del sistema**
 
-## **corrente** 
+## **corrente**
 
-Il sistema Raduna nasce per superare i limiti strutturali e operativi degli strumenti attualmente utilizzati dagli enti preposti alla gestione delle emergenze per il reclutamento dei cittadini volontari. 
+Il sistema Raduna nasce per superare i limiti strutturali e operativi degli strumenti attualmente utilizzati dagli enti preposti alla gestione delle emergenze per il reclutamento dei cittadini volontari.
 
-Tra questi figura HelpNeeded, una piattaforma web nata per raccogliere le disponibilità dei cittadini e trasmetterle via e-mail agli operatori dell'ente. Di seguito è riportata una panoramica generica dell'attuale progettazione architetturale di HelpNeeded: 
+Tra questi figura HelpNeeded, una piattaforma web nata per raccogliere le disponibilità dei cittadini e trasmetterle via e-mail agli operatori dell'ente. Di seguito è riportata una panoramica generica dell'attuale progettazione architetturale di HelpNeeded:
 
-1. Il sistema attuale presenta un pattern architetturale di tipo three-tier chiuso 
+1. Il sistema attuale presenta un pattern architetturale di tipo three-tier chiuso
 
-2. I layer che compongono l'attuale architettura 
+2. I layer che compongono l'attuale architettura
 
-   - **Interfaccia utente** : comprende la pagina descrittiva e il modulo di registrazione, tramite il quale il cittadino inserisce nome, cognome, e-mail e indirizzo per manifestare una generica disponibilità ad aiutare; 
+   - **Interfaccia utente** : comprende la pagina descrittiva e il modulo di registrazione, tramite il quale il cittadino inserisce nome, cognome, e-mail e indirizzo per manifestare una generica disponibilità ad aiutare;
 
-13 
+13
 
-- **Logica dell'applicazione** : si occupa di ricevere i dati inseriti nel modulo e di inviarli via e-mail agli operatori dell'ente, delegando il coordinamento e il contatto dei volontari a canali esterni alla piattaforma. 
+- **Logica dell'applicazione** : si occupa di ricevere i dati inseriti nel modulo e di inviarli via e-mail agli operatori dell'ente, delegando il coordinamento e il contatto dei volontari a canali esterni alla piattaforma.
 
-- **Storage** : è il layer che si occupa di memorizzare e recuperare i dati anagrafici e gli indirizzi e-mail dei cittadini registrati. 
+- **Storage** : è il layer che si occupa di memorizzare e recuperare i dati anagrafici e gli indirizzi e-mail dei cittadini registrati.
 
-## **3 - Architettura del sistema proposto** 
+## **3 - Architettura del sistema proposto**
 
-### 3.1 Panoramica 
+### 3.1 Panoramica
 
-Il Capitolo 3 definisce l'architettura software proposta per il sistema **Raduna** , elaborata a partire dai requisiti del RAD e dagli obiettivi di design del Capitolo 1. Il sistema adotta un pattern architetturale _three-tier_ chiuso e suddivide il dominio applicativo in sottosistemi distinti, separando interfaccia utente, logica applicativa e persistenza dei dati. 
+Il Capitolo 3 definisce l'architettura software proposta per il sistema **Raduna** , elaborata a partire dai requisiti del RAD e dagli obiettivi di design del Capitolo 1. Il sistema adotta un pattern architetturale _three-tier_ chiuso e suddivide il dominio applicativo in sottosistemi distinti, separando interfaccia utente, logica applicativa e persistenza dei dati.
 
-Nello specifico, il capitolo si articola nelle seguenti sezioni: 
+Nello specifico, il capitolo si articola nelle seguenti sezioni:
 
-- **Decomposizione in sottosistemi e livelli architetturali (Sezione 3.2):** individua i sottosistemi del dominio applicativo e della persistenza, ne rappresenta le dipendenze mediante il diagramma dei sottosistemi (Sezione 3.2.1) e definisce l'organizzazione nei livelli architetturali (Sezione 3.2.2). 
+- **Decomposizione in sottosistemi e livelli architetturali (Sezione 3.2):** individua i sottosistemi del dominio applicativo e della persistenza, ne rappresenta le dipendenze mediante il diagramma dei sottosistemi (Sezione 3.2.1) e definisce l'organizzazione nei livelli architetturali (Sezione 3.2.2).
 
-- **Mapping Hardware-Software (Sezione 3.3):** descrive l'allocazione delle componenti logiche sui nodi fisici dell'infrastruttura (client, server applicativo e database) attraverso un _deployment diagram_ UML. 
+- **Mapping Hardware-Software (Sezione 3.3):** descrive l'allocazione delle componenti logiche sui nodi fisici dell'infrastruttura (client, server applicativo e database) attraverso un _deployment diagram_ UML.
 
-- **Servizi dei Sottosistemi (Sezione 3.4):** raccoglie le funzionalità offerte dai sottosistemi applicativi, associando ciascuna operazione alla relativa interfaccia di controllo. 
+- **Servizi dei Sottosistemi (Sezione 3.4):** raccoglie le funzionalità offerte dai sottosistemi applicativi, associando ciascuna operazione alla relativa interfaccia di controllo.
 
-14 
+14
 
-### 3.2 Decomposizione in sottosistemi 
+### 3.2 Decomposizione in sottosistemi
 
-Di seguito sono riportati i sottosistemi individuati dalla decomposizione con relativa descrizione. 
+Di seguito sono riportati i sottosistemi individuati dalla decomposizione con relativa descrizione.
 
 |**ID**|**Nome**|**Descrizione**|
 |---|---|---|
@@ -264,7 +264,7 @@ Di seguito sono riportati i sottosistemi individuati dalla decomposizione con re
 
 
 
-15 
+15
 
 |||punti e alla<br>visualizzazione e<br>filtraggio della<br>Scoreboard.|
 |---|---|---|
@@ -274,40 +274,40 @@ Di seguito sono riportati i sottosistemi individuati dalla decomposizione con re
 
 
 
-16 
+16
 
-#### 3.2.1 Diagramma dei sottosistemi 
+#### 3.2.1 Diagramma dei sottosistemi
 
-Individuati tutti i sottosistemi di interesse, è stato successivamente possibile definir e il diagramma delle componenti in cui sono riportati i sottosistemi e le dipendenze che li caratterizzano. 
+Individuati tutti i sottosistemi di interesse, è stato successivamente possibile definir e il diagramma delle componenti in cui sono riportati i sottosistemi e le dipendenze che li caratterizzano.
 
-In particolare, data una coppia di sottosistemi, quando questi sono collegati da una freccia allora si ha che il sottosistema dal lato della coda della freccia dipende dal sottosistema dal lato della punta della freccia. All'interno dell'architettura di Raduna, tutti i sottosistemi applicativi dipendono dal componente Storage per le operazioni di lettura e scrittura dei dati persistenti, il quale a sua volta dipende dal componente DBMS. 
+In particolare, data una coppia di sottosistemi, quando questi sono collegati da una freccia allora si ha che il sottosistema dal lato della coda della freccia dipende dal sottosistema dal lato della punta della freccia. All'interno dell'architettura di Raduna, tutti i sottosistemi applicativi dipendono dal componente Storage per le operazioni di lettura e scrittura dei dati persistenti, il quale a sua volta dipende dal componente DBMS.
 
-17 
+17
 
 
 
 <!-- Start of picture text -->
 GS<br>GPA GPR GSI<br>A<br>GN GEM<br><<Component>><br>Storage<br>DBMS<br><!-- End of picture text -->
 
-_Nota: Siamo a conoscenza di un ciclo di dipendenze tra_ 
+_Nota: Siamo a conoscenza di un ciclo di dipendenze tra_
 
-#### 3.2.2 Definizione dei livelli architetturali 
+#### 3.2.2 Definizione dei livelli architetturali
 
-Per il progetto **Raduna** è stato scelto il pattern architetturale di tipo **three-tier chiuso** . In un'architettura stratificata chiusa, ogni livello può accedere esclusivamente ai servizi offerti dal livello immediatamente sottostante, esponendo a sua volta i propri servizi al livello immediatamente sovrastante. 
+Per il progetto **Raduna** è stato scelto il pattern architetturale di tipo **three-tier chiuso** . In un'architettura stratificata chiusa, ogni livello può accedere esclusivamente ai servizi offerti dal livello immediatamente sottostante, esponendo a sua volta i propri servizi al livello immediatamente sovrastante.
 
-I livelli che compongono l'architettura del sistema sono i seguenti: 
+I livelli che compongono l'architettura del sistema sono i seguenti:
 
-- **Interface:** racchiude tutti gli oggetti boundary con cui interagiscono i Volontari e i Pubblici Amministratori. Richiede i servizi esposti dal livello applicativo sottostante senza accedere mai direttamente alla persistenza. 
+- **Interface:** racchiude tutti gli oggetti boundary con cui interagiscono i Volontari e i Pubblici Amministratori. Richiede i servizi esposti dal livello applicativo sottostante senza accedere mai direttamente alla persistenza.
 
-- **Application Logic:** racchiude la logica applicativa contenendo tutti quanti i sottosistemi che si occupano di gestire la logica di business. 
+- **Application Logic:** racchiude la logica applicativa contenendo tutti quanti i sottosistemi che si occupano di gestire la logica di business.
 
-18 
+18
 
-- **Storage:** incapsula la logica di accesso ai dati e fornisce al Service Layer i servizi per memorizzare, aggiornare e recuperare gli oggetti persistenti ( _Entity_ ) dal database relazionale. 
+- **Storage:** incapsula la logica di accesso ai dati e fornisce al Service Layer i servizi per memorizzare, aggiornare e recuperare gli oggetti persistenti ( _Entity_ ) dal database relazionale.
 
-La scelta di adottare un'architettura chiusa risponde direttamente all'obiettivo di design di **Manutenibilità** : l'isolamento tra i livelli riduce l'accoppiamento e consente di modificare l'interfaccia grafica o il motore di persistenza senza impattare sulla logica applicativa. 
+La scelta di adottare un'architettura chiusa risponde direttamente all'obiettivo di design di **Manutenibilità** : l'isolamento tra i livelli riduce l'accoppiamento e consente di modificare l'interfaccia grafica o il motore di persistenza senza impattare sulla logica applicativa.
 
-19 
+19
 
 
 
@@ -319,21 +319,21 @@ Interface<br><<Component>><br>User Interface<br><!-- End of picture text -->
 <!-- Start of picture text -->
 Application Logic<br><<Component>>7<br>GS<br><<Component>> <<Component>> <<Component><br>GPA GPR GSI<br>本<br><<Component>>5 <<Component>>7<br>GN GEM<br>O<br>Storage<br><<Component>><br>Storage<br><!-- End of picture text -->
 
-20 
+20
 
-### 3.3 Mapping Hardware-Software 
+### 3.3 Mapping Hardware-Software
 
-L'applicazione web sviluppata si basa su un mapping hardware/software costituito da una componente lato server, una componente lato client ed una per la persistenza. 
+L'applicazione web sviluppata si basa su un mapping hardware/software costituito da una componente lato server, una componente lato client ed una per la persistenza.
 
-Il sistema viene effettivamente gestito da un web server non distribuito sul quale risiedono i sottosistemi applicativi e il componente Storage, il quale controlla le richieste effettuate dalle componenti lato client. 
+Il sistema viene effettivamente gestito da un web server non distribuito sul quale risiedono i sottosistemi applicativi e il componente Storage, il quale controlla le richieste effettuate dalle componenti lato client.
 
-Le componenti lato client sono rappresentate da dispositivi _PC/MAC_ e _Dispositivo Mobile_ dotati di un web browser attraverso cui gli utenti (volontari e pubblici amministratori) possono accedere al sistema tramite protocollo <<HTTPS>>. 
+Le componenti lato client sono rappresentate da dispositivi _PC/MAC_ e _Dispositivo Mobile_ dotati di un web browser attraverso cui gli utenti (volontari e pubblici amministratori) possono accedere al sistema tramite protocollo <<HTTPS>>.
 
-La gestione dei dati viene eseguita da una componente rappresentativa del database ( _Database Host_ ), ospitante il DBMS e connessa al server tramite protocollo <<JDBC>>. 
+La gestione dei dati viene eseguita da una componente rappresentativa del database ( _Database Host_ ), ospitante il DBMS e connessa al server tramite protocollo <<JDBC>>.
 
-Di seguito un UML deployment diagram che descrive il mapping hardware/software. 
+Di seguito un UML deployment diagram che descrive il mapping hardware/software.
 
-21 
+21
 
 
 
@@ -355,13 +355,13 @@ Di seguito un UML deployment diagram che descrive il mapping hardware/software.
 <!-- Start of picture text -->
 <<JDBC>><br><<Device>><br>Database Host<br>MySQL<br><!-- End of picture text -->
 
-22 
+22
 
-### 3.4 Servizi dei Sottosistemi 
+### 3.4 Servizi dei Sottosistemi
 
-Ciascun sottosistema espone i propri servizi attraverso una o più interfacce di controllo che raggruppano le operazioni correlate individuate in fase di analisi, nascondendo la decomposizione interna al sottosistema. 
+Ciascun sottosistema espone i propri servizi attraverso una o più interfacce di controllo che raggruppano le operazioni correlate individuate in fase di analisi, nascondendo la decomposizione interna al sottosistema.
 
-#### 3.4.1 Gestione Need 
+#### 3.4.1 Gestione Need
 
 |**Gestione Visualiz**|**zazione Need**|
 |---|---|
@@ -394,13 +394,13 @@ Ciascun sottosistema espone i propri servizi attraverso una o più interfacce di
 
 
 
-_Nota: GN implementa l'interfaccia VerificaNeedEmergenza esposta da GEM. Inoltre, GN espone le interfacce VerificaCheckOutNeed (implementata da GPA per verificare prima della chiusura del Need che tutti i volontari con check-in abbiano registrato il check-out) e_ 
+_Nota: GN implementa l'interfaccia VerificaNeedEmergenza esposta da GEM. Inoltre, GN espone le interfacce VerificaCheckOutNeed (implementata da GPA per verificare prima della chiusura del Need che tutti i volontari con check-in abbiano registrato il check-out) e_
 
-23 
+23
 
-_NotificaChiusuraNeed (implementata da GPA e GS per eseguire le azioni successive alla chiusura senza creare dipendenze inverse da GN verso GPA o GS)._ 
+_NotificaChiusuraNeed (implementata da GPA e GS per eseguire le azioni successive alla chiusura senza creare dipendenze inverse da GN verso GPA o GS)._
 
-#### 3.4.2 Gestione Profili 
+#### 3.4.2 Gestione Profili
 
 |**Gestione registrazion**|**e e accesso Volontario**|
 |---|---|
@@ -432,7 +432,7 @@ _NotificaChiusuraNeed (implementata da GPA e GS per eseguire le azioni successiv
 
 
 
-24 
+24
 
 
 
@@ -446,7 +446,7 @@ Cancellazione Account Pubblico  AccountPubblicoAmministratoreContr<br>Amministra
 
 
 
-#### 3.4.3 Gestione Partecipazioni e Assegnazioni 
+#### 3.4.3 Gestione Partecipazioni e Assegnazioni
 
 |**Gestione Notifiche**|
 |---|
@@ -474,7 +474,7 @@ Cancellazione Account Pubblico  AccountPubblicoAmministratoreContr<br>Amministra
 
 
 
-25 
+25
 
 |Check-in Need|DatiPartecipazioniControl|
 |---|---|
@@ -485,9 +485,9 @@ Cancellazione Account Pubblico  AccountPubblicoAmministratoreContr<br>Amministra
 
 
 
-_Nota: Il sottosistema GPA implementa le interfacce VerificaCheckOutNeed e NotificaChiusuraNeed definite in GN, fornendo l'elenco dei volontari che non hanno ancora effettuato il check-out al momento della chiusura di un Need ed eseguendo il rifiuto automatico delle candidature in attesa e l'invio dei messaggi di ringraziamento_ 
+_Nota: Il sottosistema GPA implementa le interfacce VerificaCheckOutNeed e NotificaChiusuraNeed definite in GN, fornendo l'elenco dei volontari che non hanno ancora effettuato il check-out al momento della chiusura di un Need ed eseguendo il rifiuto automatico delle candidature in attesa e l'invio dei messaggi di ringraziamento_
 
-#### 3.4.4 Gestione Emergenze e Monitoraggio 
+#### 3.4.4 Gestione Emergenze e Monitoraggio
 
 |**Gestione Visualizza**|**zione Emergenze**|
 |---|---|
@@ -515,11 +515,11 @@ _Nota: Il sottosistema GPA implementa le interfacce VerificaCheckOutNeed e Notif
 
 
 
-26 
+26
 
-_Nota: L'interfaccia VerificaNeedEmergenza è definita in GEM ed è implementata da GN, così da permettere a DatiEmergenzeControl di verificare che tutti i Need associati a un'emergenza siano chiusi prima di procedere alla chiusura (Chiusura Emergenza), senza introdurre dipendenze da GEM verso GN._ 
+_Nota: L'interfaccia VerificaNeedEmergenza è definita in GEM ed è implementata da GN, così da permettere a DatiEmergenzeControl di verificare che tutti i Need associati a un'emergenza siano chiusi prima di procedere alla chiusura (Chiusura Emergenza), senza introdurre dipendenze da GEM verso GN._
 
-#### 3.4.5 Gestione Supporto Informativo 
+#### 3.4.5 Gestione Supporto Informativo
 
 |**Gestione IA**|
 |---|
@@ -539,9 +539,9 @@ _Nota: L'interfaccia VerificaNeedEmergenza è definita in GEM ed è implementata
 
 
 
-_Nota: Il sottosistema GPA implementa le interfacce VerificaCheckOutNeed e NotificaChiusuraNeed definite in GN, fornendo l'elenco dei volontari che non hanno ancora effettuato il check-out al momento della chiusura di un Need ed eseguendo il rifiuto automatico delle candidature in attesa e l'invio dei messaggi di ringraziamento._ 
+_Nota: Il sottosistema GPA implementa le interfacce VerificaCheckOutNeed e NotificaChiusuraNeed definite in GN, fornendo l'elenco dei volontari che non hanno ancora effettuato il check-out al momento della chiusura di un Need ed eseguendo il rifiuto automatico delle candidature in attesa e l'invio dei messaggi di ringraziamento._
 
-#### 3.4.6 Gestione Scoreboard 
+#### 3.4.6 Gestione Scoreboard
 
 |**Gestione interazione**|**Scoreboard**|
 |---|---|
@@ -553,11 +553,11 @@ _Nota: Il sottosistema GPA implementa le interfacce VerificaCheckOutNeed e Notif
 
 
 
-27 
+27
 
-_Nota: Il sottosistema GS implementa l'interfaccia NotificaChiusuraNeed definita in GN, consentendo l'assegnazione automatica dei punti ai volontari che hanno effettuato il check-in alla chiusura di un Need senza introdurre dipendenze da GN verso GS._ 
+_Nota: Il sottosistema GS implementa l'interfaccia NotificaChiusuraNeed definita in GN, consentendo l'assegnazione automatica dei punti ai volontari che hanno effettuato il check-in alla chiusura di un Need senza introdurre dipendenze da GN verso GS._
 
-## **4 - Glossario** 
+## **4 - Glossario**
 
 |**Sigla/Termine**|**Definizione**|
 |---|---|
@@ -573,7 +573,6 @@ _Nota: Il sottosistema GS implementa l'interfaccia NotificaChiusuraNeed definita
 
 
 
-28 
+28
 
-29 
-
+29
