@@ -2,7 +2,6 @@ package it.unisa.c16.raduna.service;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -39,6 +38,8 @@ class InvioEmailAssegnazioneListenerTest {
     private static final long ID_NEED = 42L;
     private static final String SMTP_HOST = "smtp.example.invalid";
     private static final String MITTENTE = "raduna@example.invalid";
+    private static final String INDIRIZZO_INTERVENTO =
+            "Via Esempio 42, CAP 00000, Localita Test";
 
     @Mock
     private NotificaAssegnazioneDAO notificaAssegnazioneDAO;
@@ -57,7 +58,7 @@ class InvioEmailAssegnazioneListenerTest {
                 SMTP_HOST,
                 MITTENTE,
                 "https://raduna.example.invalid",
-                "/volontario/incarico/{idCandidatura}");
+                "/volontario/partecipazioni/{idCandidatura}");
     }
 
     @Test
@@ -66,14 +67,12 @@ class InvioEmailAssegnazioneListenerTest {
         when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
         when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
                 .thenReturn(Optional.of(notice(
-                        "84017",
-                        "Positano",
                         List.of("Pale", "Stivali antinfortunistici"))));
         final InvioEmailAssegnazioneListener listenerConfigurato = newListener(
                 SMTP_HOST,
                 MITTENTE,
                 "https://raduna.example.invalid/",
-                "/volontario/incarico/{idCandidatura}/need/{idNeed}");
+                "/volontario/partecipazioni/{idCandidatura}");
 
         listenerConfigurato.inviaEmailAssegnazione(
                 new AssegnazioneAccettataEvent(ID_CANDIDATURA));
@@ -93,11 +92,15 @@ class InvioEmailAssegnazioneListenerTest {
                         messaggio.getSubject()),
                 () -> assertTrue(messaggio.getText().contains("Frana sulla Statale")),
                 () -> assertTrue(messaggio.getText().contains(
-                        "SS 163 Amalfitana, km 32, 84017, Positano")),
+                        "Luogo dell'intervento: " + INDIRIZZO_INTERVENTO)),
+                () -> assertEquals(1, contaOccorrenze(messaggio.getText(), "00000")),
+                () -> assertEquals(
+                        1,
+                        contaOccorrenze(messaggio.getText(), "Localita Test")),
                 () -> assertTrue(messaggio.getText().contains(
                         "Pale, Stivali antinfortunistici")),
                 () -> assertTrue(messaggio.getText().contains(
-                        "https://raduna.example.invalid/volontario/incarico/17/need/42")));
+                        "https://raduna.example.invalid/volontario/partecipazioni/17")));
         verify(notificaAssegnazioneDAO)
                 .findNoticeDataByCandidaturaId(ID_CANDIDATURA);
     }
@@ -107,7 +110,7 @@ class InvioEmailAssegnazioneListenerTest {
     void inviaEmailSenzaMezziRichiesti() {
         when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
         when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
-                .thenReturn(Optional.of(notice("84017", "Positano", List.of())));
+                .thenReturn(Optional.of(notice(List.of())));
 
         listener.inviaEmailAssegnazione(
                 new AssegnazioneAccettataEvent(ID_CANDIDATURA));
@@ -120,8 +123,8 @@ class InvioEmailAssegnazioneListenerTest {
     }
 
     @Test
-    @DisplayName("Compone un path relativo e omette CAP e località non disponibili")
-    void inviaEmailConBaseUrlVuotoEIndirizzoParziale() {
+    @DisplayName("Usa il base URL predefinito e conserva l'indirizzo senza duplicarlo")
+    void inviaEmailConBaseUrlVuoto() {
         when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
         when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
                 .thenReturn(Optional.of(new EmailAssegnazioneNotice(
@@ -130,15 +133,13 @@ class InvioEmailAssegnazioneListenerTest {
                         "volontario@example.invalid",
                         "Luigi",
                         "Frana sulla Statale",
-                        "SS 163 Amalfitana, km 32",
-                        "",
-                        null,
+                        INDIRIZZO_INTERVENTO,
                         List.of())));
         final InvioEmailAssegnazioneListener listenerConfigurato = newListener(
                 SMTP_HOST,
                 MITTENTE,
                 "",
-                "volontario/incarico/{idCandidatura}/{idNeed}");
+                "volontario/partecipazioni/{idCandidatura}");
 
         listenerConfigurato.inviaEmailAssegnazione(
                 new AssegnazioneAccettataEvent(ID_CANDIDATURA));
@@ -149,11 +150,78 @@ class InvioEmailAssegnazioneListenerTest {
         final String testo = messaggioCaptor.getValue().getText();
         assertAll(
                 () -> assertTrue(testo.contains("Luogo dell'intervento: "
-                        + "SS 163 Amalfitana, km 32")),
+                        + INDIRIZZO_INTERVENTO)),
                 () -> assertTrue(testo.contains(
-                        "Pagina dell'incarico: /volontario/incarico/17/42")),
-                () -> assertFalse(testo.contains("84017")),
-                () -> assertFalse(testo.contains("Positano")));
+                        "Pagina dell'incarico: http://localhost:8080/"
+                                + "volontario/partecipazioni/17")),
+                () -> assertEquals(1, contaOccorrenze(testo, "00000")),
+                () -> assertEquals(1, contaOccorrenze(testo, "Localita Test")));
+    }
+
+    @Test
+    @DisplayName("Usa il base URL predefinito dell'applicazione")
+    void inviaEmailConBaseUrlPredefinito() {
+        when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
+        when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
+                .thenReturn(Optional.of(notice(List.of())));
+
+        newListener(
+                SMTP_HOST,
+                MITTENTE,
+                "http://localhost:8080",
+                "/volontario/partecipazioni/{idCandidatura}")
+                .inviaEmailAssegnazione(new AssegnazioneAccettataEvent(ID_CANDIDATURA));
+
+        final ArgumentCaptor<SimpleMailMessage> messaggioCaptor =
+                ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mailSender).send(messaggioCaptor.capture());
+        assertTrue(messaggioCaptor.getValue().getText().contains(
+                "Pagina dell'incarico: http://localhost:8080/"
+                        + "volontario/partecipazioni/17"));
+    }
+
+    @Test
+    @DisplayName("Usa il base URL predefinito anche quando la configurazione è null")
+    void inviaEmailConBaseUrlNullo() {
+        when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
+        when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
+                .thenReturn(Optional.of(notice(List.of())));
+
+        newListener(
+                SMTP_HOST,
+                MITTENTE,
+                null,
+                "/volontario/partecipazioni/{idCandidatura}")
+                .inviaEmailAssegnazione(new AssegnazioneAccettataEvent(ID_CANDIDATURA));
+
+        final ArgumentCaptor<SimpleMailMessage> messaggioCaptor =
+                ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mailSender).send(messaggioCaptor.capture());
+        assertTrue(messaggioCaptor.getValue().getText().contains(
+                "Pagina dell'incarico: http://localhost:8080/"
+                        + "volontario/partecipazioni/17"));
+    }
+
+    @Test
+    @DisplayName("Ripiega sul base URL predefinito se la base configurata è solo slash")
+    void inviaEmailConBaseUrlSoloSlash() {
+        when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
+        when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
+                .thenReturn(Optional.of(notice(List.of())));
+
+        newListener(
+                SMTP_HOST,
+                MITTENTE,
+                "///",
+                "/volontario/partecipazioni/{idCandidatura}")
+                .inviaEmailAssegnazione(new AssegnazioneAccettataEvent(ID_CANDIDATURA));
+
+        final ArgumentCaptor<SimpleMailMessage> messaggioCaptor =
+                ArgumentCaptor.forClass(SimpleMailMessage.class);
+        verify(mailSender).send(messaggioCaptor.capture());
+        assertTrue(messaggioCaptor.getValue().getText().contains(
+                "Pagina dell'incarico: http://localhost:8080/"
+                        + "volontario/partecipazioni/17"));
     }
 
     @Test
@@ -243,7 +311,7 @@ class InvioEmailAssegnazioneListenerTest {
     void gestisceErroreDiInvioEmail() {
         when(mailSenderProvider.getIfAvailable()).thenReturn(mailSender);
         when(notificaAssegnazioneDAO.findNoticeDataByCandidaturaId(ID_CANDIDATURA))
-                .thenReturn(Optional.of(notice("84017", "Positano", List.of())));
+                .thenReturn(Optional.of(notice(List.of())));
         doThrow(new MailSendException("Errore SMTP di test"))
                 .when(mailSender)
                 .send(any(SimpleMailMessage.class));
@@ -268,19 +336,14 @@ class InvioEmailAssegnazioneListenerTest {
         assertTrue(annotazione.fallbackExecution());
     }
 
-    private EmailAssegnazioneNotice notice(
-            final String cap,
-            final String localita,
-            final List<String> mezzi) {
+    private EmailAssegnazioneNotice notice(final List<String> mezzi) {
         return new EmailAssegnazioneNotice(
                 ID_CANDIDATURA,
                 ID_NEED,
                 "volontario@example.invalid",
                 "Luigi",
                 "Frana sulla Statale",
-                "SS 163 Amalfitana, km 32",
-                cap,
-                localita,
+                INDIRIZZO_INTERVENTO,
                 mezzi);
     }
 
@@ -291,10 +354,12 @@ class InvioEmailAssegnazioneListenerTest {
                 email,
                 "Luigi",
                 "Frana sulla Statale",
-                "SS 163 Amalfitana, km 32",
-                "84017",
-                "Positano",
+                INDIRIZZO_INTERVENTO,
                 List.of());
+    }
+
+    private int contaOccorrenze(final String testo, final String valore) {
+        return (testo.length() - testo.replace(valore, "").length()) / valore.length();
     }
 
     private InvioEmailAssegnazioneListener newListener(

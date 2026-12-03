@@ -37,6 +37,8 @@ class NotificaAssegnazioneDAOTest {
 
     private static final long ID_CANDIDATURA = 17L;
     private static final long ID_NEED = 42L;
+    private static final String INDIRIZZO_INTERVENTO =
+            "Via Esempio 42, CAP 00000, Localita Test";
 
     @Mock
     private JdbcTemplate jdbcTemplate;
@@ -83,9 +85,7 @@ class NotificaAssegnazioneDAOTest {
                         "volontario@example.invalid",
                         "Luigi",
                         "Frana sulla Statale",
-                        "SS 163 Amalfitana, km 32",
-                        "84017",
-                        "Positano",
+                        INDIRIZZO_INTERVENTO,
                         List.of("Pale", "Stivali")),
                 risultato.orElseThrow());
 
@@ -102,7 +102,8 @@ class NotificaAssegnazioneDAOTest {
                 .toUpperCase(Locale.ROOT);
         assertTrue(queryDati.contains("JOIN UTENTE U"));
         assertTrue(queryDati.contains("JOIN NEED N"));
-        assertTrue(queryDati.contains("LEFT JOIN ZONA_CAP Z"));
+        assertFalse(queryDati.contains("ZONA_CAP"));
+        assertFalse(queryDati.contains("N.CAP"));
         assertTrue(queryDati.contains("C.TIPOVOLONTARIO = 'VOLONTARIO'"));
         assertTrue(queryDati.contains("LOWER(C.STATO) = 'ACCETTATA'"));
         assertTrue(queryDati.contains("C.IDCANDIDATURA = ?"));
@@ -149,9 +150,7 @@ class NotificaAssegnazioneDAOTest {
                         "volontario@example.invalid",
                         "Luigi",
                         "Frana sulla Statale",
-                        "SS 163 Amalfitana, km 32",
-                        "84017",
-                        "Positano",
+                        INDIRIZZO_INTERVENTO,
                         null);
         assertEquals(List.of(), noticeConListaNulla.mezziRichiesti());
         assertThrows(
@@ -166,9 +165,7 @@ class NotificaAssegnazioneDAOTest {
                         "volontario@example.invalid",
                         "Luigi",
                         "Frana sulla Statale",
-                        "SS 163 Amalfitana, km 32",
-                        "84017",
-                        "Positano",
+                        INDIRIZZO_INTERVENTO,
                         mezziModificabili);
         mezziModificabili.add("Stivali");
         assertEquals(List.of("Pale"), noticeConListaCopia.mezziRichiesti());
@@ -234,9 +231,7 @@ class NotificaAssegnazioneDAOTest {
                         "Frana sulla Statale",
                         "Intervento per la messa in sicurezza della strada.",
                         "Elevata",
-                        "SS 163 Amalfitana, km 32",
-                        "84017",
-                        "Positano",
+                        INDIRIZZO_INTERVENTO,
                         List.of("Pale", "Stivali"))),
                 risultato);
 
@@ -251,10 +246,9 @@ class NotificaAssegnazioneDAOTest {
         final String queryIncarico = queryCaptor.getAllValues().get(0)
                 .replaceAll("\\s+", " ")
                 .toUpperCase(Locale.ROOT);
-        assertTrue(queryIncarico.contains("C.IDCANDIDATURA = ?"));
+        assertFalse(queryIncarico.contains("ZONA_CAP"));
+        assertFalse(queryIncarico.contains("N.CAP"));
         assertTrue(queryIncarico.contains("C.EMAILVOLONTARIO = ?"));
-        assertTrue(queryIncarico.contains("C.TIPOVOLONTARIO = 'VOLONTARIO'"));
-        assertTrue(queryIncarico.contains("LOWER(C.STATO) = 'ACCETTATA'"));
         assertArrayEquals(
                 new Object[] {ID_CANDIDATURA, "volontario@example.invalid"},
                 parametriCaptor.getAllValues().get(0));
@@ -265,6 +259,9 @@ class NotificaAssegnazioneDAOTest {
         assertTrue(queryMezzi.contains("FROM NEED_MEZZO_RICHIESTO"));
         assertTrue(queryMezzi.contains("WHERE IDNEED = ?"));
         assertArrayEquals(new Object[] {ID_NEED}, parametriCaptor.getAllValues().get(1));
+        assertTrue(queryIncarico.contains("C.IDCANDIDATURA = ?"));
+        assertTrue(queryIncarico.contains("C.TIPOVOLONTARIO = 'VOLONTARIO'"));
+        assertTrue(queryIncarico.contains("LOWER(C.STATO) = 'ACCETTATA'"));
     }
 
     @Test
@@ -315,10 +312,7 @@ class NotificaAssegnazioneDAOTest {
                 .thenReturn("volontario@example.invalid");
         when(resultSet.getString("nomeVolontario")).thenReturn("Luigi");
         when(resultSet.getString("nomeNeed")).thenReturn("Frana sulla Statale");
-        when(resultSet.getString("indirizzoIntervento"))
-                .thenReturn("SS 163 Amalfitana, km 32");
-        when(resultSet.getString("cap")).thenReturn("84017");
-        when(resultSet.getString("localita")).thenReturn("Positano");
+        when(resultSet.getString("indirizzoIntervento")).thenReturn(INDIRIZZO_INTERVENTO);
     }
 
     private void configuraRigaDettaglio() throws SQLException {
@@ -328,10 +322,7 @@ class NotificaAssegnazioneDAOTest {
         when(resultSet.getString("descrizione"))
                 .thenReturn("Intervento per la messa in sicurezza della strada.");
         when(resultSet.getString("gravita")).thenReturn("Elevata");
-        when(resultSet.getString("indirizzoIntervento"))
-                .thenReturn("SS 163 Amalfitana, km 32");
-        when(resultSet.getString("cap")).thenReturn("84017");
-        when(resultSet.getString("localita")).thenReturn("Positano");
+        when(resultSet.getString("indirizzoIntervento")).thenReturn(INDIRIZZO_INTERVENTO);
     }
 
     private DettaglioIncarico dettaglioIncarico(final List<String> mezzi) {
@@ -341,9 +332,7 @@ class NotificaAssegnazioneDAOTest {
                 "Frana sulla Statale",
                 "Intervento per la messa in sicurezza della strada.",
                 "Elevata",
-                "SS 163 Amalfitana, km 32",
-                "84017",
-                "Positano",
+                INDIRIZZO_INTERVENTO,
                 mezzi);
     }
 }

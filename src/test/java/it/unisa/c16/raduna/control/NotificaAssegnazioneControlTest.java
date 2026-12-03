@@ -1,6 +1,7 @@
 package it.unisa.c16.raduna.control;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -40,6 +41,8 @@ class NotificaAssegnazioneControlTest {
 
     private static final long ID_CANDIDATURA = 17L;
     private static final String EMAIL_VOLONTARIO = "volontario@example.invalid";
+    private static final String INDIRIZZO_INTERVENTO =
+            "Via Esempio 42, CAP 00000, Localita Test";
 
     @Autowired
     private MockMvc mockMvc;
@@ -96,51 +99,57 @@ class NotificaAssegnazioneControlTest {
     @DisplayName("Il titolare vede i dettagli e i mezzi del proprio incarico")
     void volontarioTitolareVisualizzaDettaglioConMezzi() throws Exception {
         final DettaglioIncarico incarico = dettaglioIncarico(
-                "84017",
-                "Positano",
                 List.of("Pale", "Stivali antinfortunistici"));
         when(service.recuperaDettaglioIncarico(ID_CANDIDATURA, EMAIL_VOLONTARIO))
                 .thenReturn(Optional.of(incarico));
 
-        mockMvc.perform(get("/volontario/partecipazioni/17")
+        final String html = mockMvc.perform(get("/volontario/partecipazioni/17")
                         .with(user(EMAIL_VOLONTARIO).roles("VOLONTARIO")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("incarico"))
                 .andExpect(model().attribute("incarico", incarico))
-                .andExpect(model().attribute(
-                        "indirizzoFormattato",
-                        "SS 163 Amalfitana, km 32, 84017, Positano"))
+                .andExpect(model().attributeDoesNotExist("indirizzoFormattato"))
                 .andExpect(content().string(allOf(
                         containsString("Frana sulla Statale"),
                         containsString("Intervento per la messa in sicurezza della strada."),
                         containsString("Elevata"),
-                        containsString("SS 163 Amalfitana, km 32, 84017, Positano"),
+                        containsString(INDIRIZZO_INTERVENTO),
                         containsString("Pale"),
-                        containsString("Stivali antinfortunistici"))));
+                        containsString("Stivali antinfortunistici"))))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
 
+        assertEquals(1, contaOccorrenze(html, INDIRIZZO_INTERVENTO));
+        assertEquals(1, contaOccorrenze(html, "00000"));
+        assertEquals(1, contaOccorrenze(html, "Localita Test"));
+        assertFalse(html.contains(INDIRIZZO_INTERVENTO + ", CAP"));
         verify(service).recuperaDettaglioIncarico(ID_CANDIDATURA, EMAIL_VOLONTARIO);
     }
 
     @Test
-    @DisplayName("Il titolare vede il testo senza mezzi e l'indirizzo parziale")
+    @DisplayName("Il titolare vede il testo senza mezzi e l'indirizzo senza duplicazioni")
     void volontarioTitolareVisualizzaDettaglioSenzaMezzi() throws Exception {
-        final DettaglioIncarico incarico = dettaglioIncarico("", null, List.of());
+        final DettaglioIncarico incarico = dettaglioIncarico(List.of());
         when(service.recuperaDettaglioIncarico(ID_CANDIDATURA, EMAIL_VOLONTARIO))
                 .thenReturn(Optional.of(incarico));
 
-        mockMvc.perform(get("/volontario/partecipazioni/17")
+        final String html = mockMvc.perform(get("/volontario/partecipazioni/17")
                         .with(user(EMAIL_VOLONTARIO).roles("VOLONTARIO")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("incarico"))
-                .andExpect(model().attribute(
-                        "indirizzoFormattato",
-                        "SS 163 Amalfitana, km 32"))
+                .andExpect(model().attributeDoesNotExist("indirizzoFormattato"))
                 .andExpect(content().string(allOf(
                         containsString("Nessuna attrezzatura specifica richiesta."),
-                        containsString("SS 163 Amalfitana, km 32"),
-                        not(containsString("84017")),
-                        not(containsString("Positano")),
-                        not(containsString(", ,")))));
+                        containsString(INDIRIZZO_INTERVENTO),
+                        not(containsString(", ,")))))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        assertEquals(1, contaOccorrenze(html, INDIRIZZO_INTERVENTO));
+        assertEquals(1, contaOccorrenze(html, "00000"));
+        assertEquals(1, contaOccorrenze(html, "Localita Test"));
+        assertFalse(html.contains(INDIRIZZO_INTERVENTO + ", CAP"));
     }
 
     @Test
@@ -160,19 +169,18 @@ class NotificaAssegnazioneControlTest {
         verify(service).recuperaDettaglioIncarico(ID_CANDIDATURA, null);
     }
 
-    private DettaglioIncarico dettaglioIncarico(
-            final String cap,
-            final String localita,
-            final List<String> mezziRichiesti) {
+    private DettaglioIncarico dettaglioIncarico(final List<String> mezziRichiesti) {
         return new DettaglioIncarico(
                 ID_CANDIDATURA,
                 42L,
                 "Frana sulla Statale",
                 "Intervento per la messa in sicurezza della strada.",
                 "Elevata",
-                "SS 163 Amalfitana, km 32",
-                cap,
-                localita,
+                INDIRIZZO_INTERVENTO,
                 mezziRichiesti);
+    }
+
+    private int contaOccorrenze(final String testo, final String valore) {
+        return (testo.length() - testo.replace(valore, "").length()) / valore.length();
     }
 }

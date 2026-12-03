@@ -2,8 +2,6 @@ package it.unisa.c16.raduna.control;
 
 import it.unisa.c16.raduna.model.DettaglioIncarico;
 import it.unisa.c16.raduna.service.NotificaAssegnazioneService;
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
@@ -39,21 +37,6 @@ public class NotificaAssegnazioneControl {
                         "Incarico non trovato."));
 
         model.addAttribute("incarico", incarico);
-        model.addAttribute("indirizzoFormattato", formattaIndirizzo(incarico));
         return INCARICO_VIEW;
-    }
-
-    private String formattaIndirizzo(final DettaglioIncarico incarico) {
-        final List<String> partiIndirizzo = new ArrayList<>();
-        aggiungiSePresente(partiIndirizzo, incarico.indirizzoIntervento());
-        aggiungiSePresente(partiIndirizzo, incarico.cap());
-        aggiungiSePresente(partiIndirizzo, incarico.localita());
-        return String.join(", ", partiIndirizzo);
-    }
-
-    private void aggiungiSePresente(final List<String> parti, final String valore) {
-        if (valore != null && !valore.isBlank()) {
-            parti.add(valore);
-        }
     }
 }

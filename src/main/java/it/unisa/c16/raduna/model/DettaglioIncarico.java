@@ -9,8 +9,6 @@ public record DettaglioIncarico(
         String descrizione,
         String gravita,
         String indirizzoIntervento,
-        String cap,
-        String localita,
         List<String> mezziRichiesti) {
 
     public DettaglioIncarico {

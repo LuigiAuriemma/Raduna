@@ -2,8 +2,6 @@ package it.unisa.c16.raduna.service;
 
 import it.unisa.c16.raduna.model.EmailAssegnazioneNotice;
 import it.unisa.c16.raduna.storage.NotificaAssegnazioneDAO;
-import java.util.ArrayList;
-import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -18,6 +16,8 @@ import org.springframework.transaction.event.TransactionalEventListener;
 
 @Component
 public class InvioEmailAssegnazioneListener {
+
+    private static final String DEFAULT_BASE_URL = "http://localhost:8080";
 
     private static final Logger LOGGER =
             LoggerFactory.getLogger(InvioEmailAssegnazioneListener.class);
@@ -34,7 +34,7 @@ public class InvioEmailAssegnazioneListener {
             final ObjectProvider<JavaMailSender> mailSenderProvider,
             @Value("${spring.mail.host:}") final String hostSmtp,
             @Value("${raduna.mail.from:}") final String indirizzoMittente,
-            @Value("${raduna.app.base-url:}") final String baseUrl,
+            @Value("${raduna.app.base-url:http://localhost:8080}") final String baseUrl,
             @Value("${raduna.app.incarico-path:/volontario/partecipazioni/{idCandidatura}}")
             final String incaricoPath) {
         this.notificaAssegnazioneDAO = notificaAssegnazioneDAO;
@@ -121,23 +121,9 @@ public class InvioEmailAssegnazioneListener {
                 Pagina dell'incarico: %s
                 """.formatted(
                 notice.nomeNeed(),
-                formattaIndirizzo(notice),
+                notice.indirizzoIntervento(),
                 mezzi,
                 costruisciLink(notice));
-    }
-
-    private String formattaIndirizzo(final EmailAssegnazioneNotice notice) {
-        final List<String> partiIndirizzo = new ArrayList<>();
-        aggiungiSePresente(partiIndirizzo, notice.indirizzoIntervento());
-        aggiungiSePresente(partiIndirizzo, notice.cap());
-        aggiungiSePresente(partiIndirizzo, notice.localita());
-        return String.join(", ", partiIndirizzo);
-    }
-
-    private void aggiungiSePresente(final List<String> parti, final String valore) {
-        if (valore != null && !valore.isBlank()) {
-            parti.add(valore);
-        }
     }
 
     private String costruisciLink(final EmailAssegnazioneNotice notice) {
@@ -148,7 +134,12 @@ public class InvioEmailAssegnazioneListener {
             path = "/" + path;
         }
 
-        final String urlNormalizzato = baseUrl.trim().replaceAll("/+$", "");
-        return urlNormalizzato + path;
+        final String urlNormalizzato = baseUrl == null || baseUrl.isBlank()
+                ? DEFAULT_BASE_URL
+                : baseUrl.trim();
+        final String urlConSlashNormalizzati = urlNormalizzato.replaceAll("/+$", "");
+        return (urlConSlashNormalizzati.isBlank()
+                ? DEFAULT_BASE_URL
+                : urlConSlashNormalizzati) + path;
     }
 }

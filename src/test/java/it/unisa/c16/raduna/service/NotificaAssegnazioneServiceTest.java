@@ -93,8 +93,6 @@ class NotificaAssegnazioneServiceTest {
                 "Intervento per la messa in sicurezza della strada.",
                 "Elevata",
                 "SS 163 Amalfitana, km 32",
-                "84017",
-                "Positano",
                 List.of("Pale"));
         when(notificaAssegnazioneDAO.findIncaricoByCandidaturaIdAndVolontario(
                 17L,

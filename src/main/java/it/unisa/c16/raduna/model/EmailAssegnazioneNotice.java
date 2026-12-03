@@ -9,8 +9,6 @@ public record EmailAssegnazioneNotice(
         String nomeVolontario,
         String nomeNeed,
         String indirizzoIntervento,
-        String cap,
-        String localita,
         List<String> mezziRichiesti) {
 
     public EmailAssegnazioneNotice {
