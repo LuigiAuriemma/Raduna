@@ -25,6 +25,28 @@
 
     Nelle pagine usare i nomi della palette (bg-primary, text-muted, ...), non i codici colore.
     Sull'arancio (bg-accent) usare text-ink, mai text-white. Scritte arancioni: text-accent-text.
+
+    Una pagina fatta solo di testo in riquadri bianchi risulta piatta. Usare sempre:
+        - testata con h1 e una frase breve (sottotitolo);
+        - icone di fragments/icone.html: categoria(...) per emergenze e Need, simbolo(...) per i dati;
+        - categoria come soprattitolo sopra il nome, senza scrivere "Categoria:";
+        - barra per la copertura, pillola per stato, gravità e competenze;
+        - al massimo una scheda-evidenza (blu) per pagina, per il dato più importante;
+        - stato-vuoto, con un'icona, quando un elenco non ha elementi.
+
+        <div class="testata">
+            <div>
+                <h1>Need vicino a te</h1>
+                <p class="sottotitolo">Il tuo tempo può fare la differenza.</p>
+            </div>
+        </div>
+        <article class="scheda">
+            <div class="riquadro-icona h-40 p-6"> icona della categoria </div>
+            <p class="soprattitolo mt-5">Alluvione</p>
+            <h2>Nome del Need</h2>
+            <p class="dato mt-2"> simbolo e testo </p>
+            <progress class="barra mt-4" value="2" max="5" aria-label="Copertura del Need"></progress>
+        </article>
 */-->
 <head th:fragment="head(titolo)">
     <meta charset="UTF-8">
@@ -68,7 +90,32 @@
             .area-riservata { @apply md:flex md:min-h-[calc(100vh-4.5rem)]; }
             .pagina { @apply w-full min-w-0 flex-1 px-4 py-8 md:px-10; }
             .pagina-stretta { @apply mx-auto w-full max-w-xl px-4 py-8; }
-            .scheda { @apply rounded-2xl border border-line bg-surface p-5 sm:p-6; }
+            .testata { @apply mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2; }
+            .sottotitolo { @apply mt-2 text-lg text-muted; }
+            .soprattitolo { @apply mb-1 text-sm font-bold tracking-wide text-accent-text uppercase; }
+
+            .scheda { @apply rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6; }
+            .scheda-evidenza { @apply rounded-2xl bg-primary p-5 text-white shadow-sm sm:p-6; }
+            .riquadro-icona {
+                @apply flex shrink-0 items-center justify-center rounded-xl bg-primary-soft;
+            }
+            .dato { @apply flex items-center gap-2 font-medium text-muted; }
+            .dato > svg { @apply text-accent; }
+            .pillola {
+                @apply inline-flex items-center rounded-full bg-primary-soft px-3 py-1 text-sm
+                       font-semibold text-primary;
+            }
+            .barra {
+                @apply block h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-line;
+            }
+            .barra::-webkit-progress-bar { @apply bg-line; }
+            .barra::-webkit-progress-value { @apply rounded-full bg-accent; }
+            .barra::-moz-progress-bar { @apply rounded-full bg-accent; }
+            .stato-vuoto {
+                @apply flex flex-col items-center gap-4 rounded-2xl border border-dashed border-field
+                       bg-surface px-6 py-12 text-center text-lg text-muted;
+            }
+
             .collegamento { @apply font-medium text-primary underline hover:text-primary-hover; }
 
             .btn {
@@ -99,10 +146,12 @@
             .tabella td { @apply border-b border-line px-3 py-3; }
 
             .voce-menu {
-                @apply block whitespace-nowrap rounded-lg px-4 py-3 font-medium text-muted
-                       hover:bg-primary-soft hover:text-primary;
+                @apply flex flex-col items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm
+                       font-medium text-muted hover:bg-primary-soft hover:text-primary
+                       md:flex-row md:gap-3 md:px-4 md:py-3 md:text-base;
             }
             .voce-menu[aria-current="page"] { @apply bg-primary text-white; }
+            .voce-menu[aria-current="page"] > svg { @apply text-accent; }
         }
     </style>
     <script th:src="@{/js/vendor/tailwindcss-browser.js}"></script>
@@ -130,11 +179,31 @@
     <ul class="flex gap-1 overflow-x-auto p-1 md:flex-col">
         <li>
             <a class="voce-menu" th:href="@{/volontario/dashboard}"
-               th:attr="aria-current=${attiva == 'dashboard'} ? 'page'">Dashboard</a>
+               th:attr="aria-current=${attiva == 'dashboard'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('dashboard')}"></svg>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/volontario/needs}"
+               th:attr="aria-current=${attiva == 'needs'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                <span>Need</span>
+            </a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/volontario/emergenze-attive}"
+               th:attr="aria-current=${attiva == 'emergenze-attive'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+                <span>Emergenze</span>
+            </a>
         </li>
         <li>
             <a class="voce-menu" th:href="@{/volontario/scoreboard}"
-               th:attr="aria-current=${attiva == 'scoreboard'} ? 'page'">Scoreboard</a>
+               th:attr="aria-current=${attiva == 'scoreboard'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('scoreboard')}"></svg>
+                <span>Scoreboard</span>
+            </a>
         </li>
     </ul>
 </nav>
@@ -144,19 +213,31 @@
     <ul class="flex gap-1 overflow-x-auto p-1 md:flex-col">
         <li>
             <a class="voce-menu" th:href="@{/pubblico-amministratore/dashboard}"
-               th:attr="aria-current=${attiva == 'dashboard'} ? 'page'">Dashboard</a>
+               th:attr="aria-current=${attiva == 'dashboard'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('dashboard')}"></svg>
+                <span>Dashboard</span>
+            </a>
         </li>
         <li>
             <a class="voce-menu" th:href="@{/pubblico-amministratore/needs}"
-               th:attr="aria-current=${attiva == 'needs'} ? 'page'">Need del tuo ente</a>
+               th:attr="aria-current=${attiva == 'needs'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+                <span>Need del tuo ente</span>
+            </a>
         </li>
         <li>
             <a class="voce-menu" th:href="@{/pubblico-amministratore/needs/nuovo}"
-               th:attr="aria-current=${attiva == 'nuovo-need'} ? 'page'">Pubblica un Need</a>
+               th:attr="aria-current=${attiva == 'nuovo-need'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('aggiungi')}"></svg>
+                <span>Pubblica un Need</span>
+            </a>
         </li>
         <li>
             <a class="voce-menu" th:href="@{/pubblico-amministratore/emergenze/nuova}"
-               th:attr="aria-current=${attiva == 'nuova-emergenza'} ? 'page'">Nuova emergenza</a>
+               th:attr="aria-current=${attiva == 'nuova-emergenza'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+                <span>Nuova emergenza</span>
+            </a>
         </li>
     </ul>
 </nav>
