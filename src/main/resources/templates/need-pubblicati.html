@@ -13,6 +13,12 @@
             Torna alla dashboard
         </a>
     </p>
+    <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+    <ul th:if="${!#lists.isEmpty(volontariSenzaCheckout)}" role="alert">
+        <li th:each="volontario : ${volontariSenzaCheckout}"
+            th:text="${volontario}"></li>
+    </ul>
     <p th:if="${#lists.isEmpty(needs)}" role="status">
         Non ci sono Need pubblicati per il tuo ente.
     </p>
@@ -26,6 +32,7 @@
             <th scope="col">Gravità</th>
             <th scope="col">Volontari assegnati / richiesti</th>
             <th scope="col">Stato</th>
+            <th scope="col">Azioni</th>
         </tr>
         </thead>
         <tbody>
@@ -41,6 +48,14 @@
                 <span th:text="${need.numeroVolontariRichiesti}"></span>
             </td>
             <td th:text="${need.stato}"></td>
+            <td>
+                <form th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
+                      th:action="@{/pubblico-amministratore/needs/{idNeed}/chiudi(idNeed=${need.idNeed})}"
+                      method="post"
+                      onsubmit="return confirm('Confermi la chiusura del Need?');">
+                    <button type="submit">Chiudi Need</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>

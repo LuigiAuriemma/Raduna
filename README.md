@@ -187,6 +187,56 @@ RADUNA_DB_PASSWORD=$(
 
 Non inserire password nell'URL JDBC, negli argomenti Java/Maven o nei file versionati. Le variabili del processo sono utilizzate dall'applicazione; chiudere la sessione al termine oppure rimuovere la password con `Remove-Item Env:RADUNA_DB_PASSWORD` su PowerShell o `unset RADUNA_DB_PASSWORD` su POSIX.
 
+### Invio email (SMTP)
+
+L'applicazione invia email alla chiusura di un Need. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
+
+| Variabile | Contenuto | Predefinito |
+| --- | --- | --- |
+| `RADUNA_SMTP_HOST` | Server SMTP | vuoto |
+| `RADUNA_SMTP_PORT` | Porta | `587` |
+| `RADUNA_SMTP_USERNAME` | Utente SMTP | vuoto |
+| `RADUNA_SMTP_PASSWORD` | Password SMTP | vuoto |
+| `RADUNA_SMTP_AUTH` | Autenticazione SMTP | `true` |
+| `RADUNA_SMTP_STARTTLS` | STARTTLS, obbligatorio se attivo | `true` |
+| `RADUNA_MAIL_FROM` | Indirizzo mittente | vuoto |
+
+Impostarle nella stessa sessione delle variabili del database. Non inserire password nei file versionati.
+
+#### Sviluppo e demo con Mailpit
+
+[Mailpit](https://mailpit.axllent.org/) cattura le email senza recapitarle. Richiede Docker; non è necessario per build e test.
+
+```text
+docker run -d --name mailpit -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit
+```
+
+Windows / PowerShell:
+
+```powershell
+$env:RADUNA_SMTP_HOST = 'localhost'
+$env:RADUNA_SMTP_PORT = '1025'
+$env:RADUNA_SMTP_AUTH = 'false'
+$env:RADUNA_SMTP_STARTTLS = 'false'
+$env:RADUNA_MAIL_FROM = 'noreply@raduna.test'
+```
+
+Linux/macOS:
+
+```sh
+export RADUNA_SMTP_HOST='localhost'
+export RADUNA_SMTP_PORT='1025'
+export RADUNA_SMTP_AUTH='false'
+export RADUNA_SMTP_STARTTLS='false'
+export RADUNA_MAIL_FROM='noreply@raduna.test'
+```
+
+Le email catturate si leggono su `http://localhost:8025`.
+
+#### Server SMTP reale
+
+Impostare host, porta, utente, password e mittente indicati dal provider, lasciando `RADUNA_SMTP_AUTH` e `RADUNA_SMTP_STARTTLS` al valore predefinito `true` (rimuoverle se impostate per Mailpit). Leggere la password senza eco, come mostrato per quella del database. Con Gmail l'host è `smtp.gmail.com`, la porta `587` e serve una [password per le app](https://support.google.com/accounts/answer/185833), non la password dell'account.
+
 ## Build e test
 
 Eseguire dalla radice del progetto:
