@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emergenze attive</title>
+</head>
+<body>
+<main>
+    <h1>Emergenze attive</h1>
+    <p>
+        <a th:href="@{/volontario/dashboard}">Torna alla dashboard</a>
+    </p>
+
+    <p th:if="${errore != null}" th:text="${errore}" role="alert"></p>
+    <p th:if="${emergenzeDisponibili and #lists.isEmpty(emergenze)}" role="status">
+        Nessuna emergenza attiva al momento.
+    </p>
+
+    <section th:each="emergenza : ${emergenze}">
+        <article>
+            <h2 th:text="${emergenza.nome}">Nome emergenza</h2>
+            <p>
+                Categoria:
+                <span th:text="${emergenza.nomeCategoria}">Categoria</span>
+            </p>
+            <p>
+                Area geografica:
+                <span th:text="${emergenza.areaGeografica}">Area geografica</span>
+            </p>
+            <p>
+                Data di inizio:
+                <time th:datetime="${emergenza.dataInizio}"
+                      th:text="${emergenza.dataInizio}">Data di inizio</time>
+            </p>
+
+            <section aria-label="Need aperti">
+                <h3>Need aperti</h3>
+                <p th:if="${#lists.isEmpty(emergenza.needAperti)}" role="status">
+                    Nessun Need aperto al momento per questa emergenza.
+                </p>
+                <ul th:unless="${#lists.isEmpty(emergenza.needAperti)}">
+                    <li th:each="need : ${emergenza.needAperti}">
+                        <h4 th:text="${need.nome}">Nome del Need</h4>
+                        <p th:text="${need.descrizione}">Descrizione del Need</p>
+                        <p>
+                            Gravità:
+                            <span th:text="${need.gravita}">Gravità</span>
+                        </p>
+                        <dl>
+                            <div>
+                                <dt>Indirizzo</dt>
+                                <dd th:text="${need.indirizzoIntervento}">Indirizzo</dd>
+                            </div>
+                        </dl>
+                        <p>
+                            Volontari assegnati / richiesti:
+                            <span th:text="|${need.numeroVolontariAssegnati} / ${need.numeroVolontariRichiesti}|">
+                                0 / 0
+                            </span>
+                        </p>
+                    </li>
+                </ul>
+            </section>
+        </article>
+    </section>
+</main>
+</body>
+</html>
