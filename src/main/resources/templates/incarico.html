@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|Incarico: ${incarico.nomeNeed}|">Dettaglio incarico</title>
+</head>
+<body>
+<main>
+    <article>
+        <h1 th:text="${incarico.nomeNeed}">Nome del Need</h1>
+
+        <section aria-labelledby="descrizione-title">
+            <h2 id="descrizione-title">Descrizione</h2>
+            <p th:text="${incarico.descrizione}">Descrizione dell'incarico</p>
+        </section>
+
+        <dl>
+            <div>
+                <dt>Gravità</dt>
+                <dd th:text="${incarico.gravita}">Gravità del Need</dd>
+            </div>
+            <div>
+                <dt>Luogo dell'intervento</dt>
+                <dd th:text="${incarico.indirizzoIntervento}">Indirizzo dell'intervento</dd>
+            </div>
+        </dl>
+
+        <section aria-labelledby="mezzi-title">
+            <h2 id="mezzi-title">Attrezzatura e mezzi necessari</h2>
+            <p th:if="${#lists.isEmpty(incarico.mezziRichiesti)}">
+                Nessuna attrezzatura specifica richiesta.
+            </p>
+            <ul th:if="${!#lists.isEmpty(incarico.mezziRichiesti)}">
+                <li th:each="mezzo : ${incarico.mezziRichiesti}"
+                    th:text="${mezzo}">Mezzo richiesto</li>
+            </ul>
+        </section>
+    </article>
+</main>
+</body>
+</html>
