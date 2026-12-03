@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrazione volontario</title>
+    <style>
+        .is-invalid {
+            border: 2px solid #b00020;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Registrazione volontario</h1>
+
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+
+    <form th:action="@{/volontario/registrazione}" th:object="${form}" method="post">
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" th:field="*{nome}" maxlength="45" required
+               th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+
+        <label for="cognome">Cognome</label>
+        <input id="cognome" type="text" th:field="*{cognome}" maxlength="45" required
+               th:classappend="${campoErrore == 'cognome'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'cognome'} ? 'true'">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" minlength="6" maxlength="45" required
+               autocomplete="username"
+               th:classappend="${campoErrore == 'email'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'email'} ? 'true'">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" th:field="*{password}" minlength="8" maxlength="64"
+               autocomplete="new-password" required
+               th:classappend="${campoErrore == 'password'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'password'} ? 'true'">
+
+        <label for="contattoEmergenza">Contatto di emergenza</label>
+        <input id="contattoEmergenza" type="text" th:field="*{contattoEmergenza}"
+               maxlength="45" required
+               th:classappend="${campoErrore == 'contattoEmergenza'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'contattoEmergenza'} ? 'true'">
+
+        <label for="recapitoTelefonico">Recapito telefonico</label>
+        <input id="recapitoTelefonico" type="tel" th:field="*{recapitoTelefonico}"
+               maxlength="45" required
+               th:classappend="${campoErrore == 'recapitoTelefonico'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'recapitoTelefonico'} ? 'true'">
+
+        <label for="posizioneRiferimento">Posizione di riferimento</label>
+        <textarea id="posizioneRiferimento" th:field="*{posizioneRiferimento}"
+                  rows="3" required
+                  th:classappend="${campoErrore == 'posizioneRiferimento'} ? 'is-invalid'"
+                  th:attr="aria-invalid=${campoErrore == 'posizioneRiferimento'} ? 'true'"></textarea>
+
+        <label for="raggioDisponibilita">Raggio di disponibilità (km)</label>
+        <input id="raggioDisponibilita" type="number" th:field="*{raggioDisponibilita}"
+               min="1" step="1" required
+               th:classappend="${campoErrore == 'raggioDisponibilita'} ? 'is-invalid'"
+               th:attr="aria-invalid=${campoErrore == 'raggioDisponibilita'} ? 'true'">
+
+        <label for="competenze">Competenze possedute</label>
+        <textarea id="competenze" th:field="*{competenze}" rows="3"
+                  aria-describedby="competenzeAiuto"
+                  th:classappend="${campoErrore == 'competenze'} ? 'is-invalid'"
+                  th:attr="aria-invalid=${campoErrore == 'competenze'} ? 'true'"></textarea>
+        <small id="competenzeAiuto">Separa le competenze con una virgola.</small>
+
+        <label for="mezziPosseduti">Mezzi posseduti</label>
+        <textarea id="mezziPosseduti" th:field="*{mezziPosseduti}" rows="3"
+                  aria-describedby="mezziAiuto"
+                  th:classappend="${campoErrore == 'mezziPosseduti'} ? 'is-invalid'"
+                  th:attr="aria-invalid=${campoErrore == 'mezziPosseduti'} ? 'true'"></textarea>
+        <small id="mezziAiuto">Separa i mezzi con una virgola.</small>
+
+        <button type="submit">Registrati</button>
+    </form>
+</main>
+</body>
+</html>
