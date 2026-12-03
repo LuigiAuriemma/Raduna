@@ -3,6 +3,7 @@ package it.unisa.c16.raduna.control;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -37,6 +38,10 @@ class VisualizzazioneEmergenzeAttiveControlTest {
 
     private static final String PATH = "/volontario/emergenze-attive";
     private static final String EMAIL_VOLONTARIO = "volontario@example.invalid";
+    private static final String INDIRIZZO_PRIMO_NEED =
+            "Via Esempio 12, 00000 Localita Need";
+    private static final String INDIRIZZO_SECONDO_NEED =
+            "Via Secondaria 5, 00001 Frazione Need";
 
     @Autowired
     private MockMvc mockMvc;
@@ -84,9 +89,7 @@ class VisualizzazioneEmergenzeAttiveControlTest {
                                         101L,
                                         "Rimozione detriti",
                                         "Liberare la strada.",
-                                        "Via del Porto 12",
-                                        "84017",
-                                        "Positano",
+                                        INDIRIZZO_PRIMO_NEED,
                                         "alta",
                                         4,
                                         2,
@@ -95,9 +98,7 @@ class VisualizzazioneEmergenzeAttiveControlTest {
                                         102L,
                                         "Supporto logistico",
                                         "Distribuire i materiali.",
-                                        "Via dei Pini 3",
-                                        null,
-                                        null,
+                                        INDIRIZZO_SECONDO_NEED,
                                         "media",
                                         5,
                                         1,
@@ -112,7 +113,7 @@ class VisualizzazioneEmergenzeAttiveControlTest {
                         List.of()));
         when(service.visualizzaEmergenzeAttive()).thenReturn(emergenze);
 
-        mockMvc.perform(get(PATH)
+        final String html = mockMvc.perform(get(PATH)
                         .with(user(EMAIL_VOLONTARIO).roles("VOLONTARIO")))
                 .andExpect(status().isOk())
                 .andExpect(view().name("emergenze-attive"))
@@ -127,8 +128,8 @@ class VisualizzazioneEmergenzeAttiveControlTest {
                         containsString("Alluvione"),
                         containsString("Rimozione detriti"),
                         containsString("Liberare la strada."),
-                        containsString("84017"),
-                        containsString("Positano"),
+                        containsString(INDIRIZZO_PRIMO_NEED),
+                        containsString(INDIRIZZO_SECONDO_NEED),
                         containsString("2 / 4"),
                         containsString("Supporto logistico"),
                         containsString("Distribuire i materiali."),
@@ -136,7 +137,15 @@ class VisualizzazioneEmergenzeAttiveControlTest {
                         containsString("Frana interna"),
                         containsString(
                                 "Nessun Need aperto al momento per questa emergenza."),
-                        not(containsString("null")))));
+                        not(containsString("Positano")),
+                        not(containsString("null")))))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        assertEquals(1, contaOccorrenze(html, INDIRIZZO_PRIMO_NEED));
+        assertEquals(1, contaOccorrenze(html, INDIRIZZO_SECONDO_NEED));
+        assertEquals(1, contaOccorrenze(html, "00000"));
+        assertEquals(1, contaOccorrenze(html, "00001"));
 
         verify(service).visualizzaEmergenzeAttive();
     }
@@ -179,5 +188,9 @@ class VisualizzazioneEmergenzeAttiveControlTest {
                         not(containsString("Nessuna emergenza attiva al momento.")))));
 
         verify(service).visualizzaEmergenzeAttive();
+    }
+
+    private int contaOccorrenze(final String testo, final String valore) {
+        return (testo.length() - testo.replace(valore, "").length()) / valore.length();
     }
 }

@@ -52,16 +52,6 @@
                                 <dt>Indirizzo</dt>
                                 <dd th:text="${need.indirizzoIntervento}">Indirizzo</dd>
                             </div>
-                            <div th:if="${need.cap != null
-                                    and !#strings.isEmpty(#strings.trim(need.cap))}">
-                                <dt>CAP</dt>
-                                <dd th:text="${need.cap}">CAP</dd>
-                            </div>
-                            <div th:if="${need.localita != null
-                                    and !#strings.isEmpty(#strings.trim(need.localita))}">
-                                <dt>Località</dt>
-                                <dd th:text="${need.localita}">Località</dd>
-                            </div>
                         </dl>
                         <p>
                             Volontari assegnati / richiesti:

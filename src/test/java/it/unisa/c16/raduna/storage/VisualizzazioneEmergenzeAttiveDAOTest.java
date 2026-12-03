@@ -62,9 +62,7 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
                                                 101L,
                                                 "Rimozione detriti",
                                                 "Liberare la strada.",
-                                                "Via del Porto 12",
-                                                "84017",
-                                                "Positano",
+                                                "Via Esempio 12, 00000 Localita Need",
                                                 "alta",
                                                 4,
                                                 2,
@@ -73,9 +71,7 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
                                                 102L,
                                                 "Supporto logistico",
                                                 "Distribuire i materiali.",
-                                                "Via dei Pini 3",
-                                                null,
-                                                null,
+                                                "Via Secondaria 5, 00001 Frazione Need",
                                                 "media",
                                                 5,
                                                 1,
@@ -100,7 +96,9 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
                 .toUpperCase(Locale.ROOT);
         assertTrue(sql.contains("LEFT JOIN NEED N"));
         assertTrue(sql.contains("LOWER(N.STATO) = 'APERTO'"));
-        assertTrue(sql.contains("LEFT JOIN ZONA_CAP Z"));
+        assertFalse(sql.contains("ZONA_CAP"));
+        assertFalse(sql.contains("N.CAP"));
+        assertFalse(sql.contains("LOCALITA"));
         assertTrue(sql.contains("WHERE LOWER(E.STATO) = 'ATTIVA'"));
         assertTrue(sql.contains("ORDER BY E.IDEMERGENZA ASC, N.IDNEED ASC"));
         assertFalse(sql.contains("EMAILCREATORE"));
@@ -124,16 +122,16 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
         assertThrows(
                 UnsupportedOperationException.class,
                 () -> senzaNeed.needAperti().add(
-                        need(101L, "Need", "Descrizione", "Via 1", "84017",
-                                "Positano", "alta", 2, 1, "aperto")));
+                        need(101L, "Need", "Descrizione",
+                                "Via 1, 00000 Localita Need", "alta", 2, 1, "aperto")));
 
         final List<NeedAperto> needModificabili =
                 new ArrayList<>(List.of(
-                        need(101L, "Need", "Descrizione", "Via 1", "84017",
-                                "Positano", "alta", 2, 1, "aperto")));
+                        need(101L, "Need", "Descrizione", "Via 1, 00000 Localita Need",
+                                "alta", 2, 1, "aperto")));
         final EmergenzaAttivaConNeed copia = emergenza(needModificabili);
         needModificabili.add(
-                need(102L, "Altro Need", "Descrizione", "Via 2", null, null,
+                need(102L, "Altro Need", "Descrizione", "Via 2, 00001 Frazione Need",
                         "media", 3, 0, "aperto"));
 
         assertEquals(1, copia.needAperti().size());
@@ -141,7 +139,7 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
                 UnsupportedOperationException.class,
                 () -> copia.needAperti().add(
                         need(103L, "Need aggiuntivo", "Descrizione", "Via 3",
-                                null, null, "bassa", 1, 0, "aperto")));
+                                "bassa", 1, 0, "aperto")));
     }
 
     private void configuraRigheConEmergenzeENeed() throws Exception {
@@ -163,9 +161,9 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
         when(resultSet.getString("descrizione"))
                 .thenReturn("Liberare la strada.", "Distribuire i materiali.");
         when(resultSet.getString("indirizzoIntervento"))
-                .thenReturn("Via del Porto 12", "Via dei Pini 3");
-        when(resultSet.getString("cap")).thenReturn("84017").thenReturn(null);
-        when(resultSet.getString("localita")).thenReturn("Positano").thenReturn(null);
+                .thenReturn(
+                        "Via Esempio 12, 00000 Localita Need",
+                        "Via Secondaria 5, 00001 Frazione Need");
         when(resultSet.getString("gravita")).thenReturn("alta", "media");
         when(resultSet.getInt("numeroVolontariRichiesti")).thenReturn(4, 5);
         when(resultSet.getInt("numeroVolontariAssegnati")).thenReturn(2, 1);
@@ -200,8 +198,6 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
             final String nome,
             final String descrizione,
             final String indirizzo,
-            final String cap,
-            final String localita,
             final String gravita,
             final int richiesti,
             final int assegnati,
@@ -211,8 +207,6 @@ class VisualizzazioneEmergenzeAttiveDAOTest {
                 nome,
                 descrizione,
                 indirizzo,
-                cap,
-                localita,
                 gravita,
                 richiesti,
                 assegnati,

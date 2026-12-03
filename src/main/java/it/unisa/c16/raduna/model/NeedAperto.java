@@ -5,8 +5,6 @@ public record NeedAperto(
         String nome,
         String descrizione,
         String indirizzoIntervento,
-        String cap,
-        String localita,
         String gravita,
         int numeroVolontariRichiesti,
         int numeroVolontariAssegnati,

@@ -21,13 +21,12 @@ public class VisualizzazioneEmergenzeAttiveDAO {
             SELECT e.idEmergenza, e.nome AS nomeEmergenza, e.areaGeografica,
                    e.dataInizio, e.nomeCategoria, e.stato AS statoEmergenza,
                    n.idNeed, n.nome AS nomeNeed, n.descrizione, n.indirizzoIntervento,
-                   n.cap, z.localita, n.gravita, n.numeroVolontariRichiesti,
+                   n.gravita, n.numeroVolontariRichiesti,
                    n.numeroVolontariAssegnati, n.stato AS statoNeed
             FROM emergenza e
             LEFT JOIN need n
                 ON n.idEmergenza = e.idEmergenza
                 AND LOWER(n.stato) = 'aperto'
-            LEFT JOIN zona_cap z ON n.cap = z.cap
             WHERE LOWER(e.stato) = 'attiva'
             ORDER BY e.idEmergenza ASC, n.idNeed ASC
             """;
@@ -73,8 +72,6 @@ public class VisualizzazioneEmergenzeAttiveDAO {
                         resultSet.getString("nomeNeed"),
                         resultSet.getString("descrizione"),
                         resultSet.getString("indirizzoIntervento"),
-                        resultSet.getString("cap"),
-                        resultSet.getString("localita"),
                         resultSet.getString("gravita"),
                         resultSet.getInt("numeroVolontariRichiesti"),
                         resultSet.getInt("numeroVolontariAssegnati"),

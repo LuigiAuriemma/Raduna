@@ -6,6 +6,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import it.unisa.c16.raduna.model.EmergenzaAttivaConNeed;
+import it.unisa.c16.raduna.model.NeedAperto;
 import it.unisa.c16.raduna.storage.VisualizzazioneEmergenzeAttiveDAO;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -29,6 +30,15 @@ class VisualizzazioneEmergenzeAttiveServiceTest {
     @Test
     @DisplayName("Delega al DAO e restituisce una lista immutabile")
     void restituisceEmergenzeInUnaListaImmutabile() {
+        final NeedAperto need = new NeedAperto(
+                101L,
+                "Rimozione detriti",
+                "Liberare la strada.",
+                "Via Esempio 12, 00000 Localita Need",
+                "alta",
+                4,
+                2,
+                "aperto");
         final EmergenzaAttivaConNeed emergenza = new EmergenzaAttivaConNeed(
                 10L,
                 "Alluvione costiera",
@@ -36,7 +46,7 @@ class VisualizzazioneEmergenzeAttiveServiceTest {
                 LocalDate.of(2026, 12, 1),
                 "Alluvione",
                 "attiva",
-                List.of());
+                List.of(need));
         final List<EmergenzaAttivaConNeed> risultatiDao =
                 new ArrayList<>(List.of(emergenza));
         when(dao.findEmergenzeAttiveConNeedAperti()).thenReturn(risultatiDao);
