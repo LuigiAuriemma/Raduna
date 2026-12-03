@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Need del proprio ente</title>
+</head>
+<body>
+<main>
+    <h1>Need del proprio ente</h1>
+    <p>
+        <a th:href="@{/pubblico-amministratore/dashboard}">
+            Torna alla dashboard
+        </a>
+    </p>
+    <p th:if="${#lists.isEmpty(needs)}" role="status">
+        Non ci sono Need pubblicati per il tuo ente.
+    </p>
+    <table th:unless="${#lists.isEmpty(needs)}">
+        <thead>
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Need</th>
+            <th scope="col">Emergenza</th>
+            <th scope="col">Luogo</th>
+            <th scope="col">Gravità</th>
+            <th scope="col">Volontari assegnati / richiesti</th>
+            <th scope="col">Stato</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="need : ${needs}">
+            <td th:text="${need.idNeed}"></td>
+            <td th:text="${need.nome}"></td>
+            <td th:text="${need.nomeEmergenza}"></td>
+            <td th:text="${need.indirizzoIntervento}"></td>
+            <td th:text="${need.gravita}"></td>
+            <td>
+                <span th:text="${need.numeroVolontariAssegnati}"></span>
+                /
+                <span th:text="${need.numeroVolontariRichiesti}"></span>
+            </td>
+            <td th:text="${need.stato}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
