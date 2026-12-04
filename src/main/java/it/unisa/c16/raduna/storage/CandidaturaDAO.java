@@ -48,6 +48,25 @@ public class CandidaturaDAO {
             WHERE idCandidatura = ?
             """;
 
+    private static final String REGISTRA_CHECKOUT_AMMINISTRATORE_SQL = """
+            UPDATE candidatura c
+            JOIN need n ON n.idNeed = c.idNeed
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            SET c.dataOraCheckOut = CURRENT_TIMESTAMP
+            WHERE c.idCandidatura = ?
+              AND c.idNeed = ?
+              AND c.stato NOT IN (
+                  'In attesa di valutazione',
+                  'Rifiutata',
+                  'Annullata'
+              )
+              AND c.dataOraCheckIn IS NOT NULL
+              AND c.dataOraCheckOut IS NULL
+              AND n.stato IN ('aperto', 'coperto')
+              AND e.emailCreatore = ?
+              AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
+            """;
+
     private static final String FIND_BY_NEED_FOR_CLOSURE_SQL = """
             SELECT idCandidatura, stato, dataOraCheckIn, dataOraCheckOut,
                    puntiOttenuti, emailVolontario, tipoVolontario, idNeed
@@ -116,5 +135,16 @@ public class CandidaturaDAO {
 
     public int aggiornaPuntiOttenuti(final long idCandidatura, final int punti) {
         return jdbcTemplate.update(AGGIORNA_PUNTI_SQL, punti, idCandidatura);
+    }
+
+    public int registraCheckOutAmministratore(
+            final long idCandidatura,
+            final long idNeed,
+            final String emailAmministratore) {
+        return jdbcTemplate.update(
+                REGISTRA_CHECKOUT_AMMINISTRATORE_SQL,
+                idCandidatura,
+                idNeed,
+                emailAmministratore);
     }
 }
