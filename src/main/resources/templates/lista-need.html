@@ -105,7 +105,10 @@
                 </div>
                 <div class="flex min-w-0 flex-1 flex-col">
                     <p th:text="${need.categoria}" class="soprattitolo"></p>
-                    <h2 th:text="${need.nome}" class="wrap-break-word"></h2>
+                    <h2 class="wrap-break-word">
+                        <a th:href="@{/volontario/needs/{idNeed}(idNeed=${need.idNeed})}"
+                           th:text="${need.nome}" class="collegamento"></a>
+                    </h2>
                     <p class="dato mt-2">
                         <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
                         <span th:if="${need.distanzaKmArrotondata() != null}"
