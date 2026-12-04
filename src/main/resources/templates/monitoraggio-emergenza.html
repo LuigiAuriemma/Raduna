@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Monitoraggio emergenza')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuAmministratore('emergenze')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Monitoraggio risorse</h1>
+                <p class="sottotitolo">
+                    <span th:if="${emergenza != null}" th:text="${emergenza.nome}"></span>
+                    Aggiornamento automatico delle risorse sui Need.
+                </p>
+            </div>
+            <a class="collegamento" th:href="@{/pubblico-amministratore/emergenze}">
+                Torna alle emergenze
+            </a>
+        </div>
+
+        <p th:if="${errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"></p>
+        <p th:if="${monitoraggioDisponibile and #lists.isEmpty(needs)}"
+           class="stato-vuoto" role="status">
+            Questa emergenza non ha Need associati.
+        </p>
+        <p id="errore-aggiornamento-monitoraggio"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"
+           hidden>
+            Impossibile aggiornare il monitoraggio. Riprovo automaticamente.
+        </p>
+
+        <div th:if="${monitoraggioDisponibile and !#lists.isEmpty(needs)}"
+             class="scheda overflow-x-auto">
+            <table class="tabella min-w-[38rem]"
+                   th:data-monitoraggio-url="@{/pubblico-amministratore/emergenze/{idEmergenza}/monitoraggio/dati(idEmergenza=${emergenza.idEmergenza})}">
+                <thead>
+                <tr>
+                    <th scope="col">Need</th>
+                    <th scope="col">Volontari richiesti</th>
+                    <th scope="col">Volontari assegnati</th>
+                    <th scope="col">Presenti sul campo</th>
+                    <th scope="col">Stato</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="need : ${needs}" th:data-need-id="${need.idNeed}">
+                    <th scope="row" th:text="${need.nome}"></th>
+                    <td data-volontari-richiesti
+                        th:text="${need.numeroVolontariRichiesti}"></td>
+                    <td data-volontari-assegnati
+                        th:text="${need.numeroVolontariAssegnati}"></td>
+                    <td data-volontari-presenti
+                        th:text="${need.numeroVolontariPresenti}"></td>
+                    <td data-stato-need th:text="${need.stato}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<script th:src="@{/js/monitoraggio-emergenza.js}" defer></script>
+</body>
+</html>
