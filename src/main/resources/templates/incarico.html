@@ -1,44 +1,62 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/base :: head(|Incarico: ${incarico.nomeNeed}|)}"></head>
+<head th:replace="~{fragments/base :: head(${'Incarico: ' + incarico.nomeNeed})}"></head>
 <body>
 <header th:replace="~{fragments/base :: intestazione(true)}"></header>
 <div class="area-riservata">
     <nav th:replace="~{fragments/base :: menuVolontario('')}"></nav>
     <main class="pagina">
-        <article class="scheda max-w-3xl space-y-6">
-            <h1 class="break-words" th:text="${incarico.nomeNeed}">Nome del Need</h1>
+        <div class="testata">
+            <div>
+                <h1 class="break-words" th:text="${incarico.nomeNeed}">Nome del Need</h1>
+                <p class="sottotitolo">Dettagli dell'incarico a te assegnato.</p>
+            </div>
+        </div>
 
-            <section aria-labelledby="descrizione-title" class="space-y-3">
-                <h2 id="descrizione-title">Descrizione</h2>
-                <p th:text="${incarico.descrizione}">Descrizione dell'incarico</p>
-            </section>
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="space-y-6 lg:col-span-2">
+                <section aria-labelledby="descrizione-title" class="scheda space-y-3">
+                    <h2 id="descrizione-title">Descrizione</h2>
+                    <p th:text="${incarico.descrizione}">Descrizione dell'incarico</p>
+                </section>
 
-            <dl class="grid gap-5 sm:grid-cols-2">
-                <div class="space-y-2">
-                    <dt class="font-semibold">Gravità</dt>
-                    <dd th:text="${incarico.gravita}">Gravità del Need</dd>
+                <section aria-labelledby="mezzi-title" class="scheda space-y-4">
+                    <h2 id="mezzi-title" class="flex items-center gap-2">
+                        <svg th:replace="~{fragments/icone :: simbolo('attrezzatura')}"></svg>
+                        <span>Attrezzatura e mezzi necessari</span>
+                    </h2>
+                    <p th:if="${#lists.isEmpty(incarico.mezziRichiesti)}" class="text-muted">
+                        Nessuna attrezzatura specifica richiesta.
+                    </p>
+                    <ul th:if="${!#lists.isEmpty(incarico.mezziRichiesti)}"
+                        class="flex flex-wrap gap-2">
+                        <li th:each="mezzo : ${incarico.mezziRichiesti}"
+                            class="pillola" th:text="${mezzo}">Mezzo richiesto</li>
+                    </ul>
+                </section>
+            </div>
+
+            <aside class="scheda space-y-5 self-start">
+                <div class="riquadro-icona h-36 p-5">
+                    <svg th:replace="~{fragments/icone :: categoria('')}"></svg>
                 </div>
-                <div class="space-y-2">
-                    <dt class="font-semibold">Luogo dell'intervento</dt>
-                    <dd class="break-words" th:text="${incarico.indirizzoIntervento}">
-                        Indirizzo dell'intervento
-                    </dd>
-                </div>
-            </dl>
-
-            <section aria-labelledby="mezzi-title" class="space-y-3">
-                <h2 id="mezzi-title">Attrezzatura e mezzi necessari</h2>
-                <p th:if="${#lists.isEmpty(incarico.mezziRichiesti)}" class="text-muted">
-                    Nessuna attrezzatura specifica richiesta.
-                </p>
-                <ul th:if="${!#lists.isEmpty(incarico.mezziRichiesti)}"
-                    class="list-disc space-y-2 pl-6">
-                    <li th:each="mezzo : ${incarico.mezziRichiesti}"
-                        th:text="${mezzo}">Mezzo richiesto</li>
-                </ul>
-            </section>
-        </article>
+                <dl class="space-y-4">
+                    <div>
+                        <dt class="mb-2 font-semibold">Gravità</dt>
+                        <dd><span class="pillola" th:text="${incarico.gravita}">Gravità</span></dd>
+                    </div>
+                    <div>
+                        <dt class="mb-2 font-semibold">Luogo dell'intervento</dt>
+                        <dd class="dato">
+                            <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                            <span class="break-words" th:text="${incarico.indirizzoIntervento}">
+                                Indirizzo dell'intervento
+                            </span>
+                        </dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
     </main>
 </div>
 </body>

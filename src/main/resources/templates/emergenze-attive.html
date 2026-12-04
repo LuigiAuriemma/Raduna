@@ -6,73 +6,93 @@
 <div class="area-riservata">
     <nav th:replace="~{fragments/base :: menuVolontario('emergenze-attive')}"></nav>
     <main class="pagina">
-        <h1 class="mb-6">Emergenze attive</h1>
-        <p class="mb-6">
+        <div class="testata">
+            <div>
+                <h1>Emergenze attive</h1>
+                <p class="sottotitolo">Emergenze in corso e Need aperti in cui puoi intervenire.</p>
+            </div>
             <a th:href="@{/volontario/dashboard}" class="collegamento">
                 Torna alla dashboard
             </a>
-        </p>
+        </div>
 
         <p th:if="${errore != null}"
            th:text="${errore}"
            class="messaggio messaggio-errore mb-6"
            role="alert"></p>
-        <p th:if="${emergenzeDisponibili and #lists.isEmpty(emergenze)}"
-           class="messaggio messaggio-avviso mb-6"
-           role="status">
-            Nessuna emergenza attiva al momento.
-        </p>
+        <div th:if="${emergenzeDisponibili and #lists.isEmpty(emergenze)}"
+             class="stato-vuoto mb-6" role="status">
+            <div class="riquadro-icona size-12 p-3 text-primary">
+                <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+            </div>
+            <p>Nessuna emergenza attiva al momento.</p>
+        </div>
 
         <div class="space-y-6">
             <section th:each="emergenza : ${emergenze}" class="scheda">
-                <article class="space-y-5">
-                    <h2 class="break-words" th:text="${emergenza.nome}">Nome emergenza</h2>
-                    <p>
-                        Categoria:
-                        <span th:text="${emergenza.nomeCategoria}">Categoria</span>
-                    </p>
-                    <p>
-                        Area geografica:
-                        <span th:text="${emergenza.areaGeografica}">Area geografica</span>
-                    </p>
-                    <p>
-                        Data di inizio:
-                        <time th:datetime="${emergenza.dataInizio}"
-                              th:text="${#temporals.format(emergenza.dataInizio, 'dd/MM/yyyy')}">
-                            Data di inizio
-                        </time>
-                    </p>
+                <article class="space-y-6">
+                    <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+                        <div class="riquadro-icona size-20 p-3 sm:size-24 sm:p-4">
+                            <svg th:replace="~{fragments/icone :: categoria(${emergenza.nomeCategoria})}"></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="soprattitolo"
+                               th:text="${emergenza.nomeCategoria}">Categoria</p>
+                            <h2 class="break-words" th:text="${emergenza.nome}">
+                                Nome emergenza
+                            </h2>
+                            <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+                                <p class="dato">
+                                    <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                                    <span th:text="${emergenza.areaGeografica}">Area geografica</span>
+                                </p>
+                                <p class="dato">
+                                    <svg th:replace="~{fragments/icone :: simbolo('calendario')}"></svg>
+                                    <time th:datetime="${emergenza.dataInizio}"
+                                          th:text="${#temporals.format(emergenza.dataInizio, 'dd/MM/yyyy')}">
+                                        Data di inizio
+                                    </time>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
                     <section aria-label="Need aperti" class="space-y-4">
                         <h3 class="font-semibold">Need aperti</h3>
-                        <p th:if="${#lists.isEmpty(emergenza.needAperti)}"
-                           class="text-muted"
-                           role="status">
-                            Nessun Need aperto al momento per questa emergenza.
-                        </p>
+                        <div th:if="${#lists.isEmpty(emergenza.needAperti)}"
+                             class="stato-vuoto py-8" role="status">
+                            <div class="riquadro-icona size-12 p-3 text-primary">
+                                <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+                            </div>
+                            <p>Nessun Need aperto al momento per questa emergenza.</p>
+                        </div>
                         <ul th:unless="${#lists.isEmpty(emergenza.needAperti)}"
-                            class="space-y-4">
+                            class="grid gap-4 md:grid-cols-2">
                             <li th:each="need : ${emergenza.needAperti}"
-                                class="space-y-3 rounded-xl border border-line bg-page p-4 sm:p-5">
-                                <h4 class="break-words" th:text="${need.nome}">Nome del Need</h4>
+                                class="flex flex-col justify-between gap-4 rounded-xl border border-line bg-page p-4 sm:p-5">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <h4 class="break-words text-lg font-semibold"
+                                        th:text="${need.nome}">Nome del Need</h4>
+                                    <span class="pillola" th:text="${need.gravita}">Gravità</span>
+                                </div>
                                 <p th:text="${need.descrizione}">Descrizione del Need</p>
-                                <p>
-                                    Gravità:
-                                    <span th:text="${need.gravita}">Gravità</span>
+                                <p class="dato">
+                                    <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                                    <span class="break-words"
+                                          th:text="${need.indirizzoIntervento}">Indirizzo</span>
                                 </p>
-                                <dl>
-                                    <div>
-                                        <dt class="font-semibold">Indirizzo</dt>
-                                        <dd class="break-words"
-                                            th:text="${need.indirizzoIntervento}">Indirizzo</dd>
-                                    </div>
-                                </dl>
-                                <p>
-                                    Volontari assegnati / richiesti:
-                                    <span th:text="|${need.numeroVolontariAssegnati} / ${need.numeroVolontariRichiesti}|">
-                                        0 / 0
-                                    </span>
-                                </p>
+                                <div>
+                                    <p class="dato">
+                                        <svg th:replace="~{fragments/icone :: simbolo('volontari')}"></svg>
+                                        <span th:text="|${need.numeroVolontariAssegnati} / ${need.numeroVolontariRichiesti}|">
+                                            0 / 0
+                                        </span>
+                                    </p>
+                                    <progress class="barra mt-2"
+                                              th:value="${need.numeroVolontariAssegnati}"
+                                              th:max="${need.numeroVolontariRichiesti}"
+                                              th:aria-label="|Copertura del Need ${need.nome}|"></progress>
+                                </div>
                             </li>
                         </ul>
                     </section>
