@@ -73,6 +73,12 @@ public class NeedDao {
             FROM need
             WHERE idNeed = ?
             """;
+    private static final String FIND_STATE_BY_ID_FOR_UPDATE_SQL = """
+            SELECT stato
+            FROM need
+            WHERE idNeed = ?
+            FOR UPDATE
+            """;
     private static final String FIND_COVERAGE_BY_ADMIN_EMAIL_SQL = """
             SELECT n.idNeed, n.numeroVolontariAssegnati,
                    n.numeroVolontariRichiesti, n.stato
@@ -281,6 +287,15 @@ public class NeedDao {
                                 resultSet.getInt("numeroVolontariAssegnati"),
                                 resultSet.getInt("numeroVolontariRichiesti"),
                                 resultSet.getString("stato")),
+                        idNeed)
+                .stream()
+                .findFirst();
+    }
+
+    public Optional<String> findStateByIdForUpdate(final long idNeed) {
+        return jdbcTemplate.query(
+                        FIND_STATE_BY_ID_FOR_UPDATE_SQL,
+                        (resultSet, rowNumber) -> resultSet.getString("stato"),
                         idNeed)
                 .stream()
                 .findFirst();
