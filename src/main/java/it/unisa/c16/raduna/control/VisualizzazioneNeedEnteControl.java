@@ -65,8 +65,6 @@ public class VisualizzazioneNeedEnteControl {
             redirectAttributes.addFlashAttribute(
                     "volontariSenzaCheckout",
                     exception.getVolontariSenzaCheckout());
-<<<<<<< Updated upstream
-=======
             redirectAttributes.addFlashAttribute(
                     "candidatureSenzaCheckout",
                     exception.getCandidatureSenzaCheckout());
@@ -76,7 +74,6 @@ public class VisualizzazioneNeedEnteControl {
             redirectAttributes.addFlashAttribute(
                     "errore",
                     "Il Need non è stato chiuso: il valore della gravità è inatteso.");
->>>>>>> Stashed changes
         } catch (DataAccessException | TransactionException
                  | IllegalStateException | IllegalArgumentException exception) {
             LOGGER.error("Errore durante la chiusura del Need {}.", idNeed, exception);

@@ -1,24 +1,36 @@
 package it.unisa.c16.raduna.config;
 
+import it.unisa.c16.raduna.control.LogoutControl;
+import it.unisa.c16.raduna.service.LoginInputException;
+import it.unisa.c16.raduna.service.LoginInputValidator;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@Import(LogoutControl.class)
 @EnableWebSecurity
 public class SecurityConfiguration {
 
     private static final String PUBLIC_ADMIN_ROLE = "ROLE_PUBBLICO_AMMINISTRATORE";
     private static final String VOLUNTEER_ROLE = "ROLE_VOLONTARIO";
+
+    private final LogoutControl logoutControl;
+
+    public SecurityConfiguration(LogoutControl logoutControl) {
+        this.logoutControl = logoutControl;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -26,7 +38,11 @@ public class SecurityConfiguration {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            UserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder,
+            LoginInputValidator loginInputValidator) throws Exception {
         http.csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/login")
@@ -55,6 +71,8 @@ public class SecurityConfiguration {
                 .hasAuthority(VOLUNTEER_ROLE)
                 .anyRequest()
                 .authenticated())
+                .authenticationProvider(new ValidatingLoginAuthenticationProvider(
+                        userDetailsService, passwordEncoder, loginInputValidator))
                 .formLogin(form -> form
                         .loginPage("/login")
                         .loginProcessingUrl("/login")
@@ -69,13 +87,25 @@ public class SecurityConfiguration {
                             response.sendRedirect(request.getContextPath() + dashboard);
                         })
                         .failureHandler((request, response, exception) -> {
-                            String errore = exception instanceof AuthenticationServiceException
-                                    ? "tecnico"
-                                    : "credenziali";
+                            String errore;
+                            if (exception instanceof LoginInputException inputException) {
+                                errore = inputException.getErrorCode();
+                            } else if (exception instanceof AuthenticationServiceException) {
+                                errore = "tecnico";
+                            } else {
+                                errore = "credenziali";
+                            }
                             response.sendRedirect(
                                     request.getContextPath() + "/login?errore=" + errore);
                         })
-                        .permitAll());
+                        .permitAll())
+                        .logout(logout -> logout
+                                .logoutUrl("/logout")
+                                .invalidateHttpSession(true)
+                                .clearAuthentication(true)
+                                .deleteCookies("JSESSIONID")
+                                .logoutSuccessHandler(logoutControl)
+                                .permitAll());
         return http.build();
     }
 

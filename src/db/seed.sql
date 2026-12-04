@@ -17,5 +17,4 @@ INSERT INTO categoria (nome) VALUES
     ('Siccità'),
     ('Emergenza sanitaria'),
     ('Blackout esteso'),
-    ('Incidente industriale'),
-    ('Ricerca persone disperse');
+    ('Incidente industriale');

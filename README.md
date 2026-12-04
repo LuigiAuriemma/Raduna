@@ -156,9 +156,9 @@ Il database deve essere `raduna` e l'ultima query deve restituire `1`. Questa ve
 
 #### Schema applicativo e dati GeoNames
 
-Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/seed.sql`. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
+Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/zona_cap.sql` e infine `src/db/seed.sql`, che contiene dati dimostrativi e richiede i CAP già caricati. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
 
-La tabella `zona_cap` deve essere popolata esternamente mediante uno script SQL standard preparato a partire dal dataset `src/db/data/IT.txt`. Lo script di popolamento non è incluso né eseguito dal repository: l'applicazione non legge `IT.txt` e presuppone che `zona_cap` contenga già i dati prima dell'avvio.
+La tabella `zona_cap` si popola con `src/db/zona_cap.sql`, da eseguire dopo `database.sql` con un account amministrativo locale. Lo script è ricavato dal dataset GeoNames `src/db/data/IT.txt`: per ogni CAP usa la media delle coordinate delle sue località. Può essere rieseguito e non modifica le altre tabelle. L'applicazione non legge `IT.txt` e non esegue lo script: presuppone che `zona_cap` contenga già i dati prima dell'avvio.
 
 ### Variabili d'ambiente
 
@@ -193,9 +193,25 @@ RADUNA_DB_PASSWORD=$(
 
 Non inserire password nell'URL JDBC, negli argomenti Java/Maven o nei file versionati. Le variabili del processo sono utilizzate dall'applicazione; chiudere la sessione al termine oppure rimuovere la password con `Remove-Item Env:RADUNA_DB_PASSWORD` su PowerShell o `unset RADUNA_DB_PASSWORD` su POSIX.
 
+#### Chatbot AI Advisor (opzionale)
+
+Per usare il chatbot in locale, installare [Ollama](https://ollama.com/download) sullo stesso computer dell'applicazione. Se il servizio non è già attivo, avviarlo in un terminale dedicato:
+
+```text
+ollama serve
+```
+
+Con il servizio attivo, scaricare il modello:
+
+```text
+ollama pull gemma3:4b
+```
+
+Il chatbot usa per impostazione predefinita l'endpoint multi-turno `http://localhost:11434/api/chat`, il modello `gemma3:4b` e un timeout di 2500 ms. La cronologia inviata al modello comprende al massimo gli ultimi sei messaggi non di riserva, preceduti a ogni turno dal prompt di sistema lato server. Le variabili `RADUNA_AI_URL`, `RADUNA_AI_MODEL` e `RADUNA_AI_TIMEOUT_MS` consentono di modificare questi valori; per sicurezza l'URL configurato deve restare su `localhost`, `127.0.0.1` o `::1`.
+
 ### Invio email (SMTP)
 
-L'applicazione invia email alla chiusura di un Need. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
+L'applicazione invia email alla chiusura di un Need e all'assegnazione di un incarico. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
 
 | Variabile | Contenuto | Predefinito |
 | --- | --- | --- |
@@ -206,6 +222,7 @@ L'applicazione invia email alla chiusura di un Need. La configurazione è facolt
 | `RADUNA_SMTP_AUTH` | Autenticazione SMTP | `true` |
 | `RADUNA_SMTP_STARTTLS` | STARTTLS, obbligatorio se attivo | `true` |
 | `RADUNA_MAIL_FROM` | Indirizzo mittente | vuoto |
+| `RADUNA_APP_BASE_URL` | URL base pubblico dell'applicazione per i link nelle email | `http://localhost:8080` |
 
 Impostarle nella stessa sessione delle variabili del database. Non inserire password nei file versionati.
 

@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import it.unisa.c16.raduna.config.SecurityConfiguration;
 import it.unisa.c16.raduna.domain.CredenzialiUtente;
+import it.unisa.c16.raduna.service.LoginInputValidator;
 import it.unisa.c16.raduna.service.RegistrazionePubblicoAmministratoreService;
 import it.unisa.c16.raduna.service.UtenteUserDetailsService;
 import it.unisa.c16.raduna.storage.UtenteDao;
@@ -46,7 +47,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @WebMvcTest(controllers = AccessoPubblicoAmministratoreControl.class)
-@Import({SecurityConfiguration.class, UtenteUserDetailsService.class})
+@Import({
+    SecurityConfiguration.class,
+    LoginInputValidator.class,
+    UtenteUserDetailsService.class
+})
 class LoginPubblicoAmministratoreTest {
 
     private static final String EMAIL = "amministratore@example.test";

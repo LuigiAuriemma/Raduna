@@ -76,20 +76,21 @@ public class PubblicazioneNeedService {
     public NeedDaPubblicare prepara(
             final String emailAmministratore,
             final NeedPubblicazioneFormData formData) {
-        return valida(emailAmministratore, formData);
+        return valida(emailAmministratore, formData, false);
     }
 
     @Transactional
     public long pubblica(
             final String emailAmministratore,
             final NeedPubblicazioneFormData formData) {
-        NeedDaPubblicare need = valida(emailAmministratore, formData);
+        NeedDaPubblicare need = valida(emailAmministratore, formData, true);
         return needDao.insertPublished(need);
     }
 
     private NeedDaPubblicare valida(
             final String emailAmministratore,
-            final NeedPubblicazioneFormData formData) {
+            final NeedPubblicazioneFormData formData,
+            final boolean bloccaEmergenza) {
         verificaAmministratore(emailAmministratore);
 
         String nome = normalizza(formData.nome());
@@ -125,8 +126,11 @@ public class PubblicazioneNeedService {
             throw new PubblicazioneNeedException(
                     "idEmergenza", "Seleziona un'emergenza attiva.");
         }
-        EmergenzaAttiva emergenza = emergenzaDao
-                .findActiveByIdAndAdminEmail(formData.idEmergenza(), emailAmministratore)
+        final EmergenzaAttiva emergenza = (bloccaEmergenza
+                ? emergenzaDao.findActiveByIdAndAdminEmailForUpdate(
+                        formData.idEmergenza(), emailAmministratore)
+                : emergenzaDao.findActiveByIdAndAdminEmail(
+                        formData.idEmergenza(), emailAmministratore))
                 .orElseThrow(() -> new PubblicazioneNeedException(
                         "idEmergenza",
                         "L'emergenza selezionata non è attiva o non è gestita dal tuo ente."));

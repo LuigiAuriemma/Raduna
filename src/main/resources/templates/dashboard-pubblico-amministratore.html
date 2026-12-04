@@ -7,11 +7,17 @@
 </head>
 <body>
 <main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
     <h1>Dashboard pubblico amministratore</h1>
     <p>Benvenuto in Raduna</p>
     <p>
         <a th:href="@{/pubblico-amministratore/needs}">
             Visualizza i Need del tuo ente
+        </a>
+    </p>
+    <p>
+        <a th:href="@{/pubblico-amministratore/emergenze}">
+            Visualizza le emergenze del tuo ente
         </a>
     </p>
     <p>

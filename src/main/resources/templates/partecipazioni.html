@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Partecipazioni')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('partecipazioni')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Le tue partecipazioni</h1>
+                <p class="sottotitolo">Consulta i Need a cui hai partecipato.</p>
+            </div>
+        </div>
+
+        <p th:if="${errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"></p>
+
+        <div th:if="${partecipazioniDisponibili
+                     and #lists.isEmpty(riepilogo.inCorso)
+                     and #lists.isEmpty(riepilogo.completate)}"
+             class="stato-vuoto mb-8"
+             role="status">
+            <div class="riquadro-icona size-12 p-3 text-primary">
+                <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+            </div>
+            <p>Non hai ancora partecipazioni da visualizzare.</p>
+        </div>
+
+        <div th:if="${partecipazioniDisponibili
+                     and (!#lists.isEmpty(riepilogo.inCorso)
+                     or !#lists.isEmpty(riepilogo.completate))}"
+             class="space-y-10">
+            <section aria-labelledby="partecipazioni-in-corso">
+                <h2 id="partecipazioni-in-corso" class="mb-4">In corso</h2>
+                <div th:if="${#lists.isEmpty(riepilogo.inCorso)}"
+                     class="stato-vuoto"
+                     role="status">
+                    <p>Non hai partecipazioni a Need in corso.</p>
+                </div>
+                <div th:unless="${#lists.isEmpty(riepilogo.inCorso)}"
+                     class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+                    <article th:each="partecipazione : ${riepilogo.inCorso}"
+                             class="scheda">
+                        <div class="flex items-start gap-4">
+                            <div class="riquadro-icona size-16 p-3">
+                                <svg th:replace="~{fragments/icone :: categoria(${partecipazione.categoriaEmergenza})}"></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="soprattitolo"
+                                   th:text="${partecipazione.categoriaEmergenza}"></p>
+                                <h3 class="text-xl font-semibold"
+                                    th:text="${partecipazione.nomeNeed}"></h3>
+                                <p class="dato mt-3">
+                                    <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                                    <span th:text="${partecipazione.indirizzoIntervento}"></span>
+                                </p>
+                                <p class="mt-4">
+                                    <span class="pillola"
+                                          th:text="${partecipazione.statoPartecipazione}"></span>
+                                    <span class="pillola"
+                                          th:text="${partecipazione.gravitaNeed}"></span>
+                                </p>
+                                <p th:if="${partecipazione.dataOraCheckIn != null}"
+                                   class="dato mt-3">
+                                    <svg th:replace="~{fragments/icone :: simbolo('calendario')}"></svg>
+                                    <span>Check-in:</span>
+                                    <time th:text="${#temporals.format(
+                                        partecipazione.dataOraCheckIn, 'dd/MM/yyyy HH:mm')}"></time>
+                                </p>
+                                <a class="collegamento mt-4 inline-block"
+                                   th:href="@{/volontario/partecipazioni/{idCandidatura}/dettaglio(idCandidatura=${partecipazione.idCandidatura})}">
+                                    Dettaglio del Need
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section aria-labelledby="partecipazioni-completate">
+                <h2 id="partecipazioni-completate" class="mb-4">Completate</h2>
+                <div th:if="${#lists.isEmpty(riepilogo.completate)}"
+                     class="stato-vuoto"
+                     role="status">
+                    <p>Non hai ancora partecipazioni completate.</p>
+                </div>
+                <div th:unless="${#lists.isEmpty(riepilogo.completate)}"
+                     class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+                    <article th:each="partecipazione : ${riepilogo.completate}"
+                             class="scheda">
+                        <div class="flex items-start gap-4">
+                            <div class="riquadro-icona size-16 p-3">
+                                <svg th:replace="~{fragments/icone :: categoria(${partecipazione.categoriaEmergenza})}"></svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="soprattitolo"
+                                   th:text="${partecipazione.categoriaEmergenza}"></p>
+                                <h3 class="text-xl font-semibold"
+                                    th:text="${partecipazione.nomeNeed}"></h3>
+                                <p class="dato mt-3">
+                                    <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                                    <span th:text="${partecipazione.indirizzoIntervento}"></span>
+                                </p>
+                                <p class="mt-4">
+                                    <span class="pillola"
+                                          th:text="${partecipazione.statoPartecipazione}"></span>
+                                    <span class="pillola"
+                                          th:text="${partecipazione.gravitaNeed}"></span>
+                                </p>
+                                <p th:if="${partecipazione.dataOraCheckIn != null}"
+                                   class="dato mt-3">
+                                    <svg th:replace="~{fragments/icone :: simbolo('calendario')}"></svg>
+                                    <span>Check-in:</span>
+                                    <time th:text="${#temporals.format(
+                                        partecipazione.dataOraCheckIn, 'dd/MM/yyyy HH:mm')}"></time>
+                                </p>
+                                <p th:if="${partecipazione.dataOraCheckOut != null}"
+                                   class="dato mt-2">
+                                    <svg th:replace="~{fragments/icone :: simbolo('calendario')}"></svg>
+                                    <span>Check-out:</span>
+                                    <time th:text="${#temporals.format(
+                                        partecipazione.dataOraCheckOut, 'dd/MM/yyyy HH:mm')}"></time>
+                                </p>
+                                <p class="dato mt-2">
+                                    <svg th:replace="~{fragments/icone :: simbolo('scoreboard')}"></svg>
+                                    <span th:text="|${partecipazione.puntiOttenuti} punti|"></span>
+                                </p>
+                                <a class="collegamento mt-4 inline-block"
+                                   th:href="@{/volontario/partecipazioni/{idCandidatura}/dettaglio(idCandidatura=${partecipazione.idCandidatura})}">
+                                    Dettaglio del Need
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

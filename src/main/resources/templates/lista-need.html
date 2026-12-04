@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Need vicino a te')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('needs')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Need vicino a te</h1>
+                <p class="sottotitolo">Il tuo tempo può fare la differenza.</p>
+            </div>
+            <p th:if="${needsDisponibili and !#lists.isEmpty(needs)}"
+               th:text="${filtroAttivo
+                   ? (#lists.size(needs) == 1 ? '1 Need trovato' : #lists.size(needs) + ' Need trovati')
+                   : (#lists.size(needs) == 1 ? '1 Need aperto' : #lists.size(needs) + ' Need aperti')}"
+               class="font-medium text-muted"></p>
+        </div>
+
+        <p th:if="${erroreTecnico}" th:text="${errore}"
+           class="messaggio messaggio-errore" role="alert"></p>
+
+        <a th:if="${needsDisponibili and !mostraFiltro and !filtroAttivo}"
+           th:href="@{/volontario/needs(mostraFiltro=true)}"
+           class="btn btn-secondario mb-5">Filtra</a>
+
+        <section th:if="${needsDisponibili and mostraFiltro}" class="scheda mb-5">
+            <h2>Filtra Need</h2>
+            <form th:action="@{/volontario/needs/filtro}" method="get" class="mt-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="categoria" class="etichetta">Categoria</label>
+                        <select id="categoria" name="categoria" class="campo"
+                                th:classappend="${campiErrore.contains('categoria')} ? 'is-invalid'"
+                                th:attr="aria-invalid=${campiErrore.contains('categoria')} ? 'true' : null,
+                                         aria-describedby=${campiErrore.contains('categoria')} ? 'erroreFiltro' : null">
+                            <option value="" th:selected="${categoriaSelezionata == ''}">
+                                Tutte le categorie
+                            </option>
+                            <option th:if="${categoriaSelezionata != ''
+                                    and !#lists.contains(categorie, categoriaSelezionata)}"
+                                    th:value="${categoriaSelezionata}"
+                                    th:text="${categoriaSelezionata}" selected></option>
+                            <option th:each="categoria : ${categorie}"
+                                    th:value="${categoria}"
+                                    th:text="${categoria}"
+                                    th:selected="${categoriaSelezionata == categoria}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="distanzaMassima" class="etichetta">
+                            Distanza massima (km)
+                        </label>
+                        <input id="distanzaMassima" name="distanzaMassima" type="text"
+                               inputmode="decimal" class="campo"
+                               th:value="${distanzaMassima}"
+                               th:classappend="${campiErrore.contains('distanzaMassima')} ? 'is-invalid'"
+                               th:attr="aria-invalid=${campiErrore.contains('distanzaMassima')} ? 'true' : null,
+                                        aria-describedby=${campiErrore.contains('distanzaMassima')} ? 'erroreFiltro' : null">
+                    </div>
+                </div>
+                <p th:if="${!campiErrore.isEmpty()}" id="erroreFiltro"
+                   th:text="${errore}" class="messaggio messaggio-errore mt-4"
+                   role="alert"></p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <button type="submit" name="azione" value="Applica filtri"
+                            class="btn btn-primario">Applica filtri</button>
+                    <button type="submit" name="azione" value="Annulla"
+                            formnovalidate class="btn btn-secondario">Annulla</button>
+                </div>
+            </form>
+        </section>
+
+        <div th:if="${filtroAttivo}" class="mb-5 flex flex-wrap items-center gap-2">
+            <span th:if="${categoriaSelezionata != ''}"
+                  th:text="|Categoria: ${categoriaSelezionata}|"
+                  class="pillola"></span>
+            <span th:if="${distanzaMassima != ''}"
+                  th:text="|Entro ${distanzaMassima} km|"
+                  class="pillola"></span>
+            <a th:href="@{/volontario/needs}" class="collegamento">Rimuovi filtri</a>
+        </div>
+
+        <p th:if="${filtroSenzaRisultati}"
+           class="messaggio messaggio-avviso mb-5" role="status">
+            Nessun Need corrisponde ai criteri inseriti. Modifica i filtri e riprova.
+        </p>
+
+        <div th:if="${needsDisponibili and #lists.isEmpty(needs)
+                and !filtroSenzaRisultati}"
+             class="stato-vuoto" role="status">
+            <div class="riquadro-icona size-24 p-5">
+                <svg th:replace="~{fragments/icone :: categoria('')}"></svg>
+            </div>
+            <p>Nessun Need aperto al momento.</p>
+        </div>
+
+        <section th:if="${needsDisponibili and !#lists.isEmpty(needs)}" aria-label="Need aperti"
+                 class="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+            <article th:each="need : ${needs}"
+                     class="scheda flex gap-4 sm:flex-col sm:gap-5">
+                <div class="riquadro-icona w-24 p-4 sm:h-40 sm:w-full sm:p-8">
+                    <svg th:replace="~{fragments/icone :: categoria(${need.categoria})}"></svg>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col">
+                    <p th:text="${need.categoria}" class="soprattitolo"></p>
+                    <h2 class="wrap-break-word">
+                        <a th:href="@{/volontario/needs/{idNeed}(idNeed=${need.idNeed})}"
+                           th:text="${need.nome}" class="collegamento"></a>
+                    </h2>
+                    <p class="dato mt-2">
+                        <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                        <span th:if="${need.distanzaKmArrotondata() != null}"
+                              th:text="|circa ${need.distanzaKmArrotondata()} km|"></span>
+                        <span th:if="${need.distanzaKmArrotondata() == null}">Distanza non disponibile</span>
+                    </p>
+                    <div class="mt-auto pt-4">
+                        <p th:text="|${need.numeroVolontariAssegnati}/${need.numeroVolontariRichiesti} volontari|"
+                           class="mb-2 text-sm font-semibold"></p>
+                        <progress th:value="${need.numeroVolontariAssegnati}"
+                                  th:max="${need.numeroVolontariRichiesti}"
+                                  class="barra" aria-label="Copertura del Need"></progress>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

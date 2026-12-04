@@ -7,6 +7,7 @@
 </head>
 <body>
 <main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
     <h1>Riepilogo pubblicazione Need</h1>
     <p th:if="${errore}" th:text="${errore}" role="alert"></p>
 
