@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Dettagli Need')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('needs')}"></nav>
+    <main class="pagina">
+        <p class="mb-5">
+            <a th:href="@{/volontario/needs}" class="collegamento">Torna ai Need</a>
+        </p>
+        <p id="errore-aggiornamento-copertura"
+           data-errore-aggiornamento-copertura
+           class="messaggio messaggio-errore mb-5"
+           role="alert"
+           hidden>
+            Impossibile aggiornare la copertura del Need.
+        </p>
+        <article class="scheda"
+                 th:data-need-id="${need.idNeed}"
+                 th:data-copertura-url="@{/volontario/needs/{idNeed}/copertura(idNeed=${need.idNeed})}">
+            <div class="riquadro-icona h-32 p-6 sm:h-40">
+                <svg th:replace="~{fragments/icone :: categoria(${need.categoriaEmergenza})}"></svg>
+            </div>
+            <p th:text="${need.categoriaEmergenza}" class="soprattitolo mt-5"></p>
+            <div class="testata">
+                <div>
+                    <h1 th:text="${need.nome}" class="wrap-break-word"></h1>
+                    <p th:text="${need.nomeEmergenza}" class="sottotitolo"></p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span th:text="${need.gravita}" class="pillola"></span>
+                    <span data-stato-need th:text="${need.stato}" class="pillola"></span>
+                </div>
+            </div>
+
+            <section aria-labelledby="luogo-need">
+                <h2 id="luogo-need">Luogo dell’intervento</h2>
+                <p th:text="${need.indirizzoIntervento}" class="dato mt-2"></p>
+            </section>
+
+            <section aria-labelledby="descrizione-need" class="mt-6">
+                <h2 id="descrizione-need">Descrizione</h2>
+                <p th:text="${need.descrizione}" class="mt-2 whitespace-pre-line"></p>
+            </section>
+
+            <section aria-labelledby="competenze-need" class="mt-6">
+                <h2 id="competenze-need">Competenze richieste</h2>
+                <ul th:if="${!#lists.isEmpty(need.competenzeRichieste)}"
+                    class="mt-2 flex flex-wrap gap-2">
+                    <li th:each="competenza : ${need.competenzeRichieste}"
+                        th:text="${competenza}" class="pillola"></li>
+                </ul>
+                <p th:if="${#lists.isEmpty(need.competenzeRichieste)}"
+                   class="mt-2 text-muted">Nessuna competenza specificata.</p>
+            </section>
+
+            <section aria-labelledby="mezzi-need" class="mt-6">
+                <h2 id="mezzi-need">Mezzi e attrezzature necessari</h2>
+                <ul th:if="${!#lists.isEmpty(need.mezziRichiesti)}"
+                    class="mt-2 flex flex-wrap gap-2">
+                    <li th:each="mezzo : ${need.mezziRichiesti}"
+                        th:text="${mezzo}" class="pillola"></li>
+                </ul>
+                <p th:if="${#lists.isEmpty(need.mezziRichiesti)}"
+                   class="mt-2 text-muted">Nessun mezzo o attrezzatura specificato.</p>
+            </section>
+
+            <section aria-labelledby="copertura-need" class="mt-6">
+                <h2 id="copertura-need">Volontari assegnati</h2>
+                <p class="mt-2 font-semibold">
+                    <span data-volontari-assegnati
+                          th:text="${need.numeroVolontariAssegnati}"></span>
+                    su
+                    <span data-volontari-richiesti
+                          th:text="${need.numeroVolontariRichiesti}"></span>
+                </p>
+                <progress th:value="${need.numeroVolontariAssegnati}"
+                          th:max="${need.numeroVolontariRichiesti}"
+                          data-copertura-barra
+                          class="barra mt-2" aria-label="Copertura del Need"></progress>
+            </section>
+        </article>
+    </main>
+</div>
+<script th:src="@{/js/aggiornamento-copertura-need.js}" defer></script>
+</body>
+</html>

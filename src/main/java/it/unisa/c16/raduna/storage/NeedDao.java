@@ -2,6 +2,7 @@ package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.model.CoperturaNeed;
 import it.unisa.c16.raduna.model.Coordinate;
+import it.unisa.c16.raduna.model.DettaglioNeed;
 import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedDaPubblicare;
 import it.unisa.c16.raduna.model.NeedPubblicato;
@@ -89,6 +90,27 @@ public class NeedDao {
             JOIN emergenza e ON e.idEmergenza = n.idEmergenza
             JOIN zona_cap z ON z.cap = n.cap
             WHERE n.stato = 'aperto'
+            """;
+    private static final String FIND_DETAILS_BY_ID_SQL = """
+            SELECT n.idNeed, n.nome, e.nome AS nomeEmergenza,
+                   e.nomeCategoria AS categoriaEmergenza, n.indirizzoIntervento,
+                   n.descrizione, n.gravita, n.numeroVolontariRichiesti,
+                   n.numeroVolontariAssegnati, n.stato
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE n.idNeed = ?
+            """;
+    private static final String FIND_REQUIRED_COMPETENCIES_SQL = """
+            SELECT competenza
+            FROM need_competenza_richiesta
+            WHERE idNeed = ?
+            ORDER BY competenza ASC
+            """;
+    private static final String FIND_REQUIRED_MEANS_SQL = """
+            SELECT mezzo
+            FROM need_mezzo_richiesto
+            WHERE idNeed = ?
+            ORDER BY mezzo ASC
             """;
     private static final String INCREMENT_ASSIGNED_VOLUNTEERS_SQL = """
             UPDATE need
@@ -234,6 +256,28 @@ public class NeedDao {
                                 resultSet.getDouble("longitudine"))));
     }
 
+    public Optional<DettaglioNeed> findDetailsById(final long idNeed) {
+        return jdbcTemplate.query(
+                        FIND_DETAILS_BY_ID_SQL,
+                        (resultSet, rowNumber) -> new DettaglioNeed(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getString("nome"),
+                                resultSet.getString("nomeEmergenza"),
+                                resultSet.getString("categoriaEmergenza"),
+                                resultSet.getString("indirizzoIntervento"),
+                                resultSet.getString("descrizione"),
+                                resultSet.getString("gravita"),
+                                List.of(),
+                                List.of(),
+                                resultSet.getInt("numeroVolontariRichiesti"),
+                                resultSet.getInt("numeroVolontariAssegnati"),
+                                resultSet.getString("stato")),
+                        idNeed)
+                .stream()
+                .findFirst()
+                .map(this::includeRequiredResources);
+    }
+
     public Optional<CoperturaNeed> findCoverageByNeedId(final long idNeed) {
         return jdbcTemplate.query(
                         FIND_COVERAGE_BY_NEED_ID_SQL,
@@ -264,5 +308,29 @@ public class NeedDao {
 
     public int decrementAssignedVolunteers(final long idNeed) {
         return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
+    }
+
+    private DettaglioNeed includeRequiredResources(final DettaglioNeed need) {
+        final List<String> competencies = jdbcTemplate.query(
+                FIND_REQUIRED_COMPETENCIES_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("competenza"),
+                need.idNeed());
+        final List<String> means = jdbcTemplate.query(
+                FIND_REQUIRED_MEANS_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("mezzo"),
+                need.idNeed());
+        return new DettaglioNeed(
+                need.idNeed(),
+                need.nome(),
+                need.nomeEmergenza(),
+                need.categoriaEmergenza(),
+                need.indirizzoIntervento(),
+                need.descrizione(),
+                need.gravita(),
+                competencies,
+                means,
+                need.numeroVolontariRichiesti(),
+                need.numeroVolontariAssegnati(),
+                need.stato());
     }
 }
