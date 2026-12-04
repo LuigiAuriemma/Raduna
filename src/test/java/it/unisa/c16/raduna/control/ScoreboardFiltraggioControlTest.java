@@ -85,7 +85,8 @@ class ScoreboardFiltraggioControlTest {
                 .andExpect(view().name("scoreboard"))
                 .andExpect(model().attribute("mostraFiltro", true))
                 .andExpect(content().string(allOf(
-                        containsString("<label for=\"categoria\">Categoria</label>"),
+                        containsString(
+                                "<label class=\"etichetta\" for=\"categoria\">Categoria</label>"),
                         containsString("Alluvione"),
                         containsString("Terremoto"),
                         containsString("value=\"Conferma\">Conferma</button>"),
@@ -135,7 +136,7 @@ class ScoreboardFiltraggioControlTest {
                 .andExpect(content().string(allOf(
                         containsString("Ada"),
                         containsString("Categoria"),
-                        containsString("class=\"is-invalid\""),
+                        containsString("class=\"campo is-invalid\""),
                         containsString("aria-invalid=\"true\""),
                         containsString("role=\"alert\""),
                         containsString("Seleziona una categoria."))));
@@ -162,7 +163,7 @@ class ScoreboardFiltraggioControlTest {
                 .andExpect(model().attribute("filtroAttivo", false))
                 .andExpect(content().string(allOf(
                         containsString("Ada"),
-                        containsString("class=\"is-invalid\""),
+                        containsString("class=\"campo is-invalid\""),
                         containsString("aria-invalid=\"true\""),
                         containsString("La categoria selezionata non è valida."))));
     }

@@ -1,42 +1,63 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="|Incarico: ${incarico.nomeNeed}|">Dettaglio incarico</title>
-</head>
+<head th:replace="~{fragments/base :: head(${'Incarico: ' + incarico.nomeNeed})}"></head>
 <body>
-<main>
-    <article>
-        <h1 th:text="${incarico.nomeNeed}">Nome del Need</h1>
-
-        <section aria-labelledby="descrizione-title">
-            <h2 id="descrizione-title">Descrizione</h2>
-            <p th:text="${incarico.descrizione}">Descrizione dell'incarico</p>
-        </section>
-
-        <dl>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('')}"></nav>
+    <main class="pagina">
+        <div class="testata">
             <div>
-                <dt>Gravità</dt>
-                <dd th:text="${incarico.gravita}">Gravità del Need</dd>
+                <h1 class="break-words" th:text="${incarico.nomeNeed}">Nome del Need</h1>
+                <p class="sottotitolo">Dettagli dell'incarico a te assegnato.</p>
             </div>
-            <div>
-                <dt>Luogo dell'intervento</dt>
-                <dd th:text="${incarico.indirizzoIntervento}">Indirizzo dell'intervento</dd>
-            </div>
-        </dl>
+        </div>
 
-        <section aria-labelledby="mezzi-title">
-            <h2 id="mezzi-title">Attrezzatura e mezzi necessari</h2>
-            <p th:if="${#lists.isEmpty(incarico.mezziRichiesti)}">
-                Nessuna attrezzatura specifica richiesta.
-            </p>
-            <ul th:if="${!#lists.isEmpty(incarico.mezziRichiesti)}">
-                <li th:each="mezzo : ${incarico.mezziRichiesti}"
-                    th:text="${mezzo}">Mezzo richiesto</li>
-            </ul>
-        </section>
-    </article>
-</main>
+        <div class="grid gap-6 lg:grid-cols-3">
+            <div class="space-y-6 lg:col-span-2">
+                <section aria-labelledby="descrizione-title" class="scheda space-y-3">
+                    <h2 id="descrizione-title">Descrizione</h2>
+                    <p th:text="${incarico.descrizione}">Descrizione dell'incarico</p>
+                </section>
+
+                <section aria-labelledby="mezzi-title" class="scheda space-y-4">
+                    <h2 id="mezzi-title" class="flex items-center gap-2">
+                        <svg th:replace="~{fragments/icone :: simbolo('attrezzatura')}"></svg>
+                        <span>Attrezzatura e mezzi necessari</span>
+                    </h2>
+                    <p th:if="${#lists.isEmpty(incarico.mezziRichiesti)}" class="text-muted">
+                        Nessuna attrezzatura specifica richiesta.
+                    </p>
+                    <ul th:if="${!#lists.isEmpty(incarico.mezziRichiesti)}"
+                        class="flex flex-wrap gap-2">
+                        <li th:each="mezzo : ${incarico.mezziRichiesti}"
+                            class="pillola" th:text="${mezzo}">Mezzo richiesto</li>
+                    </ul>
+                </section>
+            </div>
+
+            <aside class="scheda space-y-5 self-start">
+                <div class="riquadro-icona h-36 p-5">
+                    <svg th:replace="~{fragments/icone :: categoria('')}"></svg>
+                </div>
+                <dl class="space-y-4">
+                    <div>
+                        <dt class="mb-2 font-semibold">Gravità</dt>
+                        <dd><span class="pillola" th:text="${incarico.gravita}">Gravità</span></dd>
+                    </div>
+                    <div>
+                        <dt class="mb-2 font-semibold">Luogo dell'intervento</dt>
+                        <dd class="dato">
+                            <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                            <span class="break-words" th:text="${incarico.indirizzoIntervento}">
+                                Indirizzo dell'intervento
+                            </span>
+                        </dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+    </main>
+</div>
 </body>
 </html>
