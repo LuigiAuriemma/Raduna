@@ -210,6 +210,13 @@
                 <span>Emergenze</span>
             </a>
         </li>
+        <li class="max-md:hidden">
+            <a class="voce-menu" th:href="@{/volontario/avvisi}"
+               th:attr="aria-current=${attiva == 'avvisi'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+                <span>News</span>
+            </a>
+        </li>
         <li>
             <a class="voce-menu" th:href="@{/volontario/partecipazioni}"
                th:attr="aria-current=${attiva == 'partecipazioni'} ? 'page'">

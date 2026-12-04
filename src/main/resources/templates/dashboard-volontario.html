@@ -34,6 +34,18 @@
                     <span class="mt-1 block text-muted">Le emergenze in corso e i loro Need.</span>
                 </span>
             </a>
+            <a th:href="@{/volontario/avvisi}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Leggi le News</span>
+                    <span class="mt-1 block text-muted">
+                        Gli avvisi degli enti sulle emergenze in corso.
+                    </span>
+                </span>
+            </a>
             <a th:href="@{/volontario/partecipazioni}"
                class="scheda flex items-center gap-4 hover:border-primary">
                 <span class="riquadro-icona size-14 p-3 text-primary">
