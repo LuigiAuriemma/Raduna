@@ -207,7 +207,7 @@ Con il servizio attivo, scaricare il modello:
 ollama pull gemma3:4b
 ```
 
-Il chatbot usa per impostazione predefinita `http://localhost:11434/api/generate`, il modello `gemma3:4b` e un timeout di 2500 ms. Le variabili `RADUNA_AI_URL`, `RADUNA_AI_MODEL` e `RADUNA_AI_TIMEOUT_MS` consentono di modificare questi valori; per sicurezza l'URL configurato deve restare su `localhost`, `127.0.0.1` o `::1`.
+Il chatbot usa per impostazione predefinita l'endpoint multi-turno `http://localhost:11434/api/chat`, il modello `gemma3:4b` e un timeout di 2500 ms. La cronologia inviata al modello comprende al massimo gli ultimi sei messaggi non di riserva, preceduti a ogni turno dal prompt di sistema lato server. Le variabili `RADUNA_AI_URL`, `RADUNA_AI_MODEL` e `RADUNA_AI_TIMEOUT_MS` consentono di modificare questi valori; per sicurezza l'URL configurato deve restare su `localhost`, `127.0.0.1` o `::1`.
 
 ### Invio email (SMTP)
 

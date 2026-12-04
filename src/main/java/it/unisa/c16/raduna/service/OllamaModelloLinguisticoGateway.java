@@ -1,17 +1,20 @@
 package it.unisa.c16.raduna.service;
 
+import it.unisa.c16.raduna.model.MessaggioChatbot;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.List;
 import java.util.Locale;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
 @Component
@@ -51,7 +54,15 @@ public class OllamaModelloLinguisticoGateway implements ModelloLinguisticoGatewa
 
     @Override
     public String generaRisposta(final String promptSistema, final String domanda) {
-        final String body = creaBody(promptSistema, domanda);
+        return generaRisposta(promptSistema, List.of(), domanda);
+    }
+
+    @Override
+    public String generaRisposta(
+            final String promptSistema,
+            final List<MessaggioChatbot> cronologia,
+            final String domanda) {
+        final String body = creaBody(promptSistema, cronologia, domanda);
         final HttpRequest request = HttpRequest.newBuilder(endpoint)
                 .timeout(timeout)
                 .header("Content-Type", "application/json")
@@ -75,11 +86,29 @@ public class OllamaModelloLinguisticoGateway implements ModelloLinguisticoGatewa
         return estraiRisposta(response.body());
     }
 
-    private String creaBody(final String promptSistema, final String domanda) {
+    private String creaBody(
+            final String promptSistema,
+            final List<MessaggioChatbot> cronologia,
+            final String domanda) {
         final ObjectNode json = objectMapper.createObjectNode();
         json.put("model", model);
-        json.put("prompt", domanda);
-        json.put("system", promptSistema);
+        final ArrayNode messages = json.putArray("messages");
+        aggiungiMessaggio(messages, "system", promptSistema);
+        for (MessaggioChatbot messaggio : cronologia) {
+            if (messaggio == null || messaggio.diRiserva() || messaggio.testo() == null) {
+                continue;
+            }
+            final String role = switch (
+                    messaggio.ruolo() == null ? "" : messaggio.ruolo()) {
+                case "utente" -> "user";
+                case "assistente" -> "assistant";
+                default -> null;
+            };
+            if (role != null && !messaggio.testo().isBlank()) {
+                aggiungiMessaggio(messages, role, messaggio.testo());
+            }
+        }
+        aggiungiMessaggio(messages, "user", domanda);
         json.put("stream", false);
         final ObjectNode options = json.putObject("options");
         options.put("num_predict", NUM_PREDICT);
@@ -92,10 +121,22 @@ public class OllamaModelloLinguisticoGateway implements ModelloLinguisticoGatewa
         }
     }
 
+    private static void aggiungiMessaggio(
+            final ArrayNode messages,
+            final String role,
+            final String content) {
+        final ObjectNode message = messages.addObject();
+        message.put("role", role);
+        message.put("content", content);
+    }
+
     private String estraiRisposta(final String body) {
         try {
             final JsonNode json = objectMapper.readTree(body);
-            final JsonNode answer = json == null ? null : json.get("response");
+            final JsonNode message = json == null ? null : json.get("message");
+            final JsonNode answer = message == null || !message.isObject()
+                    ? null
+                    : message.get("content");
             if (answer == null || !answer.isTextual()) {
                 throw new ModelloLinguisticoException(
                         "Il modello locale ha restituito una risposta non valida.");
