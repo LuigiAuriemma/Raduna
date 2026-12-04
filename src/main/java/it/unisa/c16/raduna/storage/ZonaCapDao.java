@@ -15,7 +15,6 @@ public class ZonaCapDao {
             FROM zona_cap
             WHERE cap = ?
             """;
-
     private final JdbcTemplate jdbcTemplate;
 
     public ZonaCapDao(final JdbcTemplate jdbcTemplate) {
