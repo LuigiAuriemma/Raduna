@@ -277,6 +277,14 @@
                 <span class="max-md:hidden">Nuova emergenza</span>
             </a>
         </li>
+        <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/avvisi/nuovo}"
+               th:attr="aria-current=${attiva == 'nuovo-avviso'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+                <span class="md:hidden">Avviso</span>
+                <span class="max-md:hidden">Nuovo avviso</span>
+            </a>
+        </li>
     </ul>
 </nav>
 

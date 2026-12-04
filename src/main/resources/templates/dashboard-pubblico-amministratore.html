@@ -24,6 +24,16 @@
                     <span class="mt-1 block">Richiedi volontari per un’emergenza attiva.</span>
                 </span>
             </a>
+            <a th:href="@{/pubblico-amministratore/avvisi/nuovo}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Pubblica un avviso</span>
+                    <span class="mt-1 block text-muted">Condividi informazioni su un’emergenza attiva.</span>
+                </span>
+            </a>
             <a th:href="@{/pubblico-amministratore/needs}"
                class="scheda flex items-center gap-4 hover:border-primary">
                 <span class="riquadro-icona size-14 p-3 text-primary">
