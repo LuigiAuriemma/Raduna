@@ -99,6 +99,17 @@ public class CandidaturaDAO {
               AND tipoVolontario = 'VOLONTARIO'
               AND stato = ?
             """;
+    private static final String REGISTER_CHECK_IN_SQL = """
+            UPDATE candidatura
+            SET stato = 'Presente sul luogo',
+                dataOraCheckIn = CURRENT_TIMESTAMP
+            WHERE idCandidatura = ?
+              AND emailVolontario = ?
+              AND tipoVolontario = 'VOLONTARIO'
+              AND LOWER(stato) = 'accettata'
+              AND dataOraCheckIn IS NULL
+              AND dataOraCheckOut IS NULL
+            """;
 
     private static final String REJECT_PENDING_BY_NEED_SQL = """
             UPDATE candidatura
@@ -238,6 +249,15 @@ public class CandidaturaDAO {
                 idCandidatura,
                 emailVolontario,
                 statoAttuale);
+    }
+
+    public int registraCheckIn(
+            final long idCandidatura,
+            final String emailVolontario) {
+        return jdbcTemplate.update(
+                REGISTER_CHECK_IN_SQL,
+                idCandidatura,
+                emailVolontario);
     }
 
     public int rejectPendingByNeed(final long idNeed) {

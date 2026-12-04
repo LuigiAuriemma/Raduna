@@ -10,4 +10,12 @@ public record DettaglioPartecipazione(
         LocalDateTime dataOraCheckOut,
         int puntiOttenuti,
         boolean annullabile) {
+
+    public boolean checkInDisponibile() {
+        return "ACCETTATA".equalsIgnoreCase(stato)
+                && dataOraCheckIn == null
+                && dataOraCheckOut == null
+                && ("aperto".equalsIgnoreCase(need.stato())
+                || "coperto".equalsIgnoreCase(need.stato()));
+    }
 }

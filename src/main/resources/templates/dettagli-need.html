@@ -79,6 +79,15 @@
                    th:text="${errore}"
                    class="messaggio messaggio-errore mt-4"
                    role="alert"></p>
+                <form th:if="${partecipazione.checkInDisponibile()}"
+                      th:action="@{/volontario/partecipazioni/{idCandidatura}/check-in(
+                        idCandidatura=${partecipazione.idCandidatura})}"
+                      method="post"
+                      class="mt-4">
+                    <button type="submit" class="btn btn-primario">
+                        Effettua check-in
+                    </button>
+                </form>
                 <form th:if="${partecipazione.annullabile}"
                       th:action="@{/volontario/partecipazioni/{idCandidatura}/annulla(
                         idCandidatura=${partecipazione.idCandidatura})}"
