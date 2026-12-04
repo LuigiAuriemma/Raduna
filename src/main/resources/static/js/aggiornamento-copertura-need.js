@@ -30,6 +30,12 @@
         if (richiesti) {
             richiesti.textContent = String(copertura.numeroVolontariRichiesti);
         }
+
+        const barraCopertura = elemento.querySelector("[data-copertura-barra]");
+        if (barraCopertura) {
+            barraCopertura.value = copertura.numeroVolontariAssegnati;
+            barraCopertura.max = copertura.numeroVolontariRichiesti;
+        }
     };
 
     const aggiornaCopertura = async () => {

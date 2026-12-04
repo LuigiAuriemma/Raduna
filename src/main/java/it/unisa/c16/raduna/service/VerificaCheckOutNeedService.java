@@ -29,8 +29,10 @@ public class VerificaCheckOutNeedService implements VerificaCheckOutNeed {
                 .filter(this::candidaturaAssegnata)
                 .filter(candidatura -> candidatura.dataOraCheckIn() != null)
                 .toList();
-        final List<String> volontariSenzaCheckout = partecipanti.stream()
+        final List<Candidatura> candidatureSenzaCheckout = partecipanti.stream()
                 .filter(candidatura -> candidatura.dataOraCheckOut() == null)
+                .toList();
+        final List<String> volontariSenzaCheckout = candidatureSenzaCheckout.stream()
                 .map(candidatura -> candidatura.emailVolontario() == null
                         ? "Candidatura " + candidatura.idCandidatura()
                         : candidatura.emailVolontario())
@@ -39,7 +41,8 @@ public class VerificaCheckOutNeedService implements VerificaCheckOutNeed {
         return new EsitoVerificaCheckOutNeed(
                 candidature,
                 volontariSenzaCheckout,
-                volontariSenzaCheckout.isEmpty());
+                volontariSenzaCheckout.isEmpty(),
+                candidatureSenzaCheckout);
     }
 
     private boolean candidaturaAssegnata(final Candidatura candidatura) {

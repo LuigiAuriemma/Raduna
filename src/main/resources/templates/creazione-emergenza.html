@@ -184,6 +184,7 @@
 </header>
 
 <main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
     <h1>Nuova emergenza</h1>
     <p class="sottotitolo">Descrivi l’emergenza per attivare i volontari.</p>
     <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>

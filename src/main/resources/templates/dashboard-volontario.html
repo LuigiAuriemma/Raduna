@@ -7,10 +7,14 @@
 </head>
 <body>
 <main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
     <h1>Dashboard volontario</h1>
     <p>Accesso effettuato correttamente.</p>
     <p>
         <a th:href="@{/volontario/emergenze-attive}">Visualizza emergenze attive</a>
+    </p>
+    <p>
+        <a th:href="@{/volontario/partecipazioni}">Visualizza partecipazioni</a>
     </p>
     <p>
         <a th:href="@{/volontario/chatbot}">Consulta Raduna AI Advisor</a>

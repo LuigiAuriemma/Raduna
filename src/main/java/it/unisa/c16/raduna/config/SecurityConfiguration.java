@@ -1,10 +1,12 @@
 package it.unisa.c16.raduna.config;
 
+import it.unisa.c16.raduna.control.LogoutControl;
 import it.unisa.c16.raduna.service.LoginInputException;
 import it.unisa.c16.raduna.service.LoginInputValidator;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.config.Customizer;
@@ -17,11 +19,18 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@Import(LogoutControl.class)
 @EnableWebSecurity
 public class SecurityConfiguration {
 
     private static final String PUBLIC_ADMIN_ROLE = "ROLE_PUBBLICO_AMMINISTRATORE";
     private static final String VOLUNTEER_ROLE = "ROLE_VOLONTARIO";
+
+    private final LogoutControl logoutControl;
+
+    public SecurityConfiguration(LogoutControl logoutControl) {
+        this.logoutControl = logoutControl;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -89,7 +98,14 @@ public class SecurityConfiguration {
                             response.sendRedirect(
                                     request.getContextPath() + "/login?errore=" + errore);
                         })
-                        .permitAll());
+                        .permitAll())
+                        .logout(logout -> logout
+                                .logoutUrl("/logout")
+                                .invalidateHttpSession(true)
+                                .clearAuthentication(true)
+                                .deleteCookies("JSESSIONID")
+                                .logoutSuccessHandler(logoutControl)
+                                .permitAll());
         return http.build();
     }
 

@@ -7,6 +7,7 @@
 </head>
 <body>
 <main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
     <h1>Need del proprio ente</h1>
     <p>
         <a th:href="@{/pubblico-amministratore/dashboard}">
@@ -19,6 +20,26 @@
         <li th:each="volontario : ${volontariSenzaCheckout}"
             th:text="${volontario}"></li>
     </ul>
+    <section th:if="${!#lists.isEmpty(candidatureSenzaCheckout)}"
+             aria-label="Registrazione check-out da parte dell'amministratore">
+        <h2>Registra il check-out mancante</h2>
+        <ul>
+            <li th:each="candidatura : ${candidatureSenzaCheckout}">
+                <span th:if="${candidatura.emailVolontario != null}"
+                      th:text="${candidatura.emailVolontario}"></span>
+                <span th:unless="${candidatura.emailVolontario != null}"
+                      th:text="|Candidatura ${candidatura.idCandidatura}|"></span>
+                <form th:action="@{/pubblico-amministratore/needs/{idNeed}/candidature/{idCandidatura}/check-out-amministratore(idNeed=${idNeedCheckOut}, idCandidatura=${candidatura.idCandidatura})}"
+                      method="post"
+                      onsubmit="return confirm('Confermi la registrazione del check-out?');">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+                    <button type="submit">Registra check-out</button>
+                </form>
+            </li>
+        </ul>
+    </section>
     <p>
         <a th:href="@{/pubblico-amministratore/needs/nuovo}">
             Pubblica un nuovo Need

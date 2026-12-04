@@ -64,6 +64,10 @@ public class VisualizzazioneNeedEnteControl {
             redirectAttributes.addFlashAttribute(
                     "volontariSenzaCheckout",
                     exception.getVolontariSenzaCheckout());
+            redirectAttributes.addFlashAttribute(
+                    "candidatureSenzaCheckout",
+                    exception.getCandidatureSenzaCheckout());
+            redirectAttributes.addFlashAttribute("idNeedCheckOut", idNeed);
         } catch (DataAccessException | TransactionException
                  | IllegalStateException | IllegalArgumentException exception) {
             LOGGER.error("Errore durante la chiusura del Need {}.", idNeed, exception);
