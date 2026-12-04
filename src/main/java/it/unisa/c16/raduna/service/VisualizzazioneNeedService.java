@@ -1,6 +1,7 @@
 package it.unisa.c16.raduna.service;
 
 import it.unisa.c16.raduna.model.Coordinate;
+import it.unisa.c16.raduna.model.DettaglioNeed;
 import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedInLista;
 import it.unisa.c16.raduna.storage.CategoriaDao;
@@ -82,6 +83,11 @@ public class VisualizzazioneNeedService {
                 .map(need -> creaNeedInLista(need, coordinateVolontario))
                 .sorted(NEED_ORDER)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<DettaglioNeed> visualizzaDettagliNeed(final long idNeed) {
+        return needDao.findDetailsById(idNeed);
     }
 
     @Transactional(readOnly = true)

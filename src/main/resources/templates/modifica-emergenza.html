@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Modifica emergenza')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuAmministratore('emergenze')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Modifica emergenza</h1>
+                <p class="sottotitolo">Aggiorna i dati dell’emergenza attiva.</p>
+            </div>
+        </div>
+
+        <p th:if="${errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"></p>
+
+        <section th:if="${emergenza != null}" class="scheda max-w-2xl">
+            <form th:action="@{/pubblico-amministratore/emergenze/{idEmergenza}/modifica(idEmergenza=${emergenza.idEmergenza})}"
+                  th:object="${form}"
+                  method="post"
+                  class="space-y-5">
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <div>
+                    <label class="etichetta" for="nome">Nome</label>
+                    <input class="campo" id="nome" type="text"
+                           th:field="*{nome}" maxlength="45" required
+                           th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
+                           th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+                </div>
+
+                <div>
+                    <label class="etichetta" for="areaGeografica">Area geografica</label>
+                    <textarea class="campo" id="areaGeografica"
+                              th:field="*{areaGeografica}" required
+                              th:classappend="${campoErrore == 'areaGeografica'} ? 'is-invalid'"
+                              th:attr="aria-invalid=${campoErrore == 'areaGeografica'} ? 'true'"></textarea>
+                </div>
+
+                <div>
+                    <label class="etichetta" for="dataInizio">Data di inizio</label>
+                    <input class="campo" id="dataInizio" type="date"
+                           th:field="*{dataInizio}" required
+                           th:classappend="${campoErrore == 'dataInizio'} ? 'is-invalid'"
+                           th:attr="aria-invalid=${campoErrore == 'dataInizio'} ? 'true'">
+                </div>
+
+                <div>
+                    <span class="etichetta">Categoria</span>
+                    <p class="pillola" th:text="${emergenza.nomeCategoria}">Categoria</p>
+                    <span class="aiuto">La categoria non è modificabile.</span>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button class="btn btn-primario" type="submit">
+                        Salva modifiche
+                    </button>
+                    <a class="btn btn-secondario"
+                       th:href="@{/pubblico-amministratore/emergenze}">
+                        Annulla
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

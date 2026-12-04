@@ -2,6 +2,7 @@ package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.model.CoperturaNeed;
 import it.unisa.c16.raduna.model.Coordinate;
+import it.unisa.c16.raduna.model.DettaglioNeed;
 import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedDaPubblicare;
 import it.unisa.c16.raduna.model.NeedPubblicato;
@@ -61,6 +62,12 @@ public class NeedDao {
               AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
             ORDER BY n.idNeed ASC
             """;
+    private static final String COUNT_NON_CLOSED_BY_EMERGENCY_SQL = """
+            SELECT COUNT(*)
+            FROM need
+            WHERE idEmergenza = ?
+              AND stato <> 'chiuso'
+            """;
     private static final String FIND_COVERAGE_BY_NEED_ID_SQL = """
             SELECT idNeed, numeroVolontariAssegnati, numeroVolontariRichiesti, stato
             FROM need
@@ -84,6 +91,27 @@ public class NeedDao {
             JOIN zona_cap z ON z.cap = n.cap
             WHERE n.stato = 'aperto'
             """;
+    private static final String FIND_DETAILS_BY_ID_SQL = """
+            SELECT n.idNeed, n.nome, e.nome AS nomeEmergenza,
+                   e.nomeCategoria AS categoriaEmergenza, n.indirizzoIntervento,
+                   n.descrizione, n.gravita, n.numeroVolontariRichiesti,
+                   n.numeroVolontariAssegnati, n.stato
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE n.idNeed = ?
+            """;
+    private static final String FIND_REQUIRED_COMPETENCIES_SQL = """
+            SELECT competenza
+            FROM need_competenza_richiesta
+            WHERE idNeed = ?
+            ORDER BY competenza ASC
+            """;
+    private static final String FIND_REQUIRED_MEANS_SQL = """
+            SELECT mezzo
+            FROM need_mezzo_richiesto
+            WHERE idNeed = ?
+            ORDER BY mezzo ASC
+            """;
     private static final String INCREMENT_ASSIGNED_VOLUNTEERS_SQL = """
             UPDATE need
             SET stato = CASE
@@ -98,16 +126,11 @@ public class NeedDao {
             """;
     private static final String DECREMENT_ASSIGNED_VOLUNTEERS_SQL = """
             UPDATE need
-            SET stato = CASE
-                    WHEN stato = 'chiuso' THEN 'chiuso'
-                    WHEN numeroVolontariAssegnati - 1 < numeroVolontariRichiesti
-                    THEN 'aperto'
-                    ELSE stato
-                END,
+            SET stato = 'aperto',
                 numeroVolontariAssegnati = numeroVolontariAssegnati - 1
             WHERE idNeed = ?
               AND numeroVolontariAssegnati > 0
-              AND stato IN ('aperto', 'coperto', 'chiuso')
+              AND stato IN ('aperto', 'coperto')
             """;
 
     private final JdbcTemplate jdbcTemplate;
@@ -191,6 +214,14 @@ public class NeedDao {
         return jdbcTemplate.update(CLOSE_NEED_SQL, idNeed, emailAmministratore);
     }
 
+    public int countNonClosedByEmergencyId(final long idEmergenza) {
+        final Integer count = jdbcTemplate.queryForObject(
+                COUNT_NON_CLOSED_BY_EMERGENCY_SQL,
+                Integer.class,
+                idEmergenza);
+        return count == null ? 0 : count;
+    }
+
     public List<NeedPubblicato> findPublishedByAdminEmail(final String emailAmministratore) {
         return jdbcTemplate.query(
                 FIND_PUBLISHED_BY_ADMIN_EMAIL_SQL,
@@ -218,6 +249,28 @@ public class NeedDao {
                         new Coordinate(
                                 resultSet.getDouble("latitudine"),
                                 resultSet.getDouble("longitudine"))));
+    }
+
+    public Optional<DettaglioNeed> findDetailsById(final long idNeed) {
+        return jdbcTemplate.query(
+                        FIND_DETAILS_BY_ID_SQL,
+                        (resultSet, rowNumber) -> new DettaglioNeed(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getString("nome"),
+                                resultSet.getString("nomeEmergenza"),
+                                resultSet.getString("categoriaEmergenza"),
+                                resultSet.getString("indirizzoIntervento"),
+                                resultSet.getString("descrizione"),
+                                resultSet.getString("gravita"),
+                                List.of(),
+                                List.of(),
+                                resultSet.getInt("numeroVolontariRichiesti"),
+                                resultSet.getInt("numeroVolontariAssegnati"),
+                                resultSet.getString("stato")),
+                        idNeed)
+                .stream()
+                .findFirst()
+                .map(this::includeRequiredResources);
     }
 
     public Optional<CoperturaNeed> findCoverageByNeedId(final long idNeed) {
@@ -250,5 +303,29 @@ public class NeedDao {
 
     public int decrementAssignedVolunteers(final long idNeed) {
         return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
+    }
+
+    private DettaglioNeed includeRequiredResources(final DettaglioNeed need) {
+        final List<String> competencies = jdbcTemplate.query(
+                FIND_REQUIRED_COMPETENCIES_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("competenza"),
+                need.idNeed());
+        final List<String> means = jdbcTemplate.query(
+                FIND_REQUIRED_MEANS_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("mezzo"),
+                need.idNeed());
+        return new DettaglioNeed(
+                need.idNeed(),
+                need.nome(),
+                need.nomeEmergenza(),
+                need.categoriaEmergenza(),
+                need.indirizzoIntervento(),
+                need.descrizione(),
+                need.gravita(),
+                competencies,
+                means,
+                need.numeroVolontariRichiesti(),
+                need.numeroVolontariAssegnati(),
+                need.stato());
     }
 }
