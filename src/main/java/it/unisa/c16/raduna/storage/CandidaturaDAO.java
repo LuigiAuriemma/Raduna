@@ -137,6 +137,27 @@ public class CandidaturaDAO {
               AND stato = 'In attesa di valutazione'
             """;
 
+    private static final String EXISTS_BY_VOLUNTEER_AND_NEED_SQL = """
+            SELECT EXISTS (
+                SELECT 1
+                FROM candidatura
+                WHERE emailVolontario = ?
+                  AND idNeed = ?
+            )
+            """;
+
+    private static final String INSERT_CANDIDATURA_IF_NEED_CANDIDABILE_SQL = """
+            INSERT INTO candidatura
+                (stato, dataOraCheckIn, dataOraCheckOut, puntiOttenuti,
+                 emailVolontario, tipoVolontario, idNeed)
+            SELECT 'In attesa di valutazione', NULL, NULL, 0,
+                   ?, 'VOLONTARIO', n.idNeed
+            FROM need n
+            WHERE n.idNeed = ?
+              AND LOWER(n.stato) = 'aperto'
+              AND n.numeroVolontariAssegnati < n.numeroVolontariRichiesti
+            """;
+
     private final JdbcTemplate jdbcTemplate;
 
     public CandidaturaDAO(final JdbcTemplate jdbcTemplate) {
@@ -277,6 +298,26 @@ public class CandidaturaDAO {
                 REGISTER_CHECK_IN_SQL,
                 idCandidatura,
                 emailVolontario);
+    }
+
+    public boolean esisteCandidaturaPerVolontarioENeed(
+            final String emailVolontario,
+            final long idNeed) {
+        final Integer esistente = jdbcTemplate.queryForObject(
+                EXISTS_BY_VOLUNTEER_AND_NEED_SQL,
+                Integer.class,
+                emailVolontario,
+                idNeed);
+        return Integer.valueOf(1).equals(esistente);
+    }
+
+    public int registraCandidaturaSeNeedCandidabile(
+            final String emailVolontario,
+            final long idNeed) {
+        return jdbcTemplate.update(
+                INSERT_CANDIDATURA_IF_NEED_CANDIDABILE_SQL,
+                emailVolontario,
+                idNeed);
     }
 
     public int rejectPendingByNeed(final long idNeed) {

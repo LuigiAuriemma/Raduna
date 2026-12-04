@@ -10,11 +10,23 @@
         <p class="mb-5">
             <a th:if="${partecipazione == null}"
                th:href="@{/volontario/needs}"
-               class="collegamento">Torna ai Need</a>
+               class="collegamento">Torna alla lista</a>
             <a th:if="${partecipazione != null}"
                th:href="@{/volontario/partecipazioni}"
                class="collegamento">Torna alle partecipazioni</a>
         </p>
+        <p th:if="${partecipazione == null and messaggio != null}"
+           th:text="${messaggio}"
+           class="messaggio messaggio-ok mb-5"
+           role="status"></p>
+        <p th:if="${partecipazione == null and avviso != null}"
+           th:text="${avviso}"
+           class="messaggio messaggio-avviso mb-5"
+           role="status"></p>
+        <p th:if="${partecipazione == null and errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-5"
+           role="alert"></p>
         <p id="errore-aggiornamento-copertura"
            data-errore-aggiornamento-copertura
            class="messaggio messaggio-errore mb-5"
@@ -140,10 +152,100 @@
                           th:max="${need.numeroVolontariRichiesti}"
                           data-copertura-barra
                           class="barra mt-2" aria-label="Copertura del Need"></progress>
+                <a th:if="${partecipazione == null
+                        and #strings.equalsIgnoreCase(need.stato, 'aperto')}"
+                   th:href="@{/volontario/needs/{idNeed}/candidatura(
+                       idNeed=${need.idNeed})}"
+                   class="btn btn-accento mt-4">Candidati</a>
+                <p th:if="${partecipazione == null
+                        and !#strings.equalsIgnoreCase(need.stato, 'aperto')
+                        and avviso != 'Questo Need non accetta nuove candidature.'}"
+                   class="messaggio messaggio-avviso mt-4"
+                   role="status">
+                    Questo Need non accetta nuove candidature.
+                </p>
             </section>
         </article>
+        <dialog th:if="${partecipazione == null
+                    and mostraConfermaCandidatura == true}"
+                id="conferma-candidatura-dialog"
+                open
+                aria-labelledby="titolo-conferma-candidatura"
+                class="fixed inset-0 z-50 m-auto max-h-[calc(100dvh-2rem)]
+                       w-[calc(100vw-2rem)] max-w-xl overflow-y-auto rounded-2xl
+                       border border-line bg-surface p-5 shadow-xl
+                       backdrop:bg-ink/60 sm:p-6">
+            <h2 id="titolo-conferma-candidatura">
+                Conferma la candidatura
+            </h2>
+            <p class="mt-2 text-muted">
+                Riepilogo del Need per cui vuoi candidarti:
+            </p>
+            <dl class="mt-5 space-y-3">
+                <div>
+                    <dt class="font-semibold">Need</dt>
+                    <dd th:text="${need.nome}" class="mt-1 wrap-break-word"></dd>
+                </div>
+                <div>
+                    <dt class="font-semibold">Emergenza</dt>
+                    <dd th:text="${need.nomeEmergenza}" class="mt-1 wrap-break-word"></dd>
+                </div>
+                <div>
+                    <dt class="font-semibold">Indirizzo</dt>
+                    <dd th:text="${need.indirizzoIntervento}"
+                        class="mt-1 wrap-break-word"></dd>
+                </div>
+                <div>
+                    <dt class="font-semibold">Gravità</dt>
+                    <dd th:text="${need.gravita}" class="mt-1"></dd>
+                </div>
+                <div>
+                    <dt class="font-semibold">Competenze richieste</dt>
+                    <dd>
+                        <ul th:if="${!#lists.isEmpty(need.competenzeRichieste)}"
+                            class="mt-1 flex flex-wrap gap-2">
+                            <li th:each="competenza : ${need.competenzeRichieste}"
+                                th:text="${competenza}" class="pillola"></li>
+                        </ul>
+                        <p th:if="${#lists.isEmpty(need.competenzeRichieste)}"
+                           class="mt-1 text-muted">Nessuna competenza specificata.</p>
+                    </dd>
+                </div>
+                <div>
+                    <dt class="font-semibold">Mezzi e attrezzature necessari</dt>
+                    <dd>
+                        <ul th:if="${!#lists.isEmpty(need.mezziRichiesti)}"
+                            class="mt-1 flex flex-wrap gap-2">
+                            <li th:each="mezzo : ${need.mezziRichiesti}"
+                                th:text="${mezzo}" class="pillola"></li>
+                        </ul>
+                        <p th:if="${#lists.isEmpty(need.mezziRichiesti)}"
+                           class="mt-1 text-muted">
+                            Nessun mezzo o attrezzatura specificato.
+                        </p>
+                    </dd>
+                </div>
+            </dl>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
+                <a th:href="@{/volontario/needs/{idNeed}(idNeed=${need.idNeed})}"
+                   id="annulla-conferma-candidatura"
+                   class="btn btn-secondario w-full sm:w-auto">Annulla</a>
+                <form th:action="@{/volontario/needs/{idNeed}/candidatura(
+                          idNeed=${need.idNeed})}"
+                      method="post">
+                    <button id="pulsante-conferma-candidatura"
+                            type="submit"
+                            class="btn btn-primario w-full sm:w-auto">
+                        Conferma candidatura
+                    </button>
+                </form>
+            </div>
+        </dialog>
     </main>
 </div>
 <script th:src="@{/js/aggiornamento-copertura-need.js}" defer></script>
+<script th:if="${partecipazione == null
+            and mostraConfermaCandidatura == true}"
+        th:src="@{/js/candidatura-need.js}" defer></script>
 </body>
 </html>
