@@ -85,6 +85,18 @@
             </td>
             <td data-stato-need th:text="${need.stato}"></td>
             <td>
+                <form data-sollecito-azione
+                      th:hidden="${need.stato != 'aperto' or need.numeroVolontariAssegnati >= need.numeroVolontariRichiesti}"
+                      th:action="@{/pubblico-amministratore/needs/{idNeed}/sollecito(idNeed=${need.idNeed})}"
+                      method="post">
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
+                    <button type="submit"
+                            th:disabled="${need.stato != 'aperto' or need.numeroVolontariAssegnati >= need.numeroVolontariRichiesti}">
+                        Invia sollecito
+                    </button>
+                </form>
                 <form th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
                       th:action="@{/pubblico-amministratore/needs/{idNeed}/chiudi(idNeed=${need.idNeed})}"
                       method="post"
