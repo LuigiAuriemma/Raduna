@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Raduna AI Advisor')}"></head>
+<body>
+<link rel="stylesheet" th:href="@{/css/chatbot.css}">
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('chatbot')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Raduna AI Advisor</h1>
+                <p class="sottotitolo">Indicazioni informative per prepararti prima di raggiungere un Need.</p>
+            </div>
+        </div>
+
+        <section class="mb-6 space-y-3" aria-label="Avvisi importanti">
+            <p class="messaggio messaggio-avviso" role="status" aria-live="polite">
+                Stai interagendo con un sistema di intelligenza artificiale (Raduna AI Advisor).
+                L'IA può commettere errori: verifica sempre le indicazioni.
+            </p>
+            <p class="messaggio messaggio-avviso" role="status" aria-live="polite">
+                Per le emergenze chiama il 112. Le indicazioni fornite hanno scopo informativo e
+                non sostituiscono quelle delle autorità competenti e del coordinamento sul posto.
+            </p>
+            <p class="messaggio messaggio-avviso" role="status" aria-live="polite">
+                Non inserire dati personali o sensibili nei messaggi.
+            </p>
+        </section>
+
+        <p data-errore-generale
+           th:text="${errore != null and campoErrore == null} ? ${errore} : ''"
+           th:hidden="${errore == null or campoErrore != null}"
+           class="messaggio messaggio-errore mb-6" role="alert" aria-live="assertive"></p>
+        <p th:if="${erroreNeed != null}" th:text="${erroreNeed}"
+           class="messaggio messaggio-errore mb-6" role="alert" aria-live="assertive"></p>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:items-start">
+            <section class="scheda space-y-4 lg:col-span-3" aria-labelledby="titolo-conversazione">
+                <h2 id="titolo-conversazione">Conversazione della sessione</h2>
+                <div class="chatbot-cronologia"
+                     data-chatbot-cronologia
+                     role="log"
+                     aria-live="polite"
+                     aria-relevant="additions"
+                     aria-busy="false">
+                    <p class="chatbot-vuoto"
+                       data-chatbot-vuoto
+                       th:hidden="${!#lists.isEmpty(cronologia)}">
+                        Nessun messaggio in questa sessione. Invia una domanda per iniziare la conversazione.
+                    </p>
+                    <article th:each="messaggio : ${cronologia}"
+                             class="chatbot-messaggio"
+                             th:classappend="${messaggio.ruolo == 'utente'}
+                                 ? 'chatbot-messaggio-utente'
+                                 : (${messaggio.diRiserva} ? 'chatbot-messaggio-riserva' : 'chatbot-messaggio-assistente')">
+                        <header class="chatbot-intestazione">
+                            <span class="chatbot-ruolo"
+                                  th:text="${messaggio.ruolo == 'utente'} ? 'Tu' : (${messaggio.diRiserva} ? 'Messaggio di riserva' : 'Raduna AI Advisor')"></span>
+                            <span th:if="${messaggio.nomeNeed != null}"
+                                  class="chatbot-contesto-need"
+                                  th:text="|Need: ${messaggio.nomeNeed}|"></span>
+                        </header>
+                        <p class="chatbot-testo" th:text="${messaggio.testo}"></p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="scheda space-y-5 lg:col-span-2" aria-labelledby="titolo-form">
+                <h2 id="titolo-form">Fai una domanda</h2>
+                <form th:action="@{/volontario/chatbot}" th:object="${form}"
+                      method="post" class="space-y-5"
+                      data-chatbot-form
+                      th:attr="data-async-url=@{/volontario/chatbot/messaggi},
+                               data-csrf-header=${_csrf != null ? _csrf.headerName : ''},
+                               data-csrf-token=${_csrf != null ? _csrf.token : ''}">
+                    <div>
+                        <label class="etichetta" for="idNeed">Need (facoltativo)</label>
+                        <select class="campo" id="idNeed" th:field="*{idNeed}"
+                                th:classappend="${campoErrore == 'idNeed'} ? 'is-invalid'"
+                                th:attr="aria-invalid=${campoErrore == 'idNeed'} ? 'true' : 'false',
+                                         aria-describedby=${campoErrore == 'idNeed'} ? 'erroreNeed'">
+                            <option value="">Nessun Need specifico</option>
+                            <option th:each="need : ${needs}"
+                                    th:value="${need.idNeed}"
+                                    th:text="${need.nome}"></option>
+                        </select>
+                        <p class="aiuto">Seleziona un Need disponibile per includerne i dati nel contesto.</p>
+                        <p th:if="${!needsDisponibili}" class="aiuto" role="status" aria-live="polite">
+                            Non è stato possibile caricare l'elenco dei Need disponibili.
+                        </p>
+                        <p data-needs-vuoti
+                           th:hidden="${!(needsDisponibili and #lists.isEmpty(needs))}"
+                           class="aiuto" role="status" aria-live="polite">
+                            Non ci sono Need disponibili da selezionare.
+                        </p>
+                        <p id="erroreNeed" data-errore-need
+                           th:text="${campoErrore == 'idNeed'} ? ${errore} : ''"
+                           th:hidden="${campoErrore != 'idNeed'}"
+                           class="messaggio messaggio-errore mt-3"
+                           role="alert" aria-live="assertive"></p>
+                    </div>
+                    <div>
+                        <label class="etichetta" for="domanda">La tua domanda</label>
+                        <textarea class="campo min-h-32" id="domanda" th:field="*{domanda}"
+                                  rows="5" maxlength="1000" required
+                                  th:classappend="${campoErrore == 'domanda'} ? 'is-invalid'"
+                                  th:attr="aria-invalid=${campoErrore == 'domanda'} ? 'true' : 'false',
+                                           aria-describedby=${campoErrore == 'domanda'} ? 'erroreDomanda'"></textarea>
+                        <p class="aiuto">Massimo 1000 caratteri. Non inserire dati personali o sensibili.</p>
+                        <p id="erroreDomanda" data-errore-domanda
+                           th:text="${campoErrore == 'domanda'} ? ${errore} : ''"
+                           th:hidden="${campoErrore != 'domanda'}"
+                           class="messaggio messaggio-errore mt-3"
+                           role="alert" aria-live="assertive"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primario" data-chatbot-submit>
+                        Invia domanda
+                    </button>
+                </form>
+            </section>
+        </div>
+    </main>
+</div>
+<script th:src="@{/js/chatbot.js}" defer></script>
+</body>
+</html>

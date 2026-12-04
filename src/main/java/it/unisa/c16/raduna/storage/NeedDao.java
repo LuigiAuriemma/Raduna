@@ -3,8 +3,10 @@ package it.unisa.c16.raduna.storage;
 import it.unisa.c16.raduna.model.CoperturaNeed;
 import it.unisa.c16.raduna.model.Coordinate;
 import it.unisa.c16.raduna.model.DettaglioNeed;
+import it.unisa.c16.raduna.model.NeedChatbot;
 import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedDaPubblicare;
+import it.unisa.c16.raduna.model.NeedOpzioneChatbot;
 import it.unisa.c16.raduna.model.NeedPubblicato;
 import java.sql.Statement;
 import java.util.List;
@@ -96,6 +98,36 @@ public class NeedDao {
             JOIN emergenza e ON e.idEmergenza = n.idEmergenza
             JOIN zona_cap z ON z.cap = n.cap
             WHERE n.stato = 'aperto'
+            """;
+    private static final String FIND_NEEDS_FOR_CHATBOT_SQL = """
+            SELECT n.idNeed, n.nome
+            FROM need n
+            WHERE n.stato = 'aperto'
+               OR (n.stato = 'coperto' AND EXISTS (
+                    SELECT 1
+                    FROM candidatura c
+                    WHERE c.idNeed = n.idNeed
+                      AND c.emailVolontario = ?
+                      AND c.tipoVolontario = 'VOLONTARIO'
+                      AND LOWER(c.stato) = 'accettata'
+               ))
+            ORDER BY n.nome ASC, n.idNeed ASC
+            """;
+    private static final String FIND_NEED_FOR_CHATBOT_SQL = """
+            SELECT n.idNeed, n.nome, n.descrizione, n.indirizzoIntervento,
+                   n.cap, n.gravita, e.nomeCategoria AS categoria
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE n.idNeed = ?
+              AND (n.stato = 'aperto'
+                   OR (n.stato = 'coperto' AND EXISTS (
+                        SELECT 1
+                        FROM candidatura c
+                        WHERE c.idNeed = n.idNeed
+                          AND c.emailVolontario = ?
+                          AND c.tipoVolontario = 'VOLONTARIO'
+                          AND LOWER(c.stato) = 'accettata'
+                   )))
             """;
     private static final String FIND_DETAILS_BY_ID_SQL = """
             SELECT n.idNeed, n.nome, e.nome AS nomeEmergenza,
@@ -320,15 +352,50 @@ public class NeedDao {
         return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
     }
 
+    public List<NeedOpzioneChatbot> findNeedsForChatbot(
+            final String emailVolontario) {
+        return jdbcTemplate.query(
+                FIND_NEEDS_FOR_CHATBOT_SQL,
+                (resultSet, rowNumber) -> new NeedOpzioneChatbot(
+                        resultSet.getLong("idNeed"),
+                        resultSet.getString("nome")),
+                emailVolontario);
+    }
+
+    public Optional<NeedChatbot> findNeedForChatbot(
+            final long idNeed,
+            final String emailVolontario) {
+        final Optional<NeedChatbot> need = jdbcTemplate.query(
+                        FIND_NEED_FOR_CHATBOT_SQL,
+                        (resultSet, rowNumber) -> new NeedChatbot(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getString("nome"),
+                                resultSet.getString("descrizione"),
+                                resultSet.getString("indirizzoIntervento"),
+                                resultSet.getString("cap"),
+                                resultSet.getString("gravita"),
+                                resultSet.getString("categoria"),
+                                List.of(),
+                                List.of()),
+                        idNeed,
+                        emailVolontario)
+                .stream()
+                .findFirst();
+        return need.map(value -> new NeedChatbot(
+                value.idNeed(),
+                value.nome(),
+                value.descrizione(),
+                value.indirizzoIntervento(),
+                value.cap(),
+                value.gravita(),
+                value.categoria(),
+                findRequiredCompetencies(idNeed),
+                findRequiredMeans(idNeed)));
+    }
+
     private DettaglioNeed includeRequiredResources(final DettaglioNeed need) {
-        final List<String> competencies = jdbcTemplate.query(
-                FIND_REQUIRED_COMPETENCIES_SQL,
-                (resultSet, rowNumber) -> resultSet.getString("competenza"),
-                need.idNeed());
-        final List<String> means = jdbcTemplate.query(
-                FIND_REQUIRED_MEANS_SQL,
-                (resultSet, rowNumber) -> resultSet.getString("mezzo"),
-                need.idNeed());
+        final List<String> competencies = findRequiredCompetencies(need.idNeed());
+        final List<String> means = findRequiredMeans(need.idNeed());
         return new DettaglioNeed(
                 need.idNeed(),
                 need.nome(),
@@ -342,5 +409,19 @@ public class NeedDao {
                 need.numeroVolontariRichiesti(),
                 need.numeroVolontariAssegnati(),
                 need.stato());
+    }
+
+    private List<String> findRequiredCompetencies(final long idNeed) {
+        return jdbcTemplate.query(
+                FIND_REQUIRED_COMPETENCIES_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("competenza"),
+                idNeed);
+    }
+
+    private List<String> findRequiredMeans(final long idNeed) {
+        return jdbcTemplate.query(
+                FIND_REQUIRED_MEANS_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("mezzo"),
+                idNeed);
     }
 }
