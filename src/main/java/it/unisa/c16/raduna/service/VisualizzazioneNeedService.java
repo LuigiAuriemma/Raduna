@@ -13,7 +13,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,8 +20,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class VisualizzazioneNeedService {
 
-    private static final Pattern CAP_PATTERN =
-            Pattern.compile(",\\s*([0-9]{5})\\s+\\p{L}");
     private static final Pattern DISTANZA_PATTERN =
             Pattern.compile("^-?\\d+([.,]\\d+)?$");
     private static final String ERRORE_NESSUN_CRITERIO =
@@ -74,7 +71,7 @@ public class VisualizzazioneNeedService {
     public List<NeedInLista> visualizzaNeedAperti(final String emailVolontario) {
         final Optional<Coordinate> coordinateVolontario =
                 utenteDao.findReferencePositionByVolunteerEmail(emailVolontario)
-                        .flatMap(VisualizzazioneNeedService::estraiCap)
+                        .flatMap(EstrazioneCap::estrai)
                         .flatMap(zonaCapDao::findCoordinatesByCap);
         final List<NeedConCoordinate> needAperti =
                 needDao.findOpenNeedsWithCoordinates();
@@ -169,16 +166,6 @@ public class VisualizzazioneNeedService {
                 need.numeroVolontariAssegnati(),
                 need.numeroVolontariRichiesti(),
                 distanzaKm);
-    }
-
-    private static Optional<String> estraiCap(final String posizioneRiferimento) {
-        if (posizioneRiferimento == null || posizioneRiferimento.isBlank()) {
-            return Optional.empty();
-        }
-        final Matcher matcher = CAP_PATTERN.matcher(posizioneRiferimento);
-        return matcher.find()
-                ? Optional.of(matcher.group(1))
-                : Optional.empty();
     }
 
     private static String normalizza(final String valore) {

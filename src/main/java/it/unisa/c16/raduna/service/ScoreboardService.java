@@ -110,7 +110,7 @@ public class ScoreboardService implements NeedObserver {
 
     private int puntiPerGravita(final String gravitaNeed) {
         if (gravitaNeed == null) {
-            throw new IllegalArgumentException("La gravità del Need non può essere null.");
+            throw new GravitaInattesaException("La gravità del Need non può essere null.");
         }
 
         final String gravitaNormalizzata = gravitaNeed.trim().toUpperCase(Locale.ROOT);
@@ -118,7 +118,7 @@ public class ScoreboardService implements NeedObserver {
             case "ALTA" -> 30;
             case "MEDIA" -> 20;
             case "BASSA" -> 10;
-            default -> throw new IllegalArgumentException(
+            default -> throw new GravitaInattesaException(
                     "Gravità del Need non valida: " + gravitaNormalizzata + ".");
         };
     }

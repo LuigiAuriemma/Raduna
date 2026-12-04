@@ -155,10 +155,10 @@
                        md:border-r md:bg-transparent md:p-4 md:shadow-none;
             }
             .menu-principale > ul { @apply flex gap-1 md:flex-col; }
-            .menu-principale li { @apply min-w-0 flex-1 md:flex-none; }
+            .menu-principale li { @apply min-w-0 flex-auto md:flex-none; }
             .voce-menu {
-                @apply flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2
-                       text-xs font-medium text-muted hover:bg-primary-soft hover:text-primary
+                @apply flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 py-2
+                       text-[0.6875rem] font-medium text-muted hover:bg-primary-soft hover:text-primary
                        md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-4
                        md:text-base;
             }
@@ -228,7 +228,8 @@
             <a class="voce-menu" th:href="@{/volontario/chatbot}"
                th:attr="aria-current=${attiva == 'chatbot'} ? 'page'">
                 <svg th:replace="~{fragments/icone :: simbolo('attrezzatura')}"></svg>
-                <span>AI Advisor</span>
+                <span class="md:hidden">AI</span>
+                <span class="max-md:hidden">AI Advisor</span>
             </a>
         </li>
     </ul>

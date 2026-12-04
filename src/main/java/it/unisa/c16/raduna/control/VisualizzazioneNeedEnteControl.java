@@ -18,6 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import it.unisa.c16.raduna.service.ChiusuraNeedException;
 import it.unisa.c16.raduna.service.ChiusuraNeedService;
+import it.unisa.c16.raduna.service.GravitaInattesaException;
 import it.unisa.c16.raduna.service.VisualizzazioneNeedEnteService;
 
 @Controller
@@ -68,6 +69,11 @@ public class VisualizzazioneNeedEnteControl {
                     "candidatureSenzaCheckout",
                     exception.getCandidatureSenzaCheckout());
             redirectAttributes.addFlashAttribute("idNeedCheckOut", idNeed);
+        } catch (GravitaInattesaException exception) {
+            LOGGER.error("Gravità inattesa per il Need {}.", idNeed, exception);
+            redirectAttributes.addFlashAttribute(
+                    "errore",
+                    "Il Need non è stato chiuso: il valore della gravità è inatteso.");
         } catch (DataAccessException | TransactionException
                  | IllegalStateException | IllegalArgumentException exception) {
             LOGGER.error("Errore durante la chiusura del Need {}.", idNeed, exception);
