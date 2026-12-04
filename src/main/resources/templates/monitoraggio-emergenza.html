@@ -23,8 +23,10 @@
            th:text="${errore}"
            class="messaggio messaggio-errore mb-6"
            role="alert"></p>
-        <p th:if="${monitoraggioDisponibile and #lists.isEmpty(needs)}"
-           class="stato-vuoto" role="status">
+        <p id="stato-vuoto-monitoraggio"
+           class="stato-vuoto"
+           role="status"
+           th:hidden="${!monitoraggioDisponibile or !#lists.isEmpty(needs)}">
             Questa emergenza non ha Need associati.
         </p>
         <p id="errore-aggiornamento-monitoraggio"
@@ -34,32 +36,37 @@
             Impossibile aggiornare il monitoraggio. Riprovo automaticamente.
         </p>
 
-        <div th:if="${monitoraggioDisponibile and !#lists.isEmpty(needs)}"
-             class="scheda overflow-x-auto">
-            <table class="tabella min-w-[38rem]"
-                   th:data-monitoraggio-url="@{/pubblico-amministratore/emergenze/{idEmergenza}/monitoraggio/dati(idEmergenza=${emergenza.idEmergenza})}">
-                <thead>
-                <tr>
-                    <th scope="col">Need</th>
-                    <th scope="col">Volontari richiesti</th>
-                    <th scope="col">Volontari assegnati</th>
-                    <th scope="col">Presenti sul campo</th>
-                    <th scope="col">Stato</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="need : ${needs}" th:data-need-id="${need.idNeed}">
-                    <th scope="row" th:text="${need.nome}"></th>
-                    <td data-volontari-richiesti
-                        th:text="${need.numeroVolontariRichiesti}"></td>
-                    <td data-volontari-assegnati
-                        th:text="${need.numeroVolontariAssegnati}"></td>
-                    <td data-volontari-presenti
-                        th:text="${need.numeroVolontariPresenti}"></td>
-                    <td data-stato-need th:text="${need.stato}"></td>
-                </tr>
-                </tbody>
-            </table>
+        <div th:if="${monitoraggioDisponibile and emergenza != null}"
+             th:attr="data-monitoraggio-url=@{/pubblico-amministratore/emergenze/{idEmergenza}/monitoraggio/dati(idEmergenza=${emergenza.idEmergenza})}">
+            <div id="tabella-monitoraggio"
+                 class="scheda overflow-x-auto"
+                 th:hidden="${!monitoraggioDisponibile or #lists.isEmpty(needs)}">
+                <table class="tabella min-w-[38rem]">
+                    <thead>
+                    <tr>
+                        <th scope="col">Need</th>
+                        <th scope="col">Volontari richiesti</th>
+                        <th scope="col">Volontari assegnati</th>
+                        <th scope="col">Presenti sul campo</th>
+                        <th scope="col">Stato</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="need : ${needs}" th:data-need-id="${need.idNeed}">
+                        <th scope="row"
+                            data-need-nome
+                            th:text="${need.nome}"></th>
+                        <td data-volontari-richiesti
+                            th:text="${need.numeroVolontariRichiesti}"></td>
+                        <td data-volontari-assegnati
+                            th:text="${need.numeroVolontariAssegnati}"></td>
+                        <td data-volontari-presenti
+                            th:text="${need.numeroVolontariPresenti}"></td>
+                        <td data-stato-need th:text="${need.stato}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </main>
 </div>
