@@ -71,6 +71,15 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f pom.xml ]; then
+            for attempt in 1 2 3; do
+              if sh ./mvnw -B -v; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                exit 1
+              fi
+              sleep "$attempt"
+            done
             sh ./mvnw -B verify
           else
             echo "::notice::Progetto Maven non inizializzato: nessuna build o test eseguito."
