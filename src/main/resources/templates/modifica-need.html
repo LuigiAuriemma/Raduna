@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modifica Need</title>
+    <style>
+        .is-invalid {
+            outline: 2px solid #b00020;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
+    <h1>Modifica Need</h1>
+    <p>
+        <a th:href="@{/pubblico-amministratore/needs}">
+            Torna ai Need del tuo ente
+        </a>
+    </p>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+
+    <form th:action="@{/pubblico-amministratore/needs/{idNeed}/modifica/anteprima(idNeed=${idNeed})}"
+          th:object="${form}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <div>
+            <strong>Emergenza associata:</strong>
+            <p th:text="${nomeEmergenza}"></p>
+        </div>
+
+        <div>
+            <label for="nome">Nome del Need</label>
+            <input id="nome" type="text" th:field="*{nome}" minlength="2"
+                   maxlength="40" required
+                   th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+        </div>
+
+        <div>
+            <label for="indirizzoIntervento">Indirizzo del luogo dell'intervento</label>
+            <input id="indirizzoIntervento" type="text"
+                   th:field="*{indirizzoIntervento}" minlength="15"
+                   maxlength="255" required
+                   th:classappend="${campoErrore == 'indirizzoIntervento'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'indirizzoIntervento'} ? 'true'">
+        </div>
+
+        <div>
+            <label for="descrizione">Descrizione</label>
+            <textarea id="descrizione" th:field="*{descrizione}"
+                      maxlength="256" required
+                      th:classappend="${campoErrore == 'descrizione'} ? 'is-invalid'"
+                      th:attr="aria-invalid=${campoErrore == 'descrizione'} ? 'true'"></textarea>
+        </div>
+
+        <div>
+            <label for="gravita">Gravità</label>
+            <select id="gravita" th:field="*{gravita}" required
+                    th:classappend="${campoErrore == 'gravita'} ? 'is-invalid'"
+                    th:attr="aria-invalid=${campoErrore == 'gravita'} ? 'true'">
+                <option value="">Seleziona la gravità</option>
+                <option th:each="gravita : ${gravitaDisponibili}"
+                        th:value="${gravita}"
+                        th:text="${#strings.capitalize(gravita)}"></option>
+            </select>
+        </div>
+
+        <fieldset th:classappend="${campoErrore == 'competenzeRichieste'} ? 'is-invalid'"
+                  th:attr="aria-invalid=${campoErrore == 'competenzeRichieste'} ? 'true'">
+            <legend>Competenze richieste (selezionane almeno una)</legend>
+            <label th:each="competenza : ${competenzeDisponibili}">
+                <input type="checkbox" th:field="*{competenzeRichieste}"
+                       th:value="${competenza}">
+                <span th:text="${competenza}"></span>
+            </label>
+        </fieldset>
+
+        <fieldset th:classappend="${campoErrore == 'mezziRichiesti'} ? 'is-invalid'"
+                  th:attr="aria-invalid=${campoErrore == 'mezziRichiesti'} ? 'true'">
+            <legend>Mezzi e attrezzature necessari (facoltativi)</legend>
+            <label th:each="mezzo : ${mezziDisponibili}">
+                <input type="checkbox" th:field="*{mezziRichiesti}"
+                       th:value="${mezzo}">
+                <span th:text="${mezzo}"></span>
+            </label>
+        </fieldset>
+
+        <div>
+            <label for="numeroVolontariRichiesti">Numero di volontari richiesti</label>
+            <input id="numeroVolontariRichiesti" type="number"
+                   th:field="*{numeroVolontariRichiesti}" min="1" max="100" required
+                   th:classappend="${campoErrore == 'numeroVolontariRichiesti'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'numeroVolontariRichiesti'} ? 'true'">
+        </div>
+
+        <button type="submit">Avanti</button>
+        <button type="submit"
+                th:formaction="@{/pubblico-amministratore/needs/{idNeed}/modifica/annulla(idNeed=${idNeed})}"
+                formmethod="post" formnovalidate>Annulla</button>
+    </form>
+</main>
+</body>
+</html>

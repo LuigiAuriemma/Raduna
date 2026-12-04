@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riepilogo modifica Need</title>
+</head>
+<body>
+<main>
+    <div th:replace="~{fragments/logout :: logout}"></div>
+    <h1>Riepilogo modifica Need</h1>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+
+    <dl>
+        <dt>Emergenza</dt>
+        <dd th:text="${riepilogo.nomeEmergenza}"></dd>
+        <dt>Nome</dt>
+        <dd th:text="${riepilogo.nome}"></dd>
+        <dt>Indirizzo</dt>
+        <dd th:text="${riepilogo.indirizzoIntervento}"></dd>
+        <dt>CAP</dt>
+        <dd th:text="${riepilogo.cap}"></dd>
+        <dt>Descrizione</dt>
+        <dd th:text="${riepilogo.descrizione}"></dd>
+        <dt>Gravità</dt>
+        <dd th:text="${#strings.capitalize(riepilogo.gravita)}"></dd>
+        <dt>Competenze richieste</dt>
+        <dd>
+            <ul>
+                <li th:each="competenza : ${riepilogo.competenzeRichieste}"
+                    th:text="${competenza}"></li>
+            </ul>
+        </dd>
+        <dt>Mezzi e attrezzature necessari</dt>
+        <dd>
+            <span th:if="${#lists.isEmpty(riepilogo.mezziRichiesti)}">Nessuno</span>
+            <ul th:unless="${#lists.isEmpty(riepilogo.mezziRichiesti)}">
+                <li th:each="mezzo : ${riepilogo.mezziRichiesti}"
+                    th:text="${mezzo}"></li>
+            </ul>
+        </dd>
+        <dt>Volontari assegnati / richiesti</dt>
+        <dd th:text="|${riepilogo.numeroVolontariAssegnati} / ${riepilogo.numeroVolontariRichiesti}|"></dd>
+        <dt>Stato previsto</dt>
+        <dd th:text="${riepilogo.stato}"></dd>
+    </dl>
+
+    <form th:action="@{/pubblico-amministratore/needs/{idNeed}/modifica/indietro(idNeed=${riepilogo.idNeed})}"
+          method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Indietro</button>
+    </form>
+    <form th:action="@{/pubblico-amministratore/needs/{idNeed}/modifica/conferma(idNeed=${riepilogo.idNeed})}"
+          method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Conferma modifiche</button>
+    </form>
+    <form th:action="@{/pubblico-amministratore/needs/{idNeed}/modifica/annulla(idNeed=${riepilogo.idNeed})}"
+          method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <button type="submit">Annulla</button>
+    </form>
+</main>
+</body>
+</html>

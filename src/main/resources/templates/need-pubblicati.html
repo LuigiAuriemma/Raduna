@@ -86,6 +86,11 @@
             <td data-stato-need th:text="${need.stato}"></td>
             <td>
                 <form th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
+                      th:action="@{/pubblico-amministratore/needs/{idNeed}/modifica(idNeed=${need.idNeed})}"
+                      method="get">
+                    <button type="submit">Modifica Need</button>
+                </form>
+                <form th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
                       th:action="@{/pubblico-amministratore/needs/{idNeed}/chiudi(idNeed=${need.idNeed})}"
                       method="post"
                       onsubmit="return confirm('Confermi la chiusura del Need?');">
