@@ -208,7 +208,7 @@
         const selezioneNeed = leggiNeedSelezionato();
         if (selezioneNeed.nonValido) {
             mostraErrore(
-                "Seleziona un Need aperto valido oppure nessun Need specifico.",
+                "Seleziona un Need disponibile valido oppure nessun Need specifico.",
                 "idNeed"
             );
             return;

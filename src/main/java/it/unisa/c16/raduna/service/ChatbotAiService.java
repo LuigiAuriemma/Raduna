@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,7 +21,7 @@ public class ChatbotAiService {
     private static final String ERRORE_DOMANDA =
             "Inserisci una domanda di massimo 1000 caratteri.";
     private static final String ERRORE_NEED =
-            "Il Need selezionato non è più aperto o non è disponibile. "
+            "Il Need selezionato non è più disponibile. "
                     + "Selezionalo di nuovo dall'elenco aggiornato.";
     private static final String PROMPT_SISTEMA = """
             Sei Raduna AI Advisor. Il tuo unico ambito è aiutare i volontari a prepararsi prima
@@ -50,6 +52,8 @@ public class ChatbotAiService {
             "Al momento non riesco a fornire indicazioni affidabili. Segui le indicazioni "
                     + "delle autorità competenti e del coordinamento sul posto; per un'emergenza "
                     + "chiama il 112.";
+    private static final Logger LOGGER =
+            LoggerFactory.getLogger(ChatbotAiService.class);
 
     private final NeedDao needDao;
     private final ModelloLinguisticoGateway gateway;
@@ -62,18 +66,19 @@ public class ChatbotAiService {
     }
 
     @Transactional(readOnly = true)
-    public List<NeedOpzioneChatbot> needAperti() {
-        return List.copyOf(needDao.findOpenNeedsForChatbot());
-    }
-
-    public ChatbotRisposta rispondi(final String domanda, final Long idNeed) {
-        return rispondi(domanda, idNeed, List.of());
+    public List<NeedOpzioneChatbot> needDisponibili(final String emailVolontario) {
+        return List.copyOf(needDao.findNeedsForChatbot(emailVolontario));
     }
 
     public ChatbotRisposta rispondi(
             final String domanda,
             final Long idNeed,
+            final String emailVolontario,
             final List<MessaggioChatbot> cronologia) {
+        if (idNeed != null
+                && (emailVolontario == null || emailVolontario.isBlank())) {
+            throw new ChatbotAiException(ERRORE_NEED, "idNeed");
+        }
         final String domandaNormalizzata = domanda == null ? "" : domanda.trim();
         if (domandaNormalizzata.isEmpty()
                 || domandaNormalizzata.length() > MAX_DOMANDA_LENGTH) {
@@ -90,7 +95,7 @@ public class ChatbotAiService {
             return new ChatbotRisposta(ChatbotGuardrail.RISPOSTA_RIFIUTO, false);
         }
 
-        final Optional<NeedChatbot> need = recuperaNeed(idNeed);
+        final Optional<NeedChatbot> need = recuperaNeed(idNeed, emailVolontario);
         final String promptSistema = need
                 .map(ChatbotAiService::aggiungiContestoNeed)
                 .orElse(PROMPT_SISTEMA);
@@ -103,6 +108,12 @@ public class ChatbotAiService {
                     || testoRisposta.isBlank()
                     || testoRisposta.length() > MAX_RISPOSTA_LENGTH) {
                 return rispostaDiRiserva();
+            }
+            if (ChatbotGuardrail.rispostaNonConsentita(testoRisposta)) {
+                LOGGER.info(
+                        "Risposta chatbot bloccata: {}",
+                        ChatbotGuardrail.motivoRispostaNonConsentita(testoRisposta));
+                return new ChatbotRisposta(ChatbotGuardrail.RISPOSTA_RIFIUTO, false);
             }
             return new ChatbotRisposta(testoRisposta.trim(), false);
         } catch (ModelloLinguisticoException exception) {
@@ -141,14 +152,17 @@ public class ChatbotAiService {
                 cronologiaSenzaRifiuti.size()));
     }
 
-    private Optional<NeedChatbot> recuperaNeed(final Long idNeed) {
+    private Optional<NeedChatbot> recuperaNeed(
+            final Long idNeed,
+            final String emailVolontario) {
         if (idNeed == null) {
             return Optional.empty();
         }
         if (idNeed <= 0) {
             throw new ChatbotAiException(ERRORE_NEED, "idNeed");
         }
-        final Optional<NeedChatbot> need = needDao.findOpenNeedForChatbot(idNeed);
+        final Optional<NeedChatbot> need =
+                needDao.findNeedForChatbot(idNeed, emailVolontario);
         if (need.isEmpty()) {
             throw new ChatbotAiException(ERRORE_NEED, "idNeed");
         }

@@ -42,9 +42,9 @@ public class ChatbotAiControl implements GestioneIAControl {
     private static final String ROLE_USER = "utente";
     private static final String ROLE_ASSISTANT = "assistente";
     private static final String INVALID_NEED_MESSAGE =
-            "Seleziona un Need aperto valido oppure nessun Need specifico.";
+            "Seleziona un Need disponibile valido oppure nessun Need specifico.";
     private static final String NEEDS_ERROR_MESSAGE =
-            "Non è stato possibile aggiornare l'elenco dei Need aperti.";
+            "Non è stato possibile aggiornare l'elenco dei Need disponibili.";
     private static final String REQUEST_ERROR_MESSAGE =
             "Non è stato possibile elaborare la richiesta. Riprova più tardi.";
 
@@ -61,8 +61,9 @@ public class ChatbotAiControl implements GestioneIAControl {
             final Model model,
             final HttpSession session,
             final Authentication authentication) {
+        final String emailVolontario = emailVolontario(authentication);
         inizializzaModello(model, session, authentication);
-        caricaNeedAperti(model);
+        caricaNeedDisponibili(model, emailVolontario);
         return CHATBOT_VIEW;
     }
 
@@ -74,8 +75,10 @@ public class ChatbotAiControl implements GestioneIAControl {
             final Model model,
             final HttpSession session,
             final Authentication authentication) {
+        final String emailVolontario = emailVolontario(authentication);
         inizializzaModello(model, session, authentication);
-        final List<NeedOpzioneChatbot> needs = caricaNeedAperti(model);
+        final List<NeedOpzioneChatbot> needs =
+                caricaNeedDisponibili(model, emailVolontario);
         if (bindingResult.hasFieldErrors("idNeed")) {
             model.addAttribute("errore", INVALID_NEED_MESSAGE);
             model.addAttribute("campoErrore", "idNeed");
@@ -86,6 +89,7 @@ public class ChatbotAiControl implements GestioneIAControl {
                     service.rispondi(
                             form.getDomanda(),
                             form.getIdNeed(),
+                            emailVolontario,
                             recuperaCronologiaPerModello(session, authentication));
             final String nomeNeed = risolviNomeNeed(form.getIdNeed(), needs);
             final MessaggioChatbot messaggioUtente = new MessaggioChatbot(
@@ -109,7 +113,7 @@ public class ChatbotAiControl implements GestioneIAControl {
             if ("idNeed".equals(exception.getCampo())) {
                 form.setIdNeed(null);
             }
-            caricaNeedAperti(model);
+            caricaNeedDisponibili(model, emailVolontario);
         } catch (DataAccessException | TransactionException exception) {
             registraErroreTecnico("elaborazione della domanda", exception);
             model.addAttribute("errore", REQUEST_ERROR_MESSAGE);
@@ -127,15 +131,19 @@ public class ChatbotAiControl implements GestioneIAControl {
             @RequestBody final ChatbotMessaggioRequest request,
             final HttpSession session,
             final Authentication authentication) {
+        final String emailVolontario = emailVolontario(authentication);
         try {
             final ChatbotRisposta risposta =
                     service.rispondi(
                             request.domanda(),
                             request.idNeed(),
+                            emailVolontario,
                             recuperaCronologiaPerModello(session, authentication));
             final String nomeNeed = request.idNeed() == null
                     ? null
-                    : risolviNomeNeed(request.idNeed(), caricaNeedApertiSicuri());
+                    : risolviNomeNeed(
+                            request.idNeed(),
+                            caricaNeedDisponibiliSicuri(emailVolontario));
             final MessaggioChatbot messaggioUtente = new MessaggioChatbot(
                     ROLE_USER,
                     normalizzaDomanda(request.domanda()),
@@ -151,7 +159,7 @@ public class ChatbotAiControl implements GestioneIAControl {
                     ChatbotMessaggioResponse.ok(messaggioUtente, messaggioAssistente));
         } catch (ChatbotAiException exception) {
             final List<NeedOpzioneChatbot> needs = "idNeed".equals(exception.getCampo())
-                    ? caricaNeedApertiSicuri()
+                    ? caricaNeedDisponibiliSicuri(emailVolontario)
                     : null;
             return ResponseEntity.badRequest().body(
                     ChatbotMessaggioResponse.errore(
@@ -165,10 +173,14 @@ public class ChatbotAiControl implements GestioneIAControl {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseBody
-    public ResponseEntity<ChatbotMessaggioResponse> gestisciRichiestaNonLeggibile() {
+    public ResponseEntity<ChatbotMessaggioResponse> gestisciRichiestaNonLeggibile(
+            final Authentication authentication) {
+        final String emailVolontario = emailVolontario(authentication);
         return ResponseEntity.badRequest().body(
                 ChatbotMessaggioResponse.errore(
-                        INVALID_NEED_MESSAGE, "idNeed", caricaNeedApertiSicuri()));
+                        INVALID_NEED_MESSAGE,
+                        "idNeed",
+                        caricaNeedDisponibiliSicuri(emailVolontario)));
     }
 
     private void inizializzaModello(
@@ -181,14 +193,17 @@ public class ChatbotAiControl implements GestioneIAControl {
         model.addAttribute("cronologia", recuperaCronologia(session, authentication));
     }
 
-    private List<NeedOpzioneChatbot> caricaNeedAperti(final Model model) {
+    private List<NeedOpzioneChatbot> caricaNeedDisponibili(
+            final Model model,
+            final String emailVolontario) {
         try {
-            final List<NeedOpzioneChatbot> needs = service.needAperti();
+            final List<NeedOpzioneChatbot> needs =
+                    service.needDisponibili(emailVolontario);
             model.addAttribute("needs", needs);
             model.addAttribute("needsDisponibili", true);
             return needs;
         } catch (DataAccessException | TransactionException exception) {
-            registraErroreTecnico("recupero dei Need aperti", exception);
+            registraErroreTecnico("recupero dei Need disponibili", exception);
             model.addAttribute("needs", List.of());
             model.addAttribute("needsDisponibili", false);
             model.addAttribute("erroreNeed", NEEDS_ERROR_MESSAGE);
@@ -196,11 +211,12 @@ public class ChatbotAiControl implements GestioneIAControl {
         }
     }
 
-    private List<NeedOpzioneChatbot> caricaNeedApertiSicuri() {
+    private List<NeedOpzioneChatbot> caricaNeedDisponibiliSicuri(
+            final String emailVolontario) {
         try {
-            return service.needAperti();
+            return service.needDisponibili(emailVolontario);
         } catch (DataAccessException | TransactionException exception) {
-            registraErroreTecnico("recupero dei Need aperti", exception);
+            registraErroreTecnico("recupero dei Need disponibili", exception);
             return null;
         }
     }
@@ -295,6 +311,10 @@ public class ChatbotAiControl implements GestioneIAControl {
     }
 
     private static String nomeUtente(final Authentication authentication) {
+        return authentication == null ? null : authentication.getName();
+    }
+
+    private static String emailVolontario(final Authentication authentication) {
         return authentication == null ? null : authentication.getName();
     }
 

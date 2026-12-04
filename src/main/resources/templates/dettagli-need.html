@@ -44,6 +44,14 @@
                 <h2 id="luogo-need">Luogo dell’intervento</h2>
                 <p th:text="${need.indirizzoIntervento}" class="dato mt-2"></p>
             </section>
+            <a th:if="${need.stato == 'aperto' or (need.stato == 'coperto'
+                and partecipazione != null
+                and #strings.equalsIgnoreCase(partecipazione.stato, 'accettata'))}"
+               th:href="@{/volontario/chatbot(idNeed=${need.idNeed})}"
+               th:aria-label="|Chiedi all'AI Advisor informazioni sul Need ${need.nome}|"
+               class="btn btn-secondario mt-4">
+                Chiedi all’AI Advisor
+            </a>
 
             <section th:if="${partecipazione != null}"
                      aria-labelledby="stato-partecipazione"

@@ -85,14 +85,14 @@
                                     th:value="${need.idNeed}"
                                     th:text="${need.nome}"></option>
                         </select>
-                        <p class="aiuto">Seleziona un Need aperto per includerne i dati nel contesto.</p>
+                        <p class="aiuto">Seleziona un Need disponibile per includerne i dati nel contesto.</p>
                         <p th:if="${!needsDisponibili}" class="aiuto" role="status" aria-live="polite">
-                            L'elenco dei Need aperti non è disponibile al momento.
+                            Non è stato possibile caricare l'elenco dei Need disponibili.
                         </p>
                         <p data-needs-vuoti
                            th:hidden="${!(needsDisponibili and #lists.isEmpty(needs))}"
                            class="aiuto" role="status" aria-live="polite">
-                            Non ci sono Need aperti da selezionare.
+                            Non ci sono Need disponibili da selezionare.
                         </p>
                         <p id="erroreNeed" data-errore-need
                            th:text="${campoErrore == 'idNeed'} ? ${errore} : ''"

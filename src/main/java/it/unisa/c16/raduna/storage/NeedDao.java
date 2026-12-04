@@ -99,19 +99,35 @@ public class NeedDao {
             JOIN zona_cap z ON z.cap = n.cap
             WHERE n.stato = 'aperto'
             """;
-    private static final String FIND_OPEN_NEEDS_FOR_CHATBOT_SQL = """
-            SELECT idNeed, nome
-            FROM need
-            WHERE stato = 'aperto'
-            ORDER BY nome ASC, idNeed ASC
+    private static final String FIND_NEEDS_FOR_CHATBOT_SQL = """
+            SELECT n.idNeed, n.nome
+            FROM need n
+            WHERE n.stato = 'aperto'
+               OR (n.stato = 'coperto' AND EXISTS (
+                    SELECT 1
+                    FROM candidatura c
+                    WHERE c.idNeed = n.idNeed
+                      AND c.emailVolontario = ?
+                      AND c.tipoVolontario = 'VOLONTARIO'
+                      AND LOWER(c.stato) = 'accettata'
+               ))
+            ORDER BY n.nome ASC, n.idNeed ASC
             """;
-    private static final String FIND_OPEN_NEED_FOR_CHATBOT_SQL = """
+    private static final String FIND_NEED_FOR_CHATBOT_SQL = """
             SELECT n.idNeed, n.nome, n.descrizione, n.indirizzoIntervento,
                    n.cap, n.gravita, e.nomeCategoria AS categoria
             FROM need n
             JOIN emergenza e ON e.idEmergenza = n.idEmergenza
             WHERE n.idNeed = ?
-              AND n.stato = 'aperto'
+              AND (n.stato = 'aperto'
+                   OR (n.stato = 'coperto' AND EXISTS (
+                        SELECT 1
+                        FROM candidatura c
+                        WHERE c.idNeed = n.idNeed
+                          AND c.emailVolontario = ?
+                          AND c.tipoVolontario = 'VOLONTARIO'
+                          AND LOWER(c.stato) = 'accettata'
+                   )))
             """;
     private static final String FIND_DETAILS_BY_ID_SQL = """
             SELECT n.idNeed, n.nome, e.nome AS nomeEmergenza,
@@ -336,17 +352,21 @@ public class NeedDao {
         return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
     }
 
-    public List<NeedOpzioneChatbot> findOpenNeedsForChatbot() {
+    public List<NeedOpzioneChatbot> findNeedsForChatbot(
+            final String emailVolontario) {
         return jdbcTemplate.query(
-                FIND_OPEN_NEEDS_FOR_CHATBOT_SQL,
+                FIND_NEEDS_FOR_CHATBOT_SQL,
                 (resultSet, rowNumber) -> new NeedOpzioneChatbot(
                         resultSet.getLong("idNeed"),
-                        resultSet.getString("nome")));
+                        resultSet.getString("nome")),
+                emailVolontario);
     }
 
-    public Optional<NeedChatbot> findOpenNeedForChatbot(final long idNeed) {
+    public Optional<NeedChatbot> findNeedForChatbot(
+            final long idNeed,
+            final String emailVolontario) {
         final Optional<NeedChatbot> need = jdbcTemplate.query(
-                        FIND_OPEN_NEED_FOR_CHATBOT_SQL,
+                        FIND_NEED_FOR_CHATBOT_SQL,
                         (resultSet, rowNumber) -> new NeedChatbot(
                                 resultSet.getLong("idNeed"),
                                 resultSet.getString("nome"),
@@ -357,7 +377,8 @@ public class NeedDao {
                                 resultSet.getString("categoria"),
                                 List.of(),
                                 List.of()),
-                        idNeed)
+                        idNeed,
+                        emailVolontario)
                 .stream()
                 .findFirst();
         return need.map(value -> new NeedChatbot(
