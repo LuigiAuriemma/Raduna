@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('News')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('avvisi')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>News</h1>
+                <p class="sottotitolo">Gli avvisi degli enti sulle emergenze in corso.</p>
+            </div>
+            <a th:href="@{/volontario/dashboard}" class="collegamento">
+                Torna alla dashboard
+            </a>
+        </div>
+
+        <p th:if="${errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"></p>
+        <div th:if="${avvisiDisponibili and #lists.isEmpty(avvisi)}"
+             class="stato-vuoto mb-6" role="status">
+            <div class="riquadro-icona size-12 p-3 text-primary">
+                <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+            </div>
+            <p>Nessun avviso al momento.</p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+            <article th:each="avviso, iterStat : ${avvisi}"
+                     th:class="${iterStat.first}
+                         ? 'scheda-evidenza min-w-0 md:col-span-2'
+                         : 'scheda min-w-0'">
+                <p th:class="${iterStat.first}
+                        ? 'font-semibold text-white wrap-anywhere'
+                        : 'soprattitolo wrap-anywhere'"
+                   th:text="${avviso.nomeCategoria}">Categoria</p>
+                <h2 th:class="${iterStat.first}
+                        ? 'text-2xl font-bold text-white wrap-anywhere'
+                        : 'text-xl font-semibold text-ink wrap-anywhere'"
+                    th:text="${avviso.titolo}">Titolo dell'avviso</h2>
+                <p th:class="${iterStat.first}
+                        ? 'mt-2 text-white wrap-anywhere'
+                        : 'mt-2 text-muted wrap-anywhere'">
+                    <span>Emergenza: </span><span class="wrap-anywhere"
+                                                  th:text="${avviso.nomeEmergenza}">Nome emergenza</span>
+                </p>
+                <p th:class="${iterStat.first}
+                        ? 'mt-4 whitespace-pre-line wrap-anywhere text-white'
+                        : 'mt-4 whitespace-pre-line wrap-anywhere text-ink'"
+                   th:text="${avviso.testo}"></p>
+                <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <p th:class="${iterStat.first}
+                            ? 'flex items-center gap-2 text-white'
+                            : 'dato'">
+                        <svg th:replace="~{fragments/icone :: simbolo('calendario')}"></svg>
+                        <time th:datetime="${avviso.dataPubblicazione}"
+                              th:text="${#temporals.format(
+                                  avviso.dataPubblicazione, 'dd/MM/yyyy HH:mm')}">
+                        </time>
+                    </p>
+                    <p th:if="${avviso.nomeEnte != null}"
+                       th:class="${iterStat.first}
+                           ? 'wrap-anywhere font-medium text-white'
+                           : 'wrap-anywhere text-sm text-muted'">
+                        <span>Pubblicato da </span><span class="wrap-anywhere"
+                                                         th:text="${avviso.nomeEnte}">Ente</span>
+                    </p>
+                </div>
+            </article>
+        </div>
+    </main>
+</div>
+</body>
+</html>
