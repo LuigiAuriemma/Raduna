@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Valutazione finale emergenza')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuAmministratore('emergenze')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Valutazione finale</h1>
+                <p class="sottotitolo"
+                   th:if="${riepilogo != null}"
+                   th:text="${riepilogo.emergenza.nome}"></p>
+            </div>
+            <a class="collegamento" th:href="@{/pubblico-amministratore/emergenze}">
+                Torna alle emergenze
+            </a>
+        </div>
+
+        <p th:if="${errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"></p>
+
+        <div th:if="${riepilogo != null}" class="space-y-6">
+            <section class="grid gap-4 sm:grid-cols-3">
+                <article class="scheda">
+                    <p class="soprattitolo">Need completati</p>
+                    <p class="text-3xl font-bold"
+                       th:text="|${riepilogo.numeroNeedCompletati} / ${riepilogo.numeroNeedTotali}|">
+                        0 / 0
+                    </p>
+                </article>
+                <article class="scheda">
+                    <p class="soprattitolo">Volontari impiegati</p>
+                    <p class="text-3xl font-bold"
+                       th:text="${riepilogo.numeroVolontariImpiegati}">0</p>
+                    <p class="mt-2 text-sm text-muted">
+                        Volontari con check-in registrato.
+                    </p>
+                </article>
+                <article class="scheda">
+                    <p class="soprattitolo">Data di chiusura</p>
+                    <p class="text-lg font-semibold"
+                       th:text="${#temporals.format(riepilogo.emergenza.dataChiusura, 'dd/MM/yyyy')}">
+                        Data
+                    </p>
+                </article>
+            </section>
+
+            <section class="scheda overflow-x-auto">
+                <h2 class="mb-4">Copertura raggiunta per Need</h2>
+                <p th:if="${#lists.isEmpty(riepilogo.needs)}"
+                   class="text-muted" role="status">
+                    L’emergenza non contiene Need.
+                </p>
+                <table th:unless="${#lists.isEmpty(riepilogo.needs)}"
+                       class="tabella min-w-[36rem]">
+                    <thead>
+                    <tr>
+                        <th scope="col">Need</th>
+                        <th scope="col">Volontari assegnati / richiesti</th>
+                        <th scope="col">Copertura raggiunta</th>
+                        <th scope="col">Stato</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="need : ${riepilogo.needs}">
+                        <th scope="row" th:text="${need.nome}"></th>
+                        <td th:text="|${need.numeroVolontariAssegnati} / ${need.numeroVolontariRichiesti}|"></td>
+                        <td th:text="|${need.coperturaPercentuale}%|"></td>
+                        <td th:text="${need.stato}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>
