@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import it.unisa.c16.raduna.model.Coordinate;
 import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedInLista;
+import it.unisa.c16.raduna.storage.CategoriaDao;
 import it.unisa.c16.raduna.storage.NeedDao;
 import it.unisa.c16.raduna.storage.UtenteDao;
 import it.unisa.c16.raduna.storage.ZonaCapDao;
@@ -32,6 +33,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class VisualizzazioneNeedServiceTest {
 
     private static final String EMAIL_VOLONTARIO = "volontario@example.invalid";
+
+    @Mock
+    private CategoriaDao categoriaDao;
 
     @Mock
     private NeedDao needDao;
