@@ -156,7 +156,7 @@ Il database deve essere `raduna` e l'ultima query deve restituire `1`. Questa ve
 
 #### Schema applicativo e dati GeoNames
 
-Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/seed.sql`. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
+Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/zona_cap.sql` e infine `src/db/seed.sql`, che contiene dati dimostrativi e richiede i CAP già caricati. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
 
 La tabella `zona_cap` si popola con `src/db/zona_cap.sql`, da eseguire dopo `database.sql` con un account amministrativo locale. Lo script è ricavato dal dataset GeoNames `src/db/data/IT.txt`: per ogni CAP usa la media delle coordinate delle sue località. Può essere rieseguito e non modifica le altre tabelle. L'applicazione non legge `IT.txt` e non esegue lo script: presuppone che `zona_cap` contenga già i dati prima dell'avvio.
 
