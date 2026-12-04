@@ -158,7 +158,7 @@ Il database deve essere `raduna` e l'ultima query deve restituire `1`. Questa ve
 
 Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/seed.sql`. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
 
-La tabella `zona_cap` deve essere popolata esternamente mediante uno script SQL standard preparato a partire dal dataset `src/db/data/IT.txt`. Lo script di popolamento non è incluso né eseguito dal repository: l'applicazione non legge `IT.txt` e presuppone che `zona_cap` contenga già i dati prima dell'avvio.
+La tabella `zona_cap` si popola con `src/db/zona_cap.sql`, da eseguire dopo `database.sql` con un account amministrativo locale. Lo script è ricavato dal dataset GeoNames `src/db/data/IT.txt`: per ogni CAP usa la media delle coordinate delle sue località. Può essere rieseguito e non modifica le altre tabelle. L'applicazione non legge `IT.txt` e non esegue lo script: presuppone che `zona_cap` contenga già i dati prima dell'avvio.
 
 ### Variabili d'ambiente
 
