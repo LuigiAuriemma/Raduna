@@ -126,16 +126,11 @@ public class NeedDao {
             """;
     private static final String DECREMENT_ASSIGNED_VOLUNTEERS_SQL = """
             UPDATE need
-            SET stato = CASE
-                    WHEN stato = 'chiuso' THEN 'chiuso'
-                    WHEN numeroVolontariAssegnati - 1 < numeroVolontariRichiesti
-                    THEN 'aperto'
-                    ELSE stato
-                END,
+            SET stato = 'aperto',
                 numeroVolontariAssegnati = numeroVolontariAssegnati - 1
             WHERE idNeed = ?
               AND numeroVolontariAssegnati > 0
-              AND stato IN ('aperto', 'coperto', 'chiuso')
+              AND stato IN ('aperto', 'coperto')
             """;
 
     private final JdbcTemplate jdbcTemplate;

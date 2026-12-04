@@ -211,6 +211,13 @@
             </a>
         </li>
         <li>
+            <a class="voce-menu" th:href="@{/volontario/partecipazioni}"
+               th:attr="aria-current=${attiva == 'partecipazioni'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+                <span>Partecipazioni</span>
+            </a>
+        </li>
+        <li>
             <a class="voce-menu" th:href="@{/volontario/scoreboard}"
                th:attr="aria-current=${attiva == 'scoreboard'} ? 'page'">
                 <svg th:replace="~{fragments/icone :: simbolo('scoreboard')}"></svg>

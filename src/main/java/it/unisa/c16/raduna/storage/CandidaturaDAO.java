@@ -1,9 +1,11 @@
 package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.model.Candidatura;
+import it.unisa.c16.raduna.model.PartecipazioneNeed;
 import it.unisa.c16.raduna.model.VoceScoreboard;
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -54,6 +56,48 @@ public class CandidaturaDAO {
             FROM candidatura
             WHERE idNeed = ?
             FOR UPDATE
+            """;
+
+    private static final String FIND_PARTICIPATIONS_BY_VOLUNTEER_SQL = """
+            SELECT c.idCandidatura, c.idNeed, n.nome AS nomeNeed,
+                   e.nomeCategoria AS categoriaEmergenza, n.gravita AS gravitaNeed,
+                   n.indirizzoIntervento, n.stato AS statoNeed,
+                   c.stato AS statoPartecipazione, c.dataOraCheckIn,
+                   c.dataOraCheckOut, c.puntiOttenuti
+            FROM candidatura c
+            JOIN need n ON c.idNeed = n.idNeed
+            JOIN emergenza e ON n.idEmergenza = e.idEmergenza
+            WHERE c.emailVolontario = ?
+              AND c.tipoVolontario = 'VOLONTARIO'
+            ORDER BY n.nome ASC, c.idCandidatura DESC
+            """;
+
+    private static final String FIND_BY_ID_AND_VOLUNTEER_SQL = """
+            SELECT idCandidatura, stato, dataOraCheckIn, dataOraCheckOut,
+                   puntiOttenuti, emailVolontario, tipoVolontario, idNeed
+            FROM candidatura
+            WHERE idCandidatura = ?
+              AND emailVolontario = ?
+              AND tipoVolontario = 'VOLONTARIO'
+            """;
+
+    private static final String FIND_BY_ID_AND_VOLUNTEER_FOR_UPDATE_SQL = """
+            SELECT idCandidatura, stato, dataOraCheckIn, dataOraCheckOut,
+                   puntiOttenuti, emailVolontario, tipoVolontario, idNeed
+            FROM candidatura
+            WHERE idCandidatura = ?
+              AND emailVolontario = ?
+              AND tipoVolontario = 'VOLONTARIO'
+            FOR UPDATE
+            """;
+
+    private static final String UPDATE_STATE_BY_ID_AND_VOLUNTEER_SQL = """
+            UPDATE candidatura
+            SET stato = 'Annullata'
+            WHERE idCandidatura = ?
+              AND emailVolontario = ?
+              AND tipoVolontario = 'VOLONTARIO'
+              AND stato = ?
             """;
 
     private static final String REJECT_PENDING_BY_NEED_SQL = """
@@ -108,6 +152,92 @@ public class CandidaturaDAO {
                             resultSet.getLong("idNeed"));
                 },
                 idNeed);
+    }
+
+    public List<PartecipazioneNeed> findPartecipazioniByVolontario(
+            final String emailVolontario) {
+        return jdbcTemplate.query(
+                FIND_PARTICIPATIONS_BY_VOLUNTEER_SQL,
+                (resultSet, rowNumber) -> {
+                    final Timestamp checkIn = resultSet.getTimestamp("dataOraCheckIn");
+                    final Timestamp checkOut = resultSet.getTimestamp("dataOraCheckOut");
+                    return new PartecipazioneNeed(
+                            resultSet.getLong("idCandidatura"),
+                            resultSet.getLong("idNeed"),
+                            resultSet.getString("nomeNeed"),
+                            resultSet.getString("categoriaEmergenza"),
+                            resultSet.getString("gravitaNeed"),
+                            resultSet.getString("indirizzoIntervento"),
+                            resultSet.getString("statoNeed"),
+                            resultSet.getString("statoPartecipazione"),
+                            checkIn == null ? null : checkIn.toLocalDateTime(),
+                            checkOut == null ? null : checkOut.toLocalDateTime(),
+                            resultSet.getInt("puntiOttenuti"));
+                },
+                emailVolontario);
+    }
+
+    public Optional<Candidatura> findByIdAndVolunteerEmail(
+            final long idCandidatura,
+            final String emailVolontario) {
+        return jdbcTemplate.query(
+                        FIND_BY_ID_AND_VOLUNTEER_SQL,
+                        (resultSet, rowNumber) -> {
+                            final Timestamp checkIn =
+                                    resultSet.getTimestamp("dataOraCheckIn");
+                            final Timestamp checkOut =
+                                    resultSet.getTimestamp("dataOraCheckOut");
+                            return new Candidatura(
+                                    resultSet.getLong("idCandidatura"),
+                                    resultSet.getString("stato"),
+                                    checkIn == null ? null : checkIn.toLocalDateTime(),
+                                    checkOut == null ? null : checkOut.toLocalDateTime(),
+                                    resultSet.getInt("puntiOttenuti"),
+                                    resultSet.getString("emailVolontario"),
+                                    resultSet.getString("tipoVolontario"),
+                                    resultSet.getLong("idNeed"));
+                        },
+                        idCandidatura,
+                        emailVolontario)
+                .stream()
+                .findFirst();
+    }
+
+    public Optional<Candidatura> findByIdAndVolunteerEmailForUpdate(
+            final long idCandidatura,
+            final String emailVolontario) {
+        return jdbcTemplate.query(
+                        FIND_BY_ID_AND_VOLUNTEER_FOR_UPDATE_SQL,
+                        (resultSet, rowNumber) -> {
+                            final Timestamp checkIn =
+                                    resultSet.getTimestamp("dataOraCheckIn");
+                            final Timestamp checkOut =
+                                    resultSet.getTimestamp("dataOraCheckOut");
+                            return new Candidatura(
+                                    resultSet.getLong("idCandidatura"),
+                                    resultSet.getString("stato"),
+                                    checkIn == null ? null : checkIn.toLocalDateTime(),
+                                    checkOut == null ? null : checkOut.toLocalDateTime(),
+                                    resultSet.getInt("puntiOttenuti"),
+                                    resultSet.getString("emailVolontario"),
+                                    resultSet.getString("tipoVolontario"),
+                                    resultSet.getLong("idNeed"));
+                        },
+                        idCandidatura,
+                        emailVolontario)
+                .stream()
+                .findFirst();
+    }
+
+    public int annullaCandidatura(
+            final long idCandidatura,
+            final String emailVolontario,
+            final String statoAttuale) {
+        return jdbcTemplate.update(
+                UPDATE_STATE_BY_ID_AND_VOLUNTEER_SQL,
+                idCandidatura,
+                emailVolontario,
+                statoAttuale);
     }
 
     public int rejectPendingByNeed(final long idNeed) {
