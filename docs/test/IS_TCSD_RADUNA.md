@@ -41,12 +41,12 @@ Nome  Test Frame<br>Pre-condizione<br>Flusso degli eventi<br>Input  Valore<br>Or
 
 ### 1.1 - Gestione Scoreboard
 
-#### 1.1.1 - FIltraggio Scoreboard per Categoria
+#### 1.1.1 - Filtraggio Scoreboard per Categoria
 
 
 
 <!-- Start of picture text -->
-TC_GS_1_1  CM1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  (Nessuna selezione)<br>4. Il Volontario clicca sul pulsante “Annulla”.<br>Oracolo<br>Il filtraggio non va a buon fine. Il sistema chiude il modulo di filtraggio e<br>mantiene visualizzata la classifica generale.<br>TC_GS_1_2  CM2, SEL1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br><!-- End of picture text -->
+TC_GS_1_1  CM1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  (Nessuna selezione)<br>4. Il Volontario clicca sul pulsante “Annulla”.<br>Oracolo<br>Il filtraggio viene annullato. Il sistema chiude il modulo di filtraggio e<br>mantiene visualizzata la classifica generale.<br>TC_GS_1_2  CM2, SEL1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br><!-- End of picture text -->
 
 1. Il Volontario interagisce con il comando di filtraggio della Scoreboard.
 
@@ -68,7 +68,13 @@ Il filtraggio non va a buon fine. Il sistema rileva che non è stata selezionata
 
 
 <!-- Start of picture text -->
-TC_GS_1_3  CM2, SEL2,<br>Nome  Test Frame<br>ERR1<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>4. Il Volontario clicca sul pulsante di conferma.<br>5. Il sistema tenta di recuperare i punteggi ma genera un errore<br>tecnico (es. errore di connessione al database).<br><!-- End of picture text -->
+TC_GS_1_3  CM2, SEL2,<br>Nome  Test Frame<br>ERR1<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale. La categoria «Incidenti» è presente nell'elenco<br>delle categorie disponibili. Il recupero dei punteggi relativi alla categoria<br>selezionata è predisposto per generare un errore tecnico, senza<br>compromettere la visualizzazione iniziale della Scoreboard generale.<br>Flusso degli eventi<br><!-- End of picture text -->
+
+1. Il Volontario interagisce con il comando di filtraggio della Scoreboard.
+
+2. Il sistema mostra un modulo per il filtraggio contenente il campo “Categoria”, con l’elenco delle categorie di emergenza.
+
+3. Il Volontario effettua la seguente scelta:
 
 |Input|Valore|
 |---|---|
@@ -76,21 +82,53 @@ TC_GS_1_3  CM2, SEL2,<br>Nome  Test Frame<br>ERR1<br>Pre-condizione<br>Il Volont
 
 
 
+4. Il Volontario clicca sul pulsante di conferma.
+
+5. Il Sistema tenta di recuperare i punteggi relativi alla categoria selezionata, ma si verifica l'errore tecnico precedentemente predisposto.
+
 ##### **Oracolo**
 
-Il filtraggio non va a buon fine. Il sistema rileva un errore durante il recupero dei punteggi, mostra un messaggio di errore e mantiene visualizzata la classifica generale.
+Il Sistema rileva un errore durante il recupero dei punteggi, mostra un messaggio di errore e mantiene visualizzata la classifica generale, senza applicare il filtro richiesto.
 
 
 
 <!-- Start of picture text -->
-TC_GS_1_4  CM2, SEL2,<br>Nome  Test Frame<br>ERR2, QP1<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  Alluvioni<br>4. Il Volontario clicca sul pulsante di conferma.<br>Oracolo<br>Il filtraggio va a buon fine ma la classifica è vuota. Il sistema rileva che<br>nessun volontario visibile nella Scoreboard ha ancora accumulato punti<br>per la categoria selezionata e mostra una classifica vuota accompagnata<br>da un messaggio informativo.<br><!-- End of picture text -->
+TC_GS_1_4  CM2, SEL2,<br>Nome  Test Frame<br>ERR2, QP1<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale. La categoria «Alluvioni» è presente nell'elenco<br>delle categorie disponibili e il recupero dei punteggi avviene senza errori<br>tecnici. Nel sistema sono presenti i seguenti volontari:<br>Nessun altro volontario visibile nella Scoreboard ha accumulato punti<br>nella categoria «Alluvioni».<br>Flusso degli eventi<br><!-- End of picture text -->
+
+|**Volontario**|**Visibile nella**|**Punti Alluvioni**|**Punti**|
+|---|---|---|---|
+||**Scoreboard**||**Terremoti**|
+|Volontario A|Sì|0|30|
+|Volontario B|Sì|0|20|
+|Volontario C|No|40|0|
+
+
 
 
 
 <!-- Start of picture text -->
-TC_GS_1_5  CM2, SEL2,<br>Nome  Test Frame<br>ERR2, QP2<br>Pre-condizione<br><!-- End of picture text -->
+1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>4. Il Volontario clicca sul pulsante di conferma.<br>5. Il Sistema recupera i punteggi dei volontari visibili nella Scoreboard<br>relativi alla categoria selezionata.<br>Oracolo<br>Il Sistema applica il filtro e mostra una classifica vuota, accompagnata da<br>un messaggio informativo, poiché nessun volontario visibile nella<br>Scoreboard ha accumulato punti nella categoria «Alluvioni». Il Volontario<br>C non viene mostrato, nonostante abbia accumulato punti nella<br>categoria selezionata, poiché ha scelto di non comparire nella<br>Scoreboard.<br><!-- End of picture text -->
 
-Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la Scoreboard generale.
+|Input|Valore|
+|---|---|
+|Categoria|Alluvioni|
+
+
+
+
+
+<!-- Start of picture text -->
+TC_GS_1_5  CM2, SEL2,<br>Nome  Test Frame<br>ERR2, QP2<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale. La categoria «Terremoti» è presente nell'elenco<br>delle categorie disponibili e il recupero dei punteggi avviene senza errori<br>tecnici. Nel sistema sono presenti i seguenti volontari:<br><!-- End of picture text -->
+
+|**Volontario**|**Visibile**<br>**nella**<br>**Scoreboard**|**Punti**<br>**Terremoti**|**Punti**<br>**Alluvioni**|**Punti totali**|
+|---|---|---|---|---|
+|Volontario A|Sì|30|0|30|
+|Volontario B|Sì|20|50|70|
+|Volontario C|Sì|0|60|60|
+|Volontario D|No|40|0|40|
+|Non sono|presenti altri v|olontari con p|unteggi rileva|nti per il test.|
+
+
 
 ##### **Flusso degli eventi**
 
@@ -108,54 +146,32 @@ Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la Sc
 
 4. Il Volontario clicca sul pulsante di conferma.
 
-|**Oracolo**|
-|---|
-|Il filtraggio va a buon fine. Il sistema recupera i punteggi dei volontari|
-|visibili nella Scoreboard relativi alla categoria selezionata e mostra la<br>classifica in ordine decrescente di punteggio.|
+5. Il Sistema verifica la validità della categoria selezionata.
+
+6. Il Sistema recupera i punteggi dei volontari visibili nella Scoreboard relativi alla categoria «Terremoti».
+
+##### **Oracolo**
+
+Il Sistema applica correttamente il filtro e mostra esclusivamente i volontari visibili nella Scoreboard che hanno accumulato punti nella categoria «Terremoti», ordinandoli in ordine decrescente rispetto ai punti ottenuti in tale categoria. La classifica risultante è la seguente:
+
+|**Posizione**|**Volontario**|**Punteggio**|
+|---|---|---|
+|1|Volontario A|30|
+|2|Volontario B|20|
 
 
 
-### 1.2 - Gestione Need
+Il Volontario C non viene mostrato, poiché non ha accumulato punti nella categoria selezionata. Il Volontario D non viene mostrato, poiché ha scelto di non comparire nella Scoreboard. I punti accumulati nella categoria «Alluvioni» non influenzano né il punteggio visualizzato né l'ordinamento della classifica filtrata.
 
-1.2.1 - Filtraggio Need per Categoria e per distanza
+- 1.2 - Gestione Need
 
-|**Nome**<br>TC_GN1_1<br>**Test Frame**|CM1|
-|---|---|
-|**Pre-condizione**||
-|Il Volontario ha effettuato l'accesso alla piattaforma e i<br>lista dei Need aperti.|l Sistema mostra la|
-|**Flusso degli eventi**||
+- 1.2.1 - Filtraggio Need per Categoria e per distanza
 
+**Nome** TC_GN1_1 **Test Frame** CM1 **Pre-condizione**
 
+Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la lista dei Need aperti.
 
-
-
-<!-- Start of picture text -->
-1. Il Volontario interagisce con il comando di filtraggio della lista dei<br>Need.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>"Categoria", con l'elenco delle categorie di emergenza, e il campo<br>"Distanza massima (km)".<br>3. Il Volontario effettua la seguente scelta:<br>4. Il Volontario clicca sul pulsante "Annulla".<br>Oracolo<br>Il filtraggio non va a buon fine. Il sistema chiude il modulo di filtraggio e<br>mantiene visualizzata la lista dei Need aperti.<br><!-- End of picture text -->
-
-|Input|Valore|
-|---|---|
-|Categoria|Alluvioni|
-|Distanza massima (km)|15|
-
-
-
-|**Nome**<br>TC_GN1_2<br>**Test Frame**|CM2, SEL1, FD1|
-|---|---|
-|**Pre-condizione**||
-|Il Volontario ha effettuato l'accesso alla piattaforma e i<br>lista dei Need aperti.|l Sistema mostra la|
-|**Flusso degli eventi**||
-
-
-
-
-
-<!-- Start of picture text -->
-1. Il Volontario interagisce con il comando di filtraggio della lista dei<br>Need.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>"Categoria", con l'elenco delle categorie di emergenza, e il campo<br>"Distanza massima (km)".<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  (Nessuna selezione)<br>Distanza massima (km)   (Campo vuoto)<br>4. Il Volontario clicca sul pulsante "Applica filtri".<br>Oracolo<br>Il filtraggio non va a buon fine. Il sistema rileva che non è stato inserito<br>alcun parametro, evidenzia i campi "Categoria" e "Distanza massima<br>(km)" e chiede di inserire almeno un criterio di filtraggio.<br><!-- End of picture text -->
-
-
-
-<!-- Start of picture text -->
-Nome  TC_GN1_3   Test Frame  CM2, SEL2, FD2<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la<br>lista dei Need aperti.<br>Flusso degli eventi<br><!-- End of picture text -->
+##### **Flusso degli eventi**
 
 1. Il Volontario interagisce con il comando di filtraggio della lista dei Need.
 
@@ -166,17 +182,59 @@ Nome  TC_GN1_3   Test Frame  CM2, SEL2, FD2<br>Pre-condizione<br>Il Volontario h
 |Input|Valore|
 |---|---|
 |Categoria|Alluvioni|
-|Distanza massima (km)|quindici|
+|Distanza massima (km)|15|
 
 
 
-   4. Il Volontario clicca sul pulsante "Applica filtri".
+4. Il Volontario clicca sul pulsante "Annulla".
 
-- **Oracolo**
+##### **Oracolo**
 
-- Il filtraggio non va a buon fine. Il sistema rileva che la distanza inserita non è un valore numerico, evidenzia il campo "Distanza massima (km)" e chiede la correzione del dato.
+Il filtraggio non va a buon fine. Il sistema chiude il modulo di filtraggio e mantiene visualizzata la lista dei Need aperti.
 
-|**Nome**|TC_GN1_4|**Test Frame**|CM2, SEL2, FD3,<br>VD1|
+|**Nome**<br>TC_GN1_2<br>**Test Frame**<br>CM2,|SEL1, FD1|
+|---|---|
+
+
+
+
+
+<!-- Start of picture text -->
+Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la<br>lista dei Need aperti.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della lista dei<br>Need.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>"Categoria", con l'elenco delle categorie di emergenza, e il campo<br>"Distanza massima (km)".<br>3. Il Volontario effettua la seguente scelta:<br>4. Il Volontario clicca sul pulsante "Applica filtri".<br>Oracolo<br>Il filtraggio non va a buon fine. Il sistema rileva che non è stato inserito<br>alcun parametro, evidenzia i campi "Categoria" e "Distanza massima<br>(km)" e chiede di inserire almeno un criterio di filtraggio.<br><!-- End of picture text -->
+
+|Input|Valore|
+|---|---|
+|Categoria|(Nessuna selezione)|
+|Distanza massima (km)|(Campo vuoto)|
+
+
+
+
+
+<!-- Start of picture text -->
+Nome  TC_GN1_3   Test Frame  CM2, SEL2, FD2<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la<br>lista dei Need aperti.<br>Flusso degli eventi<br><!-- End of picture text -->
+
+|**Nome**|TC_GN1_4<br>**Test Frame**|CM2, SEL2, FD3,<br>VD1|
+|---|---|---|
+||**Pre-condizione**||
+|Il Volontario ha|effettuato l'accesso alla piattaforma e i<br>lista dei Need aperti.|l Sistema mostra la|
+||**Flusso degli eventi**||
+
+
+
+
+
+<!-- Start of picture text -->
+1. Il Volontario interagisce con il comando di filtraggio della lista dei<br>Need.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>"Categoria", con l'elenco delle categorie di emergenza, e il campo<br>"Distanza massima (km)".<br>3. Il Volontario effettua la seguente scelta:<br>4. Il Volontario clicca sul pulsante "Applica filtri".<br>Oracolo<br>Il filtraggio non va a buon fine. Il sistema rileva che la distanza inserita è<br>minore o uguale a 0, evidenzia il campo "Distanza massima (km)" e<br>chiede la correzione del dato.<br><!-- End of picture text -->
+
+|Input|Valore|
+|---|---|
+|Categoria|Alluvioni|
+|Distanza massima (km)|-5|
+
+
+
+|**Nome**|TC_GN1_5|**Test Frame**|CM2, SEL2, FD3,<br>VD2, ERR1|
 |---|---|---|---|
 ||**Pre-**|**condizione**||
 |Il Volontario ha e|ffettuato l'accesso<br>lista dei|alla piattaforma e i<br>Need aperti.|l Sistema mostra la|
@@ -185,19 +243,11 @@ Nome  TC_GN1_3   Test Frame  CM2, SEL2, FD2<br>Pre-condizione<br>Il Volontario h
 
 ##### **Flusso degli eventi**
 
-|**Nome**|TC_GN1_5<br>**Test Frame**|CM2, SEL2, FD3,<br>VD2, ERR1|
-|---|---|---|
-||**Pre-condizione**||
-|Il Volontario ha|effettuato l'accesso alla piattaforma e i<br>lista dei Need aperti.|l Sistema mostra la|
-||**Flusso degli eventi**||
+1. Il Volontario interagisce con il comando di filtraggio della lista dei Need.
 
+2. Il sistema mostra un modulo per il filtraggio contenente il campo "Categoria", con l'elenco delle categorie di emergenza, e il campo "Distanza massima (km)".
 
-
-1. Il Volontario interagisce con il comando di filtraggio della lista dei Need. 
-
-2. Il sistema mostra un modulo per il filtraggio contenente il campo "Categoria", con l'elenco delle categorie di emergenza, e il campo "Distanza massima (km)". 
-
-3. Il Volontario effettua la seguente scelta: 
+3. Il Volontario effettua la seguente scelta:
 
 |Input|Valore|
 |---|---|
@@ -206,13 +256,13 @@ Nome  TC_GN1_3   Test Frame  CM2, SEL2, FD2<br>Pre-condizione<br>Il Volontario h
 
 
 
-4. Il Volontario clicca sul pulsante "Applica filtri". 
+4. Il Volontario clicca sul pulsante "Applica filtri".
 
-5. Il sistema tenta di recuperare i Need ma genera un errore tecnico (es. errore di connessione al database). 
+5. Il sistema tenta di recuperare i Need ma genera un errore tecnico (es. errore di connessione al database).
 
 ##### **Oracolo**
 
-Il filtraggio non va a buon fine. Il sistema rileva un errore durante il recupero dei Need, mostra un messaggio di errore che invita il Volontario a riprovare più tardi e mantiene visualizzata la lista dei Need aperti. 
+Il filtraggio non va a buon fine. Il sistema rileva un errore durante il recupero dei Need, mostra un messaggio di errore che invita il Volontario a riprovare più tardi e mantiene visualizzata la lista dei Need aperti.
 
 CM2, SEL2, FD3, **Nome** TC_GN1_6 **Test Frame** VD2, ERR2, QN1 **Pre-condizione**
 
@@ -299,7 +349,7 @@ Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la li
 
 4. Il Volontario clicca sul pulsante "Applica filtri".
 
-**Oracolo**
+##### **Oracolo**
 
 Il filtraggio va a buon fine. Il sistema mostra esclusivamente i Need aperti, di qualsiasi categoria, che distano non più di 15 km dalla posizione di riferimento indicata nel profilo del Volontario.
 
@@ -381,7 +431,7 @@ Nome  TC_GN2_2  Test Frame  VE2,FN1<br>Pre-condizione<br>Il pubblico amministrat
 
 
 
-2. Il pubblico amministratore clicca sul pulsante “Avanti” 
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
 |**Oracolo**|
 |---|
@@ -397,7 +447,10 @@ Nome  TC_GN2_2  Test Frame  VE2,FN1<br>Pre-condizione<br>Il pubblico amministrat
 
 
 
-1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+
+
+<!-- Start of picture text -->
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input<br>2. Il pubblico amministratore clicca sul pulsante “Avanti”<br>Oracolo<br>La pubblicazione del Need non prosegue, essendo che la lunghezza del<br>nome del Need è troppo breve.<br><!-- End of picture text -->
 
 |Input|Valore|
 |---|---|
@@ -411,10 +464,6 @@ Nome  TC_GN2_2  Test Frame  VE2,FN1<br>Pre-condizione<br>Il pubblico amministrat
 |Numero volontari richiesti|5|
 
 
-
-##### 2. Il pubblico amministratore clicca sul pulsante “Avanti”
-
-**Oracolo** La pubblicazione del Need non prosegue, essendo che la lunghezza del nome del Need è troppo breve.
 
 
 
@@ -821,11 +870,11 @@ La modifica del Need non prosegue. Il sistema rileva che la lunghezza dell’ind
 
 
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi). 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
 ##### **Flusso degli eventi**
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi): 
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
 
 |Input|Valore|
 |---|---|
@@ -844,22 +893,10 @@ La modifica del Need non prosegue. Il sistema rileva che la lunghezza dell’ind
 
 
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi). 
-
-##### **Flusso degli eventi**
-
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
-
 
 
 <!-- Start of picture text -->
-Input  Valore<br>Indirizzo del luogo  Via Ravegnana, 48018 Faenza<br>dell’intervento<br><!-- End of picture text -->
-
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”. 
-
-##### **Oracolo**
-
-La modifica del Need non prosegue. Il sistema rileva che il formato dell’indirizzo non è rispettato (numero civico assente), evidenzia il campo “Indirizzo del luogo dell’intervento”, richiede la correzione del dato e mantiene inalterate le informazioni precedenti del Need.
+Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati con valori validi).<br>Flusso degli eventi<br>1. Il Pubblico Amministratore modifica nel modulo precompilato il<br>seguente campo (lasciando invariati gli altri campi validi):<br>Input  Valore<br>Indirizzo del luogo  Via Ravegnana, 48018 Faenza<br>dell’intervento<br>2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.<br>Oracolo<br>La modifica del Need non prosegue. Il sistema rileva che il formato<br>dell’indirizzo non è rispettato (numero civico assente), evidenzia il<br>campo “Indirizzo del luogo dell’intervento”, richiede la correzione del<br>dato e mantiene inalterate le informazioni precedenti del Need.<br><!-- End of picture text -->
 
 
 
@@ -877,11 +914,11 @@ La modifica del Need non prosegue. Il sistema rileva che il CAP inserito non è 
 
 CM2, LN3, FN2, LI3, FI2, **Nome** TC_GN3_9 **Test Frame** LCAP2, LD1 **Pre-condizione**
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi). 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
 ##### **Flusso degli eventi**
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi): 
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
 
 
 
@@ -904,7 +941,7 @@ CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_10  Test Frame<br>LCAP2, LD2<br>Pre-con
 <!-- Start of picture text -->
 1. Il Pubblico Amministratore modifica nel modulo precompilato il<br>seguente campo (lasciando invariati gli altri campi validi):<br>Input  Valore<br>Descrizione  In seguito all’aggravarsi dell’alluvione<br>nella zona sud del Comune di Faenza è<br>richiesto supporto urgente per lo<br>sgombero del fango lungo tutta via<br>Ravegnana, inclusi gli accessi pedonali,<br>i cortili interni, le cantine allagate e le<br>aree di sosta limitrofe al fine di<br>consentire il transito dei mezzi di<br>soccorso.<br>2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.<br>Oracolo<br>La modifica del Need non prosegue. Il sistema rileva che la lunghezza<br>del campo “Descrizione” supera il limite massimo consentito di 256<br>caratteri, evidenzia il campo, richiede la correzione del dato e mantiene<br>inalterate le informazioni precedenti del Need.<br>CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_11  Test Frame<br>LCAP2, LD3, VG1<br>Pre-condizione<br>Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati con valori validi).<br>Flusso degli eventi<br>1. Il Pubblico Amministratore lascia vuoto il campo “Gravità”,<br>mantenendo validi gli altri campi:<br>Input  Valore<br>Gravità  (vuoto)<br>2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.<br>Oracolo<br><!-- End of picture text -->
 
-La modifica del Need non prosegue. Il sistema rileva che non è stato selezionato alcun livello di gravità, evidenzia il campo “Gravità”, richiede la selezione di un valore valido e mantiene inalterate le informazioni precedenti del Need. 
+La modifica del Need non prosegue. Il sistema rileva che non è stato selezionato alcun livello di gravità, evidenzia il campo “Gravità”, richiede la selezione di un valore valido e mantiene inalterate le informazioni precedenti del Need.
 
 
 
@@ -964,11 +1001,11 @@ CM2, LN3, FN2, LI3, FI2,<br>LCAP2, LD3, VG3, QC2, VC2,<br>Nome  TC_GN3_15  Test 
 
 ##### **Pre-condizione**
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati validi). Il mezzo “Motopompe” appartiene all’elenco dei mezzi consentiti, mentre “Jet privato” non vi appartiene. 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati validi). Il mezzo “Motopompe” appartiene all’elenco dei mezzi consentiti, mentre “Jet privato” non vi appartiene.
 
 ##### **Flusso degli eventi**
 
-1. Il Pubblico Amministratore imposta una selezione multipla contenente un mezzo valido e uno non ammesso, lasciando invariati gli altri campi validi: 
+1. Il Pubblico Amministratore imposta una selezione multipla contenente un mezzo valido e uno non ammesso, lasciando invariati gli altri campi validi:
 
 |Input|Valore|
 |---|---|
@@ -980,26 +1017,26 @@ Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di 
 
 ##### **Oracolo**
 
-La modifica del Need non prosegue. Il sistema rileva che almeno uno dei mezzi o delle attrezzature indicati non appartiene all’elenco ammesso, evidenzia il campo “Mezzi e attrezzature necessari”, richiede la correzione della selezione e mantiene inalterate le informazioni precedenti del Need. 
+La modifica del Need non prosegue. Il sistema rileva che almeno uno dei mezzi o delle attrezzature indicati non appartiene all’elenco ammesso, evidenzia il campo “Mezzi e attrezzature necessari”, richiede la correzione della selezione e mantiene inalterate le informazioni precedenti del Need.
 
-CM2, LN3, FN2, LI3, FI2, **Nome** TC_GN3_17 **Test Frame** LCAP2, LD3, VG3, QC2, VC2, QM2, VM2, QA2, FV1 **Pre-condizione** 
+CM2, LN3, FN2, LI3, FI2, **Nome** TC_GN3_17 **Test Frame** LCAP2, LD3, VG3, QC2, VC2, QM2, VM2, QA2, FV1 **Pre-condizione**
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi). 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
 ##### **Flusso degli eventi**
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo, lasciando invariati gli altri campi validi: 
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo, lasciando invariati gli altri campi validi:
 
 
 
 <!-- Start of picture text -->
 Input  Valore<br>Numero volontari  venti<br>richiesti<br><!-- End of picture text -->
 
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”. 
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
 
 ##### **Oracolo**
 
-La modifica del Need non prosegue. Il sistema rileva che il campo “Numero volontari richiesti” non rispetta il formato numerico intero richiesto, evidenzia il campo, richiede la correzione del dato e mantiene inalterate le informazioni precedenti del Need. 
+La modifica del Need non prosegue. Il sistema rileva che il campo “Numero volontari richiesti” non rispetta il formato numerico intero richiesto, evidenzia il campo, richiede la correzione del dato e mantiene inalterate le informazioni precedenti del Need.
 
 
 
@@ -1032,11 +1069,11 @@ CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_19  Test Frame  LCAP2, LD3, VG3, QC2, V
 <!-- Start of picture text -->
 CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_20  Test Frame  LCAP2, LD3, VG3, QC2, VC2,<br>QM2, VM2, QA2, FV2, VV3<br>Pre-condizione<br><!-- End of picture text -->
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi). 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
 ##### **Flusso degli eventi**
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi): 
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
 
 |Input|Valore|
 |---|---|
@@ -1045,7 +1082,7 @@ Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di 
 
 
 
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”. 
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
 
 ##### **Oracolo**
 
@@ -1056,7 +1093,7 @@ La modifica del Need non prosegue. Il sistema rileva che il numero di volontari 
 <!-- Start of picture text -->
 CM2, LN3, FN2, LI3, FI2,<br>LCAP2, LD3, VG3, QC2, VC2,<br>Nome  TC_GN3_21  Test Frame<br>QM2, VM2, QA2, FV2, VV5,<br>EC2, CF1<br>Pre-condizione<br>Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati con valori validi).<br>Flusso degli eventi<br><!-- End of picture text -->
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi): 
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
 
 
 
@@ -1072,16 +1109,16 @@ Il sistema torna al modulo di modifica conservando le modifiche inserite dal Pub
 <!-- Start of picture text -->
 CM2, LN3, FN2, LI3, FI2,<br>LCAP2, LD3, VG3, QC2, VC2,<br>Nome  TC_GN3_22  Test Frame<br>QM2, VM2, QA2, FV2, VV5,<br>EC2,CF2, ERR1<br>Pre-condizione<br>Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati validi). Il salvataggio delle modifiche è predisposto per<br>generare un errore tecnico (es. errore di connessione al database),<br>senza compromettere il caricamento iniziale del Need.<br>Flusso degli eventi<br><!-- End of picture text -->
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi): 
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
 
 
 
 <!-- Start of picture text -->
 Input  Valore<br>Numero volontari  20<br>richiesti<br><!-- End of picture text -->
 
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”. 
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
 
-3. Il sistema verifica la validità dei dati e mostra il riepilogo delle modifiche. 
+3. Il sistema verifica la validità dei dati e mostra il riepilogo delle modifiche.
 
 4. Il Pubblico Amministratore clicca sul pulsante “Conferma modifiche”.
 
@@ -1110,11 +1147,11 @@ CM2, LN3, FN2, LI3, FI2,<br>LCAP2, LD3, VG3, QC2, VC2,<br>Nome  TC_GN3_23  Test 
 
 
 
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”. 
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
 
-3. Il sistema verifica la validità dei dati e mostra il riepilogo delle modifiche. 
+3. Il sistema verifica la validità dei dati e mostra il riepilogo delle modifiche.
 
-4. Il Pubblico Amministratore clicca sul pulsante “Conferma modifiche”. 
+4. Il Pubblico Amministratore clicca sul pulsante “Conferma modifiche”.
 
 ##### **Oracolo**
 
@@ -1155,26 +1192,26 @@ La modifica del Need va a buon fine. Il sistema salva le modifiche, aggiorna la 
 
 
 
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto”, tutti i campi precompilati validi e salvataggio senza errori tecnici). 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto”, tutti i campi precompilati validi e salvataggio senza errori tecnici).
 
 ##### **Flusso degli eventi**
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato i seguenti campi (lasciando invariati gli altri campi validi): 
+1. Il Pubblico Amministratore modifica nel modulo precompilato i seguenti campi (lasciando invariati gli altri campi validi):
 
 
 
 <!-- Start of picture text -->
 Input  Valore<br>Competenze  Primo soccorso, Lavoro di squadra<br>richieste<br>Mezzi e attrezzature  Sacchi di sabbia, Motopompe<br>necessari<br>Numero volontari  20<br>richiesti<br><!-- End of picture text -->
 
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”. 
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
 
-3. Il sistema verifica la validità dei dati e mostra il riepilogo delle modifiche. 
+3. Il sistema verifica la validità dei dati e mostra il riepilogo delle modifiche.
 
-4. Il Pubblico Amministratore clicca sul pulsante “Conferma modifiche”. 
+4. Il Pubblico Amministratore clicca sul pulsante “Conferma modifiche”.
 
 ##### **Oracolo**
 
-La modifica del Need va a buon fine. Il sistema salva le modifiche (competenze “Primo soccorso” e “Lavoro di squadra”, mezzi “Sacchi di sabbia” e “Motopompe”, 20 volontari richiesti), aggiorna la copertura da 10/10 a 10/20 riportando il Need dallo stato “coperto” allo stato “aperto”, lascia invariata l’emergenza associata, rende visibili le informazioni aggiornate ai volontari e mostra un messaggio di conferma. 
+La modifica del Need va a buon fine. Il sistema salva le modifiche (competenze “Primo soccorso” e “Lavoro di squadra”, mezzi “Sacchi di sabbia” e “Motopompe”, 20 volontari richiesti), aggiorna la copertura da 10/10 a 10/20 riportando il Need dallo stato “coperto” allo stato “aperto”, lascia invariata l’emergenza associata, rende visibili le informazioni aggiornate ai volontari e mostra un messaggio di conferma.
 
 
 
@@ -1191,116 +1228,120 @@ CM2, LN3, FN2, LI3, FI2,<br>LCAP2, LD3, VG3, QC2, VC2,<br>Nome  TC_GN3_26  Test 
 
 
 <!-- Start of picture text -->
-TC_GN4_1  QCO1<br>Nome  Test Frame<br>Pre-condizione<br>Il pubblico amministratore si trova nella lista dei need da lui pubblicati.<br>Flusso degli eventi<br>1. Il pubblico amministratore clicca sul pulsante “Chiudi Need”.<br>Oracolo<br>La chiusura non occorre e il Sistema segnala al Pubblico Amministratore<br>che non tutti i volontari assegnati hanno effettuato il check-out.<br>TC_GN4_2  QCO2<br>Nome  Test Frame<br>Pre-condizione<br><!-- End of picture text -->
+TC_GN6_1  QCO1<br>Nome  Test Frame<br>Pre-condizione<br>Il pubblico amministratore si trova nella lista dei need da lui pubblicati.<br>Flusso degli eventi<br>1. Il pubblico amministratore clicca sul pulsante “Chiudi Need”.<br>Oracolo<br>La chiusura non occorre e il Sistema segnala al Pubblico Amministratore<br>che non tutti i volontari assegnati hanno effettuato il check-out.<br>TC_GN6_2<br>Nome  Test Frame  QCO2, ACU1<br>Pre-condizione<br><!-- End of picture text -->
 
 
 
 <!-- Start of picture text -->
-Il pubblico amministratore si trova nella lista dei need da lui pubblicati<br>Flusso degli eventi<br>1. Il pubblico amministratore clicca sul pulsante “Chiudi Need”.<br>Oracolo<br>   Il need viene chiuso con successo.<br><!-- End of picture text -->
+Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need<br>Flusso degli eventi<br>1. Il pubblico amministratore clicca sul pulsante “Annulla”.<br>Oracolo<br>   Il need non viene chiuso e si torna alla schermata di chiusura precedente.<br><!-- End of picture text -->
 
 
 
 <!-- Start of picture text -->
-1.3 - Gestione Profili<br><!-- End of picture text -->
+TC_GN6_3  QCO2, ACU2, FC1<br>Nome  Test Frame<br>Pre-condizione<br>Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.<br>Flusso degli eventi<br>1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”<br>Oracolo<br>  Il need non viene chiuso e il Sistema mostra un messaggio di errore<br>generale. Rimanda poi il Pubblico Amministratore alla schermata di<br>chiusura need.<br>TC_GN6_4  QCO2, ACU2, FC2,<br>Nome  Test Frame<br>GV1<br>Pre-condizione<br>Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.<br><!-- End of picture text -->
+
+**Flusso degli eventi** 1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”. **Oracolo** Il need non viene chiuso e il sistema mostra un messaggio che indica che il valore della gravità del need è inatteso. Rimanda poi il Pubblico Amministratore alla schermata di chiusura need.
 
 
 
 <!-- Start of picture text -->
-1.3.1 Login Volontario<br><!-- End of picture text -->
+TC_GN6_5  QCO2, ACU2, FC2,<br>Nome  Test Frame<br>GV2<br>Pre-condizione<br>Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.<br>Flusso degli eventi<br>1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”.<br>Oracolo<br>   Il need viene chiuso con successo e ai volontari assegnati vengono dati 10<br>punti.<br>TC_GN6_6  QCO2, ACU2, FC2,<br>Nome  Test Frame<br>GV3<br>Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.<br>Flusso degli eventi<br><!-- End of picture text -->
 
+1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”. 2. **Oracolo** Il need viene chiuso con successo e ai volontari assegnati vengono dati 20 punti. Il pubblico amministratore si trova nella schermata di conferma della chiusura del need.
 
-
-<!-- Start of picture text -->
-Nome TC_GPR_1  Test Frame FE1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input:<br>Input Valore<br>E-mail  mario.rossi@gmail<br>Password  Password123!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br><!-- End of picture text -->
-
-L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito non rispetta il formato previsto. Il sistema evidenzia l'errore nel campo "E-mail" e impedisce l'accesso.
-
-
-
-<!-- Start of picture text -->
-Nome TC_GPR_2  Test Frame FE2, LE1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito è troppo<br>corto (inferiore a 6 caratteri). Il sistema segnala l'errore di lunghezza sul campo "E-<br>mail" e impedisce l'accesso.<br><!-- End of picture text -->
-
-|**Flusso degli eventi**|
+|**Nome**<br>TC_GN6_7<br>**Test Frame**<br>QCO2, ACU2, FC2,<br>GV4|
 |---|
-|1. Il Volontario inserisce nel modulo di login i seguenti input:|
-|**Input**<br>**Valore**|
-|E-mail<br>a@b.c|
+|**Pre-condizione**|
+|Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.|
+|**Flusso degli eventi**|
+|1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”.|
+|**Oracolo**|
+|Il need viene chiuso con successo e ai volontari assegnati vengono dati<br>30 punti.|
+
+
+
+1.3 - Gestione Profili
+
+1.3.1 Login Volontario
+
+|**Nome**|TC_GPR_1<br>**Test Frame**<br>**Pre-condizione**|FE1|
+|---|---|---|
+
+
+
+Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato l'accesso e si trova nella sezione di autenticazione (Login).
+
+**Flusso degli eventi**
+
+|1. Il Volontario inserisce nel modulo di login i seguenti input:<br>**Input**<br>**Valore**|
+|---|
+|E-mail<br>mario.rossi@gmail|
 |Password<br>Password123!|
 |2. Il Volontario clicca sul pulsante "Accedi".<br>**Oracolo**|
 
 
 
-**Nome** TC_GPR_3 **Test Frame** FE2, LE2
+L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito non rispetta il formato previsto. Il sistema evidenzia l'errore nel campo "E-mail" e impedisce l'accesso.
 
-**Pre-condizione**
+|**Nome**|TC_GPR_2<br>**Test Frame**<br>FE2, LE1<br>**Pre-condizione**|
+|---|---|
+
+
 
 Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato l'accesso e si trova nella sezione di autenticazione (Login).
 
-|**Flusso degli eventi**|
+|**Fluss**<br>lontario inserisce nel modulo di|**o degli eventi**<br>login i seguen|
+|---|---|
+|**Input**|**Valore**|
+|E-mail|a@b.c|
+
+
+
+1. Il Volontario inserisce nel modulo di login i seguenti input:
+
+Password Password123!
+
+2. Il Volontario clicca sul pulsante "Accedi".
+
+**Oracolo**
+
+L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito è troppo corto (inferiore a 6 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Email" e impedisce l'accesso.
+
+|**Nome**<br>TC_GPR_3<br>**Test Frame**<br>FE2, LE2|
 |---|
+|**Pre-condizione**|
+|Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>**Flusso degli eventi**|
 |1. Il Volontario inserisce nel modulo di login i seguenti input:|
 |**Input**<br>**Valore**|
 |E-mail<br>mario.rossi.volontario.protezione.civile.c<br>ampania.emergenza.raduna.piattaform<br>a.nazionale.soccorso.volontariato.organi<br>zzazione.territoriale.italiana.comune.di.s<br>alerno.servizio.emergenze.ambientali.c<br>oordinamento.risorse.operative.italia.lu<br>ngo255@raduna.it|
 |Password<br>Password123!|
-|2. Il Volontario clicca sul pulsante "Accedi".|
-|**Oracolo**|
+|2. Il Volontario clicca sul pulsante "Accedi".<br>**Oracolo**|
 
 
 
 L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito è troppo lungo (superiore a 254 caratteri). Il sistema segnala l'errore di lunghezza sul campo "E-mail" e impedisce l'accesso.
 
-|**Nome**<br>TC_GPR_4<br>**Test Frame**<br>FE2, LE3, LP1|
-|---|
-|**Pre-condizione**|
-|Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>**Flusso degli eventi**|
 
 
-
-##### 1. Il Volontario inserisce nel modulo di login i seguenti input:
-
-|**Input**<br>**Valore**|
-|---|
-|E-mail<br>mario.rossi@gmail.com|
-|Password<br>Pass12!|
-|lontario clicca sul pulsante "Accedi".<br>**Oracolo**|
-
-
-
-|2. Il Volontario clicca sul pulsante "Accedi".|
-|---|
-
-
-
-L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta (inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password" e impedisce l'accesso. 
+<!-- Start of picture text -->
+Nome TC_GPR_4  Test Frame FE2, LE3, LP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input: put: ut:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>Password  Pass12!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta<br>(inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password"<br>e impedisce l'accesso.<br><!-- End of picture text -->
 
 
 
 <!-- Start of picture text -->
-Nome TC_GPR_5  Test Frame FE2, LE3, LP2<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>PasswordSicura123!PasswordSicura123!<br>Password<br>PasswordSicura123!PasswordSicura123!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br><!-- End of picture text -->
+Nome TC_GPR_4  Test Frame FE2, LE3, LP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input: put: ut:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>Password  Pass12!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta<br>(inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password"<br>e impedisce l'accesso.<br><!-- End of picture text -->
 
-L'autenticazione non va a buon fine, essendo che la password inserita è troppo lunga (superiore a 64 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password" e impedisce l'accesso.
-
-
-
-<!-- Start of picture text -->
-Nome TC_GPR_6  Test Frame FE2, LE3, LP3, EE1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>L'autenticazione non va a buon fine, essendo che l'e-mail inserita non è associata ad<br>alcun volontario registrato nel sistema. Il sistema mostra il messaggio generico<br>"Credenziali errate" senza rivelare quale campo sia errato.<br><!-- End of picture text -->
-
-|**Flu**|**sso degli eventi**|
-|---|---|
-|1. Il Volontario inserisce nel modulo d|i login i seguenti input:|
-|**Input**|**Valore**|
-|E-mail|utente.non.registrato@gmail.com|
-|Password|Password123!|
-|2. Il Volontario clicca sul pulsante "Ac|cedi".<br>**Oracolo**|
-
-
+**Nome** TC_GPR_5 **Test Frame** FE2, LE3, LP2
 
 
 
 <!-- Start of picture text -->
-FE2, LE3, LP3, EE2,<br>Nome TC_GPR_7  Test Frame<br>CP1<br><!-- End of picture text -->
+Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>PasswordSicura123!PasswordSicura123!<br>Password<br>PasswordSicura123!PasswordSicura123!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo lunga<br>(superiore a 64 caratteri). Il sistema segnala l'errore di lunghezza sul campo<br>"Password" e impedisce l'accesso.<br><!-- End of picture text -->
 
-##### **Pre-condizione**
+|**Nome**|TC_GPR_6<br>**Test Frame**<br>**Pre-condizione**|FE2, LE3, LP3, EE1|
+|---|---|---|
+
+
 
 Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato l'accesso e si trova nella sezione di autenticazione (Login).
 
@@ -1308,23 +1349,41 @@ Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato
 |---|
 |1. Il Volontario inserisce nel modulo di login i seguenti input:|
 |**Input**<br>**Valore**|
-|E-mail<br>mario.rossi@gmail.com|
-|Password<br>PasswordSbagliata99!|
-|2. Il Volontario clicca sul pulsante "Accedi".<br>**Oracolo**|
+|E-mail<br>utente.non.registrato@gmail.com|
+|Password<br>Password123!|
 
 
 
-L'autenticazione non va a buon fine, essendo che la password inserita non corrisponde all'e-mail del volontario registrato. Il sistema mostra il messaggio generico "Credenziali errate" senza rivelare quale campo sia errato. 
+2. Il Volontario clicca sul pulsante "Accedi".
+
+**Oracolo** L'autenticazione non va a buon fine, essendo che l'e-mail inserita non è associata ad alcun volontario registrato nel sistema. Il sistema mostra il messaggio generico "Credenziali errate" senza rivelare quale campo sia errato.
 
 
 
 <!-- Start of picture text -->
-FE2, LE3, LP3, EE2,<br>Nome TC_GPR_8  Test Frame<br>CP2<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br><!-- End of picture text -->
+FE2, LE3, LP3, EE2,<br>Nome TC_GPR_7  Test Frame<br>CP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>Password  PasswordSbagliata99!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita non<br>corrisponde all'e-mail del volontario registrato. Il sistema mostra il messaggio<br>generico "Credenziali errate" senza rivelare quale campo sia errato.<br><!-- End of picture text -->
 
-|**Fluss**|**o degli eventi**|
-|---|---|
-|1. Il Volontario inserisce nel modulo di|login i seguenti input:|
+
+
+<!-- Start of picture text -->
+FE2, LE3, LP3, EE2,<br>Nome TC_GPR_7  Test Frame<br>CP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>Password  PasswordSbagliata99!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita non<br>corrisponde all'e-mail del volontario registrato. Il sistema mostra il messaggio<br>generico "Credenziali errate" senza rivelare quale campo sia errato.<br><!-- End of picture text -->
+
+|**Nome**|TC_GPR_8<br>**Test Frame**<br>**Pre-condizione**|FE2, LE3, LP3, EE2,<br>CP2|
+|---|---|---|
+
+
+
+Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato l'accesso e si trova nella sezione di autenticazione (Login).
+
+|**Flusso degli eventi**|
+|---|
+
+
+
+1. Il Volontario inserisce nel modulo di login i seguenti input:
+
 |**Input**|**Valore**|
+|---|---|
 |E-mail|mario.rossi@gmail.com|
 |Password|Password123!|
 
@@ -1332,5 +1391,6 @@ FE2, LE3, LP3, EE2,<br>Nome TC_GPR_8  Test Frame<br>CP2<br>Pre-condizione<br>Il 
 
 2. Il Volontario clicca sul pulsante "Accedi".
 
-**Oracolo** L'autenticazione procede e va a buon fine. Il sistema verifica positivamente le credenziali, avvia la sessione autenticando il Volontario e lo reindirizza alla propria area personale.
+##### **Oracolo**
 
+L'autenticazione procede e va a buon fine. Il sistema verifica positivamente le credenziali, avvia la sessione autenticando il Volontario e lo reindirizza alla propria area personale.
