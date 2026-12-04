@@ -23,6 +23,7 @@ import it.unisa.c16.raduna.model.NeedInLista;
 import it.unisa.c16.raduna.service.DistanzaService;
 import it.unisa.c16.raduna.service.LoginInputValidator;
 import it.unisa.c16.raduna.service.VisualizzazioneNeedService;
+import it.unisa.c16.raduna.storage.CategoriaDao;
 import it.unisa.c16.raduna.storage.NeedDao;
 import it.unisa.c16.raduna.storage.UtenteDao;
 import it.unisa.c16.raduna.storage.ZonaCapDao;
@@ -59,6 +60,9 @@ class VisualizzazioneNeedControlTest {
 
     @MockitoSpyBean
     private VisualizzazioneNeedService service;
+
+    @MockitoBean
+    private CategoriaDao categoriaDao;
 
     @MockitoBean
     private NeedDao needDao;
