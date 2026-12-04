@@ -18,7 +18,7 @@
            class="messaggio messaggio-errore mb-6"
            role="alert"></p>
 
-        <div class="grid gap-6 lg:grid-cols-3 lg:items-start">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
             <div class="lg:col-span-2 space-y-6">
                 <div th:if="${classificaDisponibile and #lists.isEmpty(classifica) and !filtroAttivo}"
                      class="stato-vuoto" role="status">
@@ -97,7 +97,7 @@
                                 Primo classificato
                             </p>
                             <p class="text-sm text-primary-soft"
-                               th:text="|${#lists.size(classifica)} volontari in classifica|">
+                               th:text="${#lists.size(classifica) == 1 ? '1 volontario in classifica' : #lists.size(classifica) + ' volontari in classifica'}">
                                 Volontari in classifica
                             </p>
                         </div>
