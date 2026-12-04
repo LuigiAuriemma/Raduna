@@ -204,10 +204,10 @@ ollama serve
 Con il servizio attivo, scaricare il modello:
 
 ```text
-ollama pull qwen2.5:3b
+ollama pull gemma3:4b
 ```
 
-Il chatbot usa per impostazione predefinita `http://localhost:11434/api/generate`, il modello `qwen2.5:3b` e un timeout di 2500 ms. Le variabili `RADUNA_AI_URL`, `RADUNA_AI_MODEL` e `RADUNA_AI_TIMEOUT_MS` consentono di modificare questi valori; per sicurezza l'URL configurato deve restare su `localhost`, `127.0.0.1` o `::1`.
+Il chatbot usa per impostazione predefinita `http://localhost:11434/api/generate`, il modello `gemma3:4b` e un timeout di 2500 ms. Le variabili `RADUNA_AI_URL`, `RADUNA_AI_MODEL` e `RADUNA_AI_TIMEOUT_MS` consentono di modificare questi valori; per sicurezza l'URL configurato deve restare su `localhost`, `127.0.0.1` o `::1`.
 
 ### Invio email (SMTP)
 
