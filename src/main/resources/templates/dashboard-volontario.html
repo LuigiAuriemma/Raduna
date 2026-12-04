@@ -1,24 +1,71 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard volontario</title>
-</head>
+<head th:replace="~{fragments/base :: head('Dashboard volontario')}"></head>
 <body>
-<main>
-    <div th:replace="~{fragments/logout :: logout}"></div>
-    <h1>Dashboard volontario</h1>
-    <p>Accesso effettuato correttamente.</p>
-    <p>
-        <a th:href="@{/volontario/emergenze-attive}">Visualizza emergenze attive</a>
-    </p>
-    <p>
-        <a th:href="@{/volontario/partecipazioni}">Visualizza partecipazioni</a>
-    </p>
-    <p>
-        <a th:href="@{/volontario/chatbot}">Consulta Raduna AI Advisor</a>
-    </p>
-</main>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('dashboard')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Dashboard volontario</h1>
+                <p class="sottotitolo">Accesso effettuato correttamente.</p>
+            </div>
+        </div>
+
+        <div class="grid max-w-4xl gap-5 sm:grid-cols-2">
+            <a th:href="@{/volontario/needs}"
+               class="scheda-evidenza flex items-center gap-4 hover:bg-primary-hover sm:col-span-2">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-xl font-semibold">Trova un Need</span>
+                    <span class="mt-1 block">Cerca i Need aperti e candidati.</span>
+                </span>
+            </a>
+            <a th:href="@{/volontario/emergenze-attive}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Visualizza emergenze attive</span>
+                    <span class="mt-1 block text-muted">Le emergenze in corso e i loro Need.</span>
+                </span>
+            </a>
+            <a th:href="@{/volontario/partecipazioni}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Visualizza partecipazioni</span>
+                    <span class="mt-1 block text-muted">Le tue candidature e i tuoi incarichi.</span>
+                </span>
+            </a>
+            <a th:href="@{/volontario/scoreboard}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('scoreboard')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Visualizza Scoreboard</span>
+                    <span class="mt-1 block text-muted">La classifica dei volontari.</span>
+                </span>
+            </a>
+            <a th:href="@{/volontario/chatbot}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('attrezzatura')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Consulta Raduna AI Advisor</span>
+                    <span class="mt-1 block text-muted">Indicazioni per prepararti a un Need.</span>
+                </span>
+            </a>
+        </div>
+    </main>
+</div>
 </body>
 </html>

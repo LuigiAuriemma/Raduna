@@ -1,84 +1,107 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Registrazione volontario</title>
-    <style>
-        .is-invalid {
-            border: 2px solid #b00020;
-        }
-    </style>
-</head>
+<head th:replace="~{fragments/base :: head('Registrazione volontario')}"></head>
 <body>
-<main>
-    <h1>Registrazione volontario</h1>
+<header th:replace="~{fragments/base :: intestazione(false)}"></header>
+<main class="pagina-stretta">
+    <div class="testata">
+        <div>
+            <h1>Registrazione volontario</h1>
+            <p class="sottotitolo">Il tuo tempo può fare la differenza.</p>
+        </div>
+    </div>
 
-    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+    <p th:if="${errore}" th:text="${errore}" class="messaggio messaggio-errore mb-4" role="alert"></p>
 
-    <form th:action="@{/volontario/registrazione}" th:object="${form}" method="post">
-        <label for="nome">Nome</label>
-        <input id="nome" type="text" th:field="*{nome}" maxlength="45" required
-               th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+    <form th:action="@{/volontario/registrazione}" th:object="${form}" method="post"
+          class="scheda space-y-5">
+        <div>
+            <label class="etichetta" for="nome">Nome</label>
+            <input class="campo" id="nome" type="text" th:field="*{nome}" maxlength="45" required
+                   th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+        </div>
 
-        <label for="cognome">Cognome</label>
-        <input id="cognome" type="text" th:field="*{cognome}" maxlength="45" required
-               th:classappend="${campoErrore == 'cognome'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'cognome'} ? 'true'">
+        <div>
+            <label class="etichetta" for="cognome">Cognome</label>
+            <input class="campo" id="cognome" type="text" th:field="*{cognome}" maxlength="45" required
+                   th:classappend="${campoErrore == 'cognome'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'cognome'} ? 'true'">
+        </div>
 
-        <label for="email">Email</label>
-        <input id="email" type="email" th:field="*{email}" minlength="6" maxlength="45" required
-               autocomplete="username"
-               th:classappend="${campoErrore == 'email'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'email'} ? 'true'">
+        <div>
+            <label class="etichetta" for="email">Email</label>
+            <input class="campo" id="email" type="email" th:field="*{email}" minlength="6" maxlength="45" required
+                   autocomplete="username"
+                   th:classappend="${campoErrore == 'email'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'email'} ? 'true'">
+        </div>
 
-        <label for="password">Password</label>
-        <input id="password" type="password" th:field="*{password}" minlength="8" maxlength="64"
-               autocomplete="new-password" required
-               th:classappend="${campoErrore == 'password'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'password'} ? 'true'">
+        <div>
+            <label class="etichetta" for="password">Password</label>
+            <input class="campo" id="password" type="password" th:field="*{password}" minlength="8" maxlength="64"
+                   autocomplete="new-password" required
+                   th:classappend="${campoErrore == 'password'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'password'} ? 'true'">
+        </div>
 
-        <label for="contattoEmergenza">Contatto di emergenza</label>
-        <input id="contattoEmergenza" type="text" th:field="*{contattoEmergenza}"
-               maxlength="45" required
-               th:classappend="${campoErrore == 'contattoEmergenza'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'contattoEmergenza'} ? 'true'">
+        <div>
+            <label class="etichetta" for="contattoEmergenza">Contatto di emergenza</label>
+            <input class="campo" id="contattoEmergenza" type="text" th:field="*{contattoEmergenza}"
+                   maxlength="45" required
+                   th:classappend="${campoErrore == 'contattoEmergenza'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'contattoEmergenza'} ? 'true'">
+        </div>
 
-        <label for="recapitoTelefonico">Recapito telefonico</label>
-        <input id="recapitoTelefonico" type="tel" th:field="*{recapitoTelefonico}"
-               maxlength="45" required
-               th:classappend="${campoErrore == 'recapitoTelefonico'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'recapitoTelefonico'} ? 'true'">
+        <div>
+            <label class="etichetta" for="recapitoTelefonico">Recapito telefonico</label>
+            <input class="campo" id="recapitoTelefonico" type="tel" th:field="*{recapitoTelefonico}"
+                   maxlength="45" required
+                   th:classappend="${campoErrore == 'recapitoTelefonico'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'recapitoTelefonico'} ? 'true'">
+        </div>
 
-        <label for="posizioneRiferimento">Posizione di riferimento</label>
-        <textarea id="posizioneRiferimento" th:field="*{posizioneRiferimento}"
-                  rows="3" required
-                  th:classappend="${campoErrore == 'posizioneRiferimento'} ? 'is-invalid'"
-                  th:attr="aria-invalid=${campoErrore == 'posizioneRiferimento'} ? 'true'"></textarea>
+        <div>
+            <label class="etichetta" for="posizioneRiferimento">Posizione di riferimento</label>
+            <textarea class="campo" id="posizioneRiferimento" th:field="*{posizioneRiferimento}"
+                      rows="3" required
+                      th:classappend="${campoErrore == 'posizioneRiferimento'} ? 'is-invalid'"
+                      th:attr="aria-invalid=${campoErrore == 'posizioneRiferimento'} ? 'true'"></textarea>
+        </div>
 
-        <label for="raggioDisponibilita">Raggio di disponibilità (km)</label>
-        <input id="raggioDisponibilita" type="number" th:field="*{raggioDisponibilita}"
-               min="1" step="1" required
-               th:classappend="${campoErrore == 'raggioDisponibilita'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'raggioDisponibilita'} ? 'true'">
+        <div>
+            <label class="etichetta" for="raggioDisponibilita">Raggio di disponibilità (km)</label>
+            <input class="campo" id="raggioDisponibilita" type="number" th:field="*{raggioDisponibilita}"
+                   min="1" step="1" required
+                   th:classappend="${campoErrore == 'raggioDisponibilita'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'raggioDisponibilita'} ? 'true'">
+        </div>
 
-        <label for="competenze">Competenze possedute</label>
-        <textarea id="competenze" th:field="*{competenze}" rows="3"
-                  aria-describedby="competenzeAiuto"
-                  th:classappend="${campoErrore == 'competenze'} ? 'is-invalid'"
-                  th:attr="aria-invalid=${campoErrore == 'competenze'} ? 'true'"></textarea>
-        <small id="competenzeAiuto">Separa le competenze con una virgola.</small>
+        <div>
+            <label class="etichetta" for="competenze">Competenze possedute</label>
+            <textarea class="campo" id="competenze" th:field="*{competenze}" rows="3"
+                      aria-describedby="competenzeAiuto"
+                      th:classappend="${campoErrore == 'competenze'} ? 'is-invalid'"
+                      th:attr="aria-invalid=${campoErrore == 'competenze'} ? 'true'"></textarea>
+            <small class="aiuto" id="competenzeAiuto">Separa le competenze con una virgola.</small>
+        </div>
 
-        <label for="mezziPosseduti">Mezzi posseduti</label>
-        <textarea id="mezziPosseduti" th:field="*{mezziPosseduti}" rows="3"
-                  aria-describedby="mezziAiuto"
-                  th:classappend="${campoErrore == 'mezziPosseduti'} ? 'is-invalid'"
-                  th:attr="aria-invalid=${campoErrore == 'mezziPosseduti'} ? 'true'"></textarea>
-        <small id="mezziAiuto">Separa i mezzi con una virgola.</small>
+        <div>
+            <label class="etichetta" for="mezziPosseduti">Mezzi posseduti</label>
+            <textarea class="campo" id="mezziPosseduti" th:field="*{mezziPosseduti}" rows="3"
+                      aria-describedby="mezziAiuto"
+                      th:classappend="${campoErrore == 'mezziPosseduti'} ? 'is-invalid'"
+                      th:attr="aria-invalid=${campoErrore == 'mezziPosseduti'} ? 'true'"></textarea>
+            <small class="aiuto" id="mezziAiuto">Separa i mezzi con una virgola.</small>
+        </div>
 
-        <button type="submit">Registrati</button>
+        <button type="submit" class="btn btn-primario w-full">Registrati</button>
     </form>
+
+    <p class="mt-6 text-center">
+        Hai già un account?
+        <a th:href="@{/login}" class="collegamento">Accedi</a>
+    </p>
 </main>
 </body>
 </html>

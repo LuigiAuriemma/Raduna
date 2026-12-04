@@ -1,30 +1,51 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dashboard pubblico amministratore</title>
-</head>
+<head th:replace="~{fragments/base :: head('Dashboard pubblico amministratore')}"></head>
 <body>
-<main>
-    <div th:replace="~{fragments/logout :: logout}"></div>
-    <h1>Dashboard pubblico amministratore</h1>
-    <p>Benvenuto in Raduna</p>
-    <p>
-        <a th:href="@{/pubblico-amministratore/needs}">
-            Visualizza i Need del tuo ente
-        </a>
-    </p>
-    <p>
-        <a th:href="@{/pubblico-amministratore/emergenze}">
-            Visualizza le emergenze del tuo ente
-        </a>
-    </p>
-    <p>
-        <a th:href="@{/pubblico-amministratore/needs/nuovo}">
-            Pubblica un nuovo Need
-        </a>
-    </p>
-</main>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuAmministratore('dashboard')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Dashboard pubblico amministratore</h1>
+                <p class="sottotitolo">Benvenuto in Raduna</p>
+            </div>
+        </div>
+
+        <div class="grid max-w-4xl gap-5 sm:grid-cols-2">
+            <a th:href="@{/pubblico-amministratore/needs/nuovo}"
+               class="scheda-evidenza flex items-center gap-4 hover:bg-primary-hover sm:col-span-2">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('aggiungi')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-xl font-semibold">Pubblica un nuovo Need</span>
+                    <span class="mt-1 block">Richiedi volontari per un’emergenza attiva.</span>
+                </span>
+            </a>
+            <a th:href="@{/pubblico-amministratore/needs}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Visualizza i Need del tuo ente</span>
+                    <span class="mt-1 block text-muted">Copertura, check-out e chiusura.</span>
+                </span>
+            </a>
+            <a th:href="@{/pubblico-amministratore/emergenze}"
+               class="scheda flex items-center gap-4 hover:border-primary">
+                <span class="riquadro-icona size-14 p-3 text-primary">
+                    <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-lg font-semibold">Visualizza le emergenze del tuo ente</span>
+                    <span class="mt-1 block text-muted">Modifica, risorse e valutazione finale.</span>
+                </span>
+            </a>
+        </div>
+    </main>
+</div>
 </body>
 </html>
