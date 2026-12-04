@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import it.unisa.c16.raduna.config.SecurityConfiguration;
 import it.unisa.c16.raduna.service.RegistrazioneException;
 import it.unisa.c16.raduna.service.RegistrazionePubblicoAmministratoreService;
+import it.unisa.c16.raduna.service.LoginInputValidator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,12 +27,13 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
 @WebMvcTest(controllers = AccessoPubblicoAmministratoreControl.class)
-@Import(SecurityConfiguration.class)
+@Import({SecurityConfiguration.class, LoginInputValidator.class})
 class AccessoPubblicoAmministratoreControlTest {
 
     private static final String REGISTRATION_URL = "/pubblico-amministratore/registrazione";
@@ -49,6 +51,9 @@ class AccessoPubblicoAmministratoreControlTest {
 
     @MockitoBean
     private RegistrazionePubblicoAmministratoreService service;
+
+    @MockitoBean
+    private UserDetailsService userDetailsService;
 
     @Test
     @DisplayName("TC_GPR7_32 GET pubblico mostra il form con token CSRF")

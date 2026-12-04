@@ -14,10 +14,29 @@
             Torna alla dashboard
         </a>
     </p>
+    <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>
+    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+    <ul th:if="${!#lists.isEmpty(volontariSenzaCheckout)}" role="alert">
+        <li th:each="volontario : ${volontariSenzaCheckout}"
+            th:text="${volontario}"></li>
+    </ul>
+    <p>
+        <a th:href="@{/pubblico-amministratore/needs/nuovo}">
+            Pubblica un nuovo Need
+        </a>
+    </p>
     <p th:if="${#lists.isEmpty(needs)}" role="status">
         Non ci sono Need pubblicati per il tuo ente.
     </p>
-    <table th:unless="${#lists.isEmpty(needs)}">
+    <p id="errore-aggiornamento-copertura"
+       data-errore-aggiornamento-copertura
+       role="alert"
+       hidden>
+        Impossibile aggiornare la copertura dei Need. Riprovo automaticamente.
+    </p>
+    <table id="lista-needs"
+           th:unless="${#lists.isEmpty(needs)}"
+           th:data-copertura-url="@{/pubblico-amministratore/needs/copertura}">
         <thead>
         <tr>
             <th scope="col">ID</th>
@@ -27,24 +46,36 @@
             <th scope="col">Gravità</th>
             <th scope="col">Volontari assegnati / richiesti</th>
             <th scope="col">Stato</th>
+            <th scope="col">Azioni</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="need : ${needs}">
+        <tr th:each="need : ${needs}" th:data-need-id="${need.idNeed}">
             <td th:text="${need.idNeed}"></td>
             <td th:text="${need.nome}"></td>
             <td th:text="${need.nomeEmergenza}"></td>
             <td th:text="${need.indirizzoIntervento}"></td>
             <td th:text="${need.gravita}"></td>
             <td>
-                <span th:text="${need.numeroVolontariAssegnati}"></span>
+                <span data-volontari-assegnati
+                      th:text="${need.numeroVolontariAssegnati}"></span>
                 /
-                <span th:text="${need.numeroVolontariRichiesti}"></span>
+                <span data-volontari-richiesti
+                      th:text="${need.numeroVolontariRichiesti}"></span>
             </td>
-            <td th:text="${need.stato}"></td>
+            <td data-stato-need th:text="${need.stato}"></td>
+            <td>
+                <form th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
+                      th:action="@{/pubblico-amministratore/needs/{idNeed}/chiudi(idNeed=${need.idNeed})}"
+                      method="post"
+                      onsubmit="return confirm('Confermi la chiusura del Need?');">
+                    <button type="submit">Chiudi Need</button>
+                </form>
+            </td>
         </tr>
         </tbody>
     </table>
 </main>
+<script th:src="@{/js/aggiornamento-copertura-need.js}" defer></script>
 </body>
 </html>

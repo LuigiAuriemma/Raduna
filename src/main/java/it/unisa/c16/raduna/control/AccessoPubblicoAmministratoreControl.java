@@ -33,6 +33,26 @@ public class AccessoPubblicoAmministratoreControl {
             model.addAttribute(
                     "errore",
                     "Si è verificato un errore durante l'accesso. Riprova più tardi.");
+        } else if ("emailObbligatoria".equals(errore)) {
+            model.addAttribute("errore", "L'indirizzo e-mail è obbligatorio.");
+            model.addAttribute("campoErrore", "email");
+        } else if ("emailLunghezza".equals(errore)) {
+            model.addAttribute(
+                    "errore", "L'indirizzo e-mail deve contenere da 6 a 254 caratteri.");
+            model.addAttribute("campoErrore", "email");
+        } else if ("emailFormato".equals(errore)) {
+            model.addAttribute("errore", "Inserisci un indirizzo e-mail valido.");
+            model.addAttribute("campoErrore", "email");
+        } else if ("passwordObbligatoria".equals(errore)) {
+            model.addAttribute("errore", "La password è obbligatoria.");
+            model.addAttribute("campoErrore", "password");
+        } else if ("passwordLunghezza".equals(errore)) {
+            model.addAttribute(
+                    "errore", "La password deve contenere da 8 a 64 caratteri.");
+            model.addAttribute("campoErrore", "password");
+        } else if ("passwordFormato".equals(errore)) {
+            model.addAttribute("errore", "La password non può contenere spazi.");
+            model.addAttribute("campoErrore", "password");
         }
         return "login";
     }

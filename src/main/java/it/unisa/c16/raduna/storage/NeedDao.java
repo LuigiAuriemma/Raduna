@@ -1,13 +1,56 @@
 package it.unisa.c16.raduna.storage;
 
+import it.unisa.c16.raduna.model.CoperturaNeed;
+import it.unisa.c16.raduna.model.Coordinate;
+import it.unisa.c16.raduna.model.NeedConCoordinate;
+import it.unisa.c16.raduna.model.NeedDaPubblicare;
 import it.unisa.c16.raduna.model.NeedPubblicato;
+import java.sql.Statement;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.PreparedStatementCreator;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class NeedDao {
 
+    private static final String INSERT_NEED_SQL = """
+            INSERT INTO need
+                (nome, descrizione, indirizzoIntervento, cap, gravita,
+                 numeroVolontariRichiesti, numeroVolontariAssegnati, stato, idEmergenza)
+            VALUES (?, ?, ?, ?, ?, ?, 0, 'aperto', ?)
+            """;
+    private static final String INSERT_COMPETENZA_SQL = """
+            INSERT INTO need_competenza_richiesta (idNeed, competenza)
+            VALUES (?, ?)
+            """;
+    private static final String INSERT_MEZZO_SQL = """
+            INSERT INTO need_mezzo_richiesto (idNeed, mezzo)
+            VALUES (?, ?)
+            """;
+    private static final String FIND_PUBLISHED_FOR_CLOSURE_SQL = """
+            SELECT n.idNeed, n.nome, e.nome AS nomeEmergenza,
+                   n.indirizzoIntervento, n.gravita,
+                   n.numeroVolontariRichiesti, n.numeroVolontariAssegnati, n.stato
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE n.idNeed = ?
+              AND e.emailCreatore = ?
+              AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
+            FOR UPDATE
+            """;
+    private static final String CLOSE_NEED_SQL = """
+            UPDATE need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            SET n.stato = 'chiuso'
+            WHERE n.idNeed = ?
+              AND e.emailCreatore = ?
+              AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
+              AND n.stato IN ('aperto', 'coperto')
+            """;
     private static final String FIND_PUBLISHED_BY_ADMIN_EMAIL_SQL = """
             SELECT n.idNeed, n.nome, e.nome AS nomeEmergenza,
                    n.indirizzoIntervento, n.gravita,
@@ -18,11 +61,134 @@ public class NeedDao {
               AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
             ORDER BY n.idNeed ASC
             """;
+    private static final String FIND_COVERAGE_BY_NEED_ID_SQL = """
+            SELECT idNeed, numeroVolontariAssegnati, numeroVolontariRichiesti, stato
+            FROM need
+            WHERE idNeed = ?
+            """;
+    private static final String FIND_COVERAGE_BY_ADMIN_EMAIL_SQL = """
+            SELECT n.idNeed, n.numeroVolontariAssegnati,
+                   n.numeroVolontariRichiesti, n.stato
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE e.emailCreatore = ?
+              AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
+            ORDER BY n.idNeed ASC
+            """;
+    private static final String FIND_OPEN_NEEDS_WITH_COORDINATES_SQL = """
+            SELECT n.idNeed, n.nome, e.nomeCategoria AS categoria,
+                   n.numeroVolontariAssegnati, n.numeroVolontariRichiesti,
+                   z.latitudine, z.longitudine
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            JOIN zona_cap z ON z.cap = n.cap
+            WHERE n.stato = 'aperto'
+            """;
+    private static final String INCREMENT_ASSIGNED_VOLUNTEERS_SQL = """
+            UPDATE need
+            SET stato = CASE
+                    WHEN numeroVolontariAssegnati + 1 = numeroVolontariRichiesti
+                    THEN 'coperto'
+                    ELSE 'aperto'
+                END,
+                numeroVolontariAssegnati = numeroVolontariAssegnati + 1
+            WHERE idNeed = ?
+              AND stato = 'aperto'
+              AND numeroVolontariAssegnati < numeroVolontariRichiesti
+            """;
+    private static final String DECREMENT_ASSIGNED_VOLUNTEERS_SQL = """
+            UPDATE need
+            SET stato = CASE
+                    WHEN stato = 'chiuso' THEN 'chiuso'
+                    WHEN numeroVolontariAssegnati - 1 < numeroVolontariRichiesti
+                    THEN 'aperto'
+                    ELSE stato
+                END,
+                numeroVolontariAssegnati = numeroVolontariAssegnati - 1
+            WHERE idNeed = ?
+              AND numeroVolontariAssegnati > 0
+              AND stato IN ('aperto', 'coperto', 'chiuso')
+            """;
 
     private final JdbcTemplate jdbcTemplate;
 
     public NeedDao(final JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public long insertPublished(final NeedDaPubblicare need) {
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        PreparedStatementCreator statementCreator = connection -> {
+            var statement = connection.prepareStatement(
+                    INSERT_NEED_SQL, Statement.RETURN_GENERATED_KEYS);
+            statement.setString(1, need.nome());
+            statement.setString(2, need.descrizione());
+            statement.setString(3, need.indirizzoIntervento());
+            statement.setString(4, need.cap());
+            statement.setString(5, need.gravita());
+            statement.setInt(6, need.numeroVolontariRichiesti());
+            statement.setLong(7, need.idEmergenza());
+            return statement;
+        };
+        jdbcTemplate.update(statementCreator, keyHolder);
+        Number generatedId = keyHolder.getKey();
+        if (generatedId == null) {
+            throw new IllegalStateException("Il database non ha restituito l'ID del Need.");
+        }
+
+        long idNeed = generatedId.longValue();
+        insertCompetencies(idNeed, need.competenzeRichieste());
+        insertMeans(idNeed, need.mezziRichiesti());
+        return idNeed;
+    }
+
+    private void insertCompetencies(final long idNeed, final List<String> competencies) {
+        jdbcTemplate.batchUpdate(
+                INSERT_COMPETENZA_SQL,
+                competencies,
+                competencies.size(),
+                (statement, competency) -> {
+                    statement.setLong(1, idNeed);
+                    statement.setString(2, competency);
+                });
+    }
+
+    private void insertMeans(final long idNeed, final List<String> means) {
+        if (means.isEmpty()) {
+            return;
+        }
+        jdbcTemplate.batchUpdate(
+                INSERT_MEZZO_SQL,
+                means,
+                means.size(),
+                (statement, mean) -> {
+                    statement.setLong(1, idNeed);
+                    statement.setString(2, mean);
+                });
+    }
+
+    public Optional<NeedPubblicato> findPublishedForClosure(
+            final long idNeed,
+            final String emailAmministratore) {
+        return jdbcTemplate.query(
+                        FIND_PUBLISHED_FOR_CLOSURE_SQL,
+                        (resultSet, rowNumber) -> new NeedPubblicato(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getString("nome"),
+                                resultSet.getString("nomeEmergenza"),
+                                resultSet.getString("indirizzoIntervento"),
+                                resultSet.getString("gravita"),
+                                resultSet.getInt("numeroVolontariRichiesti"),
+                                resultSet.getInt("numeroVolontariAssegnati"),
+                                resultSet.getString("stato")),
+                        idNeed,
+                        emailAmministratore)
+                .stream()
+                .findFirst();
+    }
+
+    public int closeNeed(final long idNeed, final String emailAmministratore) {
+        return jdbcTemplate.update(CLOSE_NEED_SQL, idNeed, emailAmministratore);
     }
 
     public List<NeedPubblicato> findPublishedByAdminEmail(final String emailAmministratore) {
@@ -38,5 +204,51 @@ public class NeedDao {
                         resultSet.getInt("numeroVolontariAssegnati"),
                         resultSet.getString("stato")),
                 emailAmministratore);
+    }
+
+    public List<NeedConCoordinate> findOpenNeedsWithCoordinates() {
+        return jdbcTemplate.query(
+                FIND_OPEN_NEEDS_WITH_COORDINATES_SQL,
+                (resultSet, rowNumber) -> new NeedConCoordinate(
+                        resultSet.getLong("idNeed"),
+                        resultSet.getString("nome"),
+                        resultSet.getString("categoria"),
+                        resultSet.getInt("numeroVolontariAssegnati"),
+                        resultSet.getInt("numeroVolontariRichiesti"),
+                        new Coordinate(
+                                resultSet.getDouble("latitudine"),
+                                resultSet.getDouble("longitudine"))));
+    }
+
+    public Optional<CoperturaNeed> findCoverageByNeedId(final long idNeed) {
+        return jdbcTemplate.query(
+                        FIND_COVERAGE_BY_NEED_ID_SQL,
+                        (resultSet, rowNumber) -> new CoperturaNeed(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getInt("numeroVolontariAssegnati"),
+                                resultSet.getInt("numeroVolontariRichiesti"),
+                                resultSet.getString("stato")),
+                        idNeed)
+                .stream()
+                .findFirst();
+    }
+
+    public List<CoperturaNeed> findCoverageByAdminEmail(final String emailAmministratore) {
+        return jdbcTemplate.query(
+                FIND_COVERAGE_BY_ADMIN_EMAIL_SQL,
+                (resultSet, rowNumber) -> new CoperturaNeed(
+                        resultSet.getLong("idNeed"),
+                        resultSet.getInt("numeroVolontariAssegnati"),
+                        resultSet.getInt("numeroVolontariRichiesti"),
+                        resultSet.getString("stato")),
+                emailAmministratore);
+    }
+
+    public int incrementAssignedVolunteers(final long idNeed) {
+        return jdbcTemplate.update(INCREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
+    }
+
+    public int decrementAssignedVolunteers(final long idNeed) {
+        return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
     }
 }

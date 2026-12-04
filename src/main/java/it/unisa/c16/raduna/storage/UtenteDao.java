@@ -1,6 +1,7 @@
 package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.domain.CredenzialiUtente;
+import java.util.Objects;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -12,6 +13,12 @@ public class UtenteDao {
             SELECT email, password, tipoUtente
             FROM utente
             WHERE email = ?
+            """;
+    private static final String FIND_REFERENCE_POSITION_BY_VOLUNTEER_EMAIL_SQL = """
+            SELECT posizioneRiferimento
+            FROM utente
+            WHERE email = ?
+              AND tipoUtente = 'VOLONTARIO'
             """;
     private static final String EXISTS_BY_EMAIL_SQL =
             "SELECT EXISTS (SELECT 1 FROM utente WHERE email = ?)";
@@ -50,6 +57,17 @@ public class UtenteDao {
                                 resultSet.getString("tipoUtente")),
                         email)
                 .stream()
+                .findFirst();
+    }
+
+    public Optional<String> findReferencePositionByVolunteerEmail(final String email) {
+        return jdbcTemplate.query(
+                        FIND_REFERENCE_POSITION_BY_VOLUNTEER_EMAIL_SQL,
+                        (resultSet, rowNumber) ->
+                                resultSet.getString("posizioneRiferimento"),
+                        email)
+                .stream()
+                .filter(Objects::nonNull)
                 .findFirst();
     }
 

@@ -1,52 +1,59 @@
 <!DOCTYPE html>
 <html lang="it" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Registrazione pubblico amministratore</title>
-    <style>
-        .is-invalid {
-            border: 2px solid #b00020;
-        }
-    </style>
-</head>
+<head th:replace="~{fragments/base :: head('Registrazione pubblico amministratore')}"></head>
 <body>
-<main>
-    <h1>Registrazione pubblico amministratore</h1>
+<header th:replace="~{fragments/base :: intestazione(false)}"></header>
+<main class="pagina-stretta">
+    <h1 class="mb-6">Registrazione pubblico amministratore</h1>
 
-    <p th:if="${messaggio}" th:text="${messaggio}" role="status"></p>
-    <p th:if="${errore}" th:text="${errore}" role="alert"></p>
+    <p th:if="${messaggio}" th:text="${messaggio}" class="messaggio messaggio-ok mb-4" role="status"></p>
+    <p th:if="${errore}" th:text="${errore}" class="messaggio messaggio-errore mb-4" role="alert"></p>
 
     <form th:action="@{/pubblico-amministratore/registrazione}"
-          th:object="${form}" method="post">
-        <label for="nome">Nome</label>
-        <input id="nome" type="text" th:field="*{nome}" maxlength="45" required
-               th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+          th:object="${form}" method="post" class="scheda space-y-5">
+        <div>
+            <label class="etichetta" for="nome">Nome</label>
+            <input class="campo" id="nome" type="text" th:field="*{nome}" maxlength="45" required
+                   th:classappend="${campoErrore == 'nome'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'nome'} ? 'true'">
+        </div>
 
-        <label for="cognome">Cognome</label>
-        <input id="cognome" type="text" th:field="*{cognome}" maxlength="45" required
-               th:classappend="${campoErrore == 'cognome'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'cognome'} ? 'true'">
+        <div>
+            <label class="etichetta" for="cognome">Cognome</label>
+            <input class="campo" id="cognome" type="text" th:field="*{cognome}" maxlength="45" required
+                   th:classappend="${campoErrore == 'cognome'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'cognome'} ? 'true'">
+        </div>
 
-        <label for="email">Email</label>
-        <input id="email" type="email" th:field="*{email}" minlength="6" maxlength="45" required
-               th:classappend="${campoErrore == 'email'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'email'} ? 'true'">
+        <div>
+            <label class="etichetta" for="email">Email</label>
+            <input class="campo" id="email" type="email" th:field="*{email}" minlength="6" maxlength="45" required
+                   th:classappend="${campoErrore == 'email'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'email'} ? 'true'">
+        </div>
 
-        <label for="password">Password</label>
-        <input id="password" type="password" th:field="*{password}" minlength="8" maxlength="64"
-               autocomplete="new-password" required
-               th:classappend="${campoErrore == 'password'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'password'} ? 'true'">
+        <div>
+            <label class="etichetta" for="password">Password</label>
+            <input class="campo" id="password" type="password" th:field="*{password}" minlength="8" maxlength="64"
+                   autocomplete="new-password" required
+                   th:classappend="${campoErrore == 'password'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'password'} ? 'true'">
+        </div>
 
-        <label for="codiceLicenza">Codice licenza</label>
-        <input id="codiceLicenza" type="text" th:field="*{codiceLicenza}" maxlength="45" required
-               th:classappend="${campoErrore == 'codiceLicenza'} ? 'is-invalid'"
-               th:attr="aria-invalid=${campoErrore == 'codiceLicenza'} ? 'true'">
+        <div>
+            <label class="etichetta" for="codiceLicenza">Codice licenza</label>
+            <input class="campo" id="codiceLicenza" type="text" th:field="*{codiceLicenza}" maxlength="45" required
+                   th:classappend="${campoErrore == 'codiceLicenza'} ? 'is-invalid'"
+                   th:attr="aria-invalid=${campoErrore == 'codiceLicenza'} ? 'true'">
+        </div>
 
-        <button type="submit">Registrati</button>
+        <button type="submit" class="btn btn-primario w-full">Registrati</button>
     </form>
+
+    <p class="mt-6 text-center">
+        Hai già un account?
+        <a th:href="@{/login}" class="collegamento">Accedi</a>
+    </p>
 </main>
 </body>
 </html>

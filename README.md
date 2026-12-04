@@ -137,7 +137,7 @@ SHOW GRANTS FOR 'raduna_app'@'localhost';
 
 Sostituire il segnaposto prima dell'esecuzione con una password scelta localmente, usando l'escaping SQL previsto dal client se necessario; non salvare il comando compilato nel repository. Questi sono comandi di provisioning, da eseguire una volta: se l'utente esiste già, verificarne identità e privilegi prima di riutilizzarlo. Non eliminarlo né sovrascriverne la password alla cieca.
 
-L'account applicativo ha soltanto privilegi sui dati del database `raduna`, senza privilegi globali o di creazione delle tabelle. Lo scheletro attuale non contiene tabelle e non esegue operazioni di dominio; i privilegi andranno riesaminati con i DAO approvati. Non vengono introdotti schemi o migrazioni.
+L'account applicativo ha soltanto privilegi sui dati del database `raduna`, senza privilegi globali o di creazione o modifica delle tabelle. Lo schema applicativo è definito in `src/db/database.sql` e i dati iniziali in `src/db/seed.sql`; per una nuova installazione, eseguire questi script con un account amministrativo locale, non con l'account applicativo. Verificare i privilegi necessari rispetto ai DAO e alle funzionalità presenti.
 
 Verificare separatamente l'account applicativo, usando lo stesso host e porta dell'URL JDBC:
 
@@ -153,6 +153,12 @@ SELECT 1;
 Su macOS e altri sistemi Unix, il client con `localhost` può usare un socket locale e ignorare la porta. L'opzione `--protocol=TCP` forza invece la [connessione TCP](https://dev.mysql.com/doc/refman/en/connecting.html). Usare lo stesso host e la stessa porta di `RADUNA_DB_URL`: il comando sopra corrisponde a `jdbc:mysql://localhost:3306/raduna`; se si modifica l'URL, adeguare anche il test.
 
 Il database deve essere `raduna` e l'ultima query deve restituire `1`. Questa verifica controlla l'accesso dal client MySQL, non il DataSource Spring Boot.
+
+#### Schema applicativo e dati GeoNames
+
+Per una nuova installazione, eseguire `src/db/database.sql` su un database di sviluppo vuoto con un account amministrativo locale, quindi eseguire `src/db/seed.sql`. `database.sql` elimina e ricrea le tabelle: non eseguirlo su un database con dati da conservare. Non concedere all'account applicativo privilegi DDL.
+
+La tabella `zona_cap` si popola con `src/db/zona_cap.sql`, da eseguire dopo `database.sql` con un account amministrativo locale. Lo script è ricavato dal dataset GeoNames `src/db/data/IT.txt`: per ogni CAP usa la media delle coordinate delle sue località. Può essere rieseguito e non modifica le altre tabelle. L'applicazione non legge `IT.txt` e non esegue lo script: presuppone che `zona_cap` contenga già i dati prima dell'avvio.
 
 ### Variabili d'ambiente
 
@@ -186,6 +192,57 @@ RADUNA_DB_PASSWORD=$(
 ```
 
 Non inserire password nell'URL JDBC, negli argomenti Java/Maven o nei file versionati. Le variabili del processo sono utilizzate dall'applicazione; chiudere la sessione al termine oppure rimuovere la password con `Remove-Item Env:RADUNA_DB_PASSWORD` su PowerShell o `unset RADUNA_DB_PASSWORD` su POSIX.
+
+### Invio email (SMTP)
+
+L'applicazione invia email alla chiusura di un Need e all'assegnazione di un incarico. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
+
+| Variabile | Contenuto | Predefinito |
+| --- | --- | --- |
+| `RADUNA_SMTP_HOST` | Server SMTP | vuoto |
+| `RADUNA_SMTP_PORT` | Porta | `587` |
+| `RADUNA_SMTP_USERNAME` | Utente SMTP | vuoto |
+| `RADUNA_SMTP_PASSWORD` | Password SMTP | vuoto |
+| `RADUNA_SMTP_AUTH` | Autenticazione SMTP | `true` |
+| `RADUNA_SMTP_STARTTLS` | STARTTLS, obbligatorio se attivo | `true` |
+| `RADUNA_MAIL_FROM` | Indirizzo mittente | vuoto |
+| `RADUNA_APP_BASE_URL` | URL base pubblico dell'applicazione per i link nelle email | `http://localhost:8080` |
+
+Impostarle nella stessa sessione delle variabili del database. Non inserire password nei file versionati.
+
+#### Sviluppo e demo con Mailpit
+
+[Mailpit](https://mailpit.axllent.org/) cattura le email senza recapitarle. Richiede Docker; non è necessario per build e test.
+
+```text
+docker run -d --name mailpit -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit
+```
+
+Windows / PowerShell:
+
+```powershell
+$env:RADUNA_SMTP_HOST = 'localhost'
+$env:RADUNA_SMTP_PORT = '1025'
+$env:RADUNA_SMTP_AUTH = 'false'
+$env:RADUNA_SMTP_STARTTLS = 'false'
+$env:RADUNA_MAIL_FROM = 'noreply@raduna.test'
+```
+
+Linux/macOS:
+
+```sh
+export RADUNA_SMTP_HOST='localhost'
+export RADUNA_SMTP_PORT='1025'
+export RADUNA_SMTP_AUTH='false'
+export RADUNA_SMTP_STARTTLS='false'
+export RADUNA_MAIL_FROM='noreply@raduna.test'
+```
+
+Le email catturate si leggono su `http://localhost:8025`.
+
+#### Server SMTP reale
+
+Impostare host, porta, utente, password e mittente indicati dal provider, lasciando `RADUNA_SMTP_AUTH` e `RADUNA_SMTP_STARTTLS` al valore predefinito `true` (rimuoverle se impostate per Mailpit). Leggere la password senza eco, come mostrato per quella del database. Con Gmail l'host è `smtp.gmail.com`, la porta `587` e serve una [password per le app](https://support.google.com/accounts/answer/185833), non la password dell'account.
 
 ## Build e test
 

@@ -1,6 +1,7 @@
 package it.unisa.c16.raduna.service;
 
 import it.unisa.c16.raduna.model.Candidatura;
+import it.unisa.c16.raduna.model.Need;
 import it.unisa.c16.raduna.model.VoceScoreboard;
 import it.unisa.c16.raduna.storage.CandidaturaDAO;
 import it.unisa.c16.raduna.storage.CategoriaDao;
@@ -51,6 +52,12 @@ public class ScoreboardService implements NeedObserver {
             final List<Candidatura> candidature,
             final String gravitaNeed) {
         assegnaPuntiVolontari(candidature, gravitaNeed);
+    }
+
+    @Override
+    @Transactional
+    public void onNeedClosed(final Need need) {
+        onNeedClosed(need.candidature(), need.gravita());
     }
 
     @Transactional
