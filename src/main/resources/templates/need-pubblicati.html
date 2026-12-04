@@ -116,6 +116,9 @@
                                 Invia sollecito
                             </button>
                         </form>
+                        <a th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
+                           th:href="@{/pubblico-amministratore/needs/{idNeed}/modifica(idNeed=${need.idNeed})}"
+                           class="btn btn-secondario">Modifica Need</a>
                         <form th:if="${need.stato == 'aperto' or need.stato == 'coperto'}"
                               th:action="@{/pubblico-amministratore/needs/{idNeed}/chiudi(idNeed=${need.idNeed})}"
                               method="post"
