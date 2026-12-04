@@ -239,6 +239,14 @@
             </a>
         </li>
         <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/emergenze}"
+               th:attr="aria-current=${attiva == 'emergenze'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+               <span class="md:hidden">Elenco</span>
+               <span class="max-md:hidden">Emergenze</span>
+            </a>
+        </li>
+        <li>
             <a class="voce-menu" th:href="@{/pubblico-amministratore/needs/nuovo}"
                th:attr="aria-current=${attiva == 'nuovo-need'} ? 'page'">
                 <svg th:replace="~{fragments/icone :: simbolo('aggiungi')}"></svg>

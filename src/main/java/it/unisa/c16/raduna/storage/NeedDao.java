@@ -61,6 +61,12 @@ public class NeedDao {
               AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
             ORDER BY n.idNeed ASC
             """;
+    private static final String COUNT_NON_CLOSED_BY_EMERGENCY_SQL = """
+            SELECT COUNT(*)
+            FROM need
+            WHERE idEmergenza = ?
+              AND stato <> 'chiuso'
+            """;
     private static final String FIND_COVERAGE_BY_NEED_ID_SQL = """
             SELECT idNeed, numeroVolontariAssegnati, numeroVolontariRichiesti, stato
             FROM need
@@ -189,6 +195,14 @@ public class NeedDao {
 
     public int closeNeed(final long idNeed, final String emailAmministratore) {
         return jdbcTemplate.update(CLOSE_NEED_SQL, idNeed, emailAmministratore);
+    }
+
+    public int countNonClosedByEmergencyId(final long idEmergenza) {
+        final Integer count = jdbcTemplate.queryForObject(
+                COUNT_NON_CLOSED_BY_EMERGENCY_SQL,
+                Integer.class,
+                idEmergenza);
+        return count == null ? 0 : count;
     }
 
     public List<NeedPubblicato> findPublishedByAdminEmail(final String emailAmministratore) {
