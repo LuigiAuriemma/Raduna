@@ -2,8 +2,10 @@ package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.model.CoperturaNeed;
 import it.unisa.c16.raduna.model.Coordinate;
+import it.unisa.c16.raduna.model.NeedChatbot;
 import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedDaPubblicare;
+import it.unisa.c16.raduna.model.NeedOpzioneChatbot;
 import it.unisa.c16.raduna.model.NeedPubblicato;
 import java.sql.Statement;
 import java.util.List;
@@ -83,6 +85,32 @@ public class NeedDao {
             JOIN emergenza e ON e.idEmergenza = n.idEmergenza
             JOIN zona_cap z ON z.cap = n.cap
             WHERE n.stato = 'aperto'
+            """;
+    private static final String FIND_OPEN_NEEDS_FOR_CHATBOT_SQL = """
+            SELECT idNeed, nome
+            FROM need
+            WHERE stato = 'aperto'
+            ORDER BY nome ASC, idNeed ASC
+            """;
+    private static final String FIND_OPEN_NEED_FOR_CHATBOT_SQL = """
+            SELECT n.idNeed, n.nome, n.descrizione, n.indirizzoIntervento,
+                   n.cap, n.gravita, e.nomeCategoria AS categoria
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            WHERE n.idNeed = ?
+              AND n.stato = 'aperto'
+            """;
+    private static final String FIND_NEED_COMPETENCIES_FOR_CHATBOT_SQL = """
+            SELECT competenza
+            FROM need_competenza_richiesta
+            WHERE idNeed = ?
+            ORDER BY competenza ASC
+            """;
+    private static final String FIND_NEED_MEANS_FOR_CHATBOT_SQL = """
+            SELECT mezzo
+            FROM need_mezzo_richiesto
+            WHERE idNeed = ?
+            ORDER BY mezzo ASC
             """;
     private static final String INCREMENT_ASSIGNED_VOLUNTEERS_SQL = """
             UPDATE need
@@ -250,5 +278,55 @@ public class NeedDao {
 
     public int decrementAssignedVolunteers(final long idNeed) {
         return jdbcTemplate.update(DECREMENT_ASSIGNED_VOLUNTEERS_SQL, idNeed);
+    }
+
+    public List<NeedOpzioneChatbot> findOpenNeedsForChatbot() {
+        return jdbcTemplate.query(
+                FIND_OPEN_NEEDS_FOR_CHATBOT_SQL,
+                (resultSet, rowNumber) -> new NeedOpzioneChatbot(
+                        resultSet.getLong("idNeed"),
+                        resultSet.getString("nome")));
+    }
+
+    public Optional<NeedChatbot> findOpenNeedForChatbot(final long idNeed) {
+        final Optional<NeedChatbot> need = jdbcTemplate.query(
+                        FIND_OPEN_NEED_FOR_CHATBOT_SQL,
+                        (resultSet, rowNumber) -> new NeedChatbot(
+                                resultSet.getLong("idNeed"),
+                                resultSet.getString("nome"),
+                                resultSet.getString("descrizione"),
+                                resultSet.getString("indirizzoIntervento"),
+                                resultSet.getString("cap"),
+                                resultSet.getString("gravita"),
+                                resultSet.getString("categoria"),
+                                List.of(),
+                                List.of()),
+                        idNeed)
+                .stream()
+                .findFirst();
+        return need.map(value -> new NeedChatbot(
+                value.idNeed(),
+                value.nome(),
+                value.descrizione(),
+                value.indirizzoIntervento(),
+                value.cap(),
+                value.gravita(),
+                value.categoria(),
+                findNeedCompetenciesForChatbot(idNeed),
+                findNeedMeansForChatbot(idNeed)));
+    }
+
+    private List<String> findNeedCompetenciesForChatbot(final long idNeed) {
+        return jdbcTemplate.query(
+                FIND_NEED_COMPETENCIES_FOR_CHATBOT_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("competenza"),
+                idNeed);
+    }
+
+    private List<String> findNeedMeansForChatbot(final long idNeed) {
+        return jdbcTemplate.query(
+                FIND_NEED_MEANS_FOR_CHATBOT_SQL,
+                (resultSet, rowNumber) -> resultSet.getString("mezzo"),
+                idNeed);
     }
 }

@@ -217,6 +217,13 @@
                 <span>Scoreboard</span>
             </a>
         </li>
+        <li>
+            <a class="voce-menu" th:href="@{/volontario/chatbot}"
+               th:attr="aria-current=${attiva == 'chatbot'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('attrezzatura')}"></svg>
+                <span>AI Advisor</span>
+            </a>
+        </li>
     </ul>
 </nav>
 

@@ -193,6 +193,22 @@ RADUNA_DB_PASSWORD=$(
 
 Non inserire password nell'URL JDBC, negli argomenti Java/Maven o nei file versionati. Le variabili del processo sono utilizzate dall'applicazione; chiudere la sessione al termine oppure rimuovere la password con `Remove-Item Env:RADUNA_DB_PASSWORD` su PowerShell o `unset RADUNA_DB_PASSWORD` su POSIX.
 
+#### Chatbot AI Advisor (opzionale)
+
+Per usare il chatbot in locale, installare [Ollama](https://ollama.com/download) sullo stesso computer dell'applicazione. Se il servizio non è già attivo, avviarlo in un terminale dedicato:
+
+```text
+ollama serve
+```
+
+Con il servizio attivo, scaricare il modello:
+
+```text
+ollama pull qwen2.5:3b
+```
+
+Il chatbot usa per impostazione predefinita `http://localhost:11434/api/generate`, il modello `qwen2.5:3b` e un timeout di 2500 ms. Le variabili `RADUNA_AI_URL`, `RADUNA_AI_MODEL` e `RADUNA_AI_TIMEOUT_MS` consentono di modificare questi valori; per sicurezza l'URL configurato deve restare su `localhost`, `127.0.0.1` o `::1`.
+
 ### Invio email (SMTP)
 
 L'applicazione invia email alla chiusura di un Need e all'assegnazione di un incarico. La configurazione è facoltativa per l'avvio: senza `RADUNA_SMTP_HOST` e `RADUNA_MAIL_FROM` il Need viene chiuso, le email non partono e il log riporta `configurazione SMTP incompleta`.
