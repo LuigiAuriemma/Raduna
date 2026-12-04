@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Need vicino a te')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuVolontario('needs')}"></nav>
+    <main class="pagina">
+        <div class="testata">
+            <div>
+                <h1>Need vicino a te</h1>
+                <p class="sottotitolo">Il tuo tempo può fare la differenza.</p>
+            </div>
+            <p th:if="${needsDisponibili and !#lists.isEmpty(needs)}"
+               th:text="${#lists.size(needs) == 1 ? '1 Need aperto' : #lists.size(needs) + ' Need aperti'}"
+               class="font-medium text-muted"></p>
+        </div>
+
+        <p th:if="${errore}" th:text="${errore}"
+           class="messaggio messaggio-errore" role="alert"></p>
+        <div th:if="${needsDisponibili and #lists.isEmpty(needs)}" class="stato-vuoto" role="status">
+            <div class="riquadro-icona size-24 p-5">
+                <svg th:replace="~{fragments/icone :: categoria('')}"></svg>
+            </div>
+            <p>Nessun Need aperto al momento.</p>
+        </div>
+
+        <section th:if="${needsDisponibili and !#lists.isEmpty(needs)}" aria-label="Need aperti"
+                 class="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
+            <article th:each="need : ${needs}"
+                     class="scheda flex gap-4 sm:flex-col sm:gap-5">
+                <div class="riquadro-icona w-24 p-4 sm:h-40 sm:w-full sm:p-8">
+                    <svg th:replace="~{fragments/icone :: categoria(${need.categoria})}"></svg>
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col">
+                    <p th:text="${need.categoria}" class="soprattitolo"></p>
+                    <h2 th:text="${need.nome}" class="wrap-break-word"></h2>
+                    <p class="dato mt-2">
+                        <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                        <span th:if="${need.distanzaKmArrotondata() != null}"
+                              th:text="|circa ${need.distanzaKmArrotondata()} km|"></span>
+                        <span th:if="${need.distanzaKmArrotondata() == null}">Distanza non disponibile</span>
+                    </p>
+                    <div class="mt-auto pt-4">
+                        <p th:text="|${need.numeroVolontariAssegnati}/${need.numeroVolontariRichiesti} volontari|"
+                           class="mb-2 text-sm font-semibold"></p>
+                        <progress th:value="${need.numeroVolontariAssegnati}"
+                                  th:max="${need.numeroVolontariRichiesti}"
+                                  class="barra" aria-label="Copertura del Need"></progress>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

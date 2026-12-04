@@ -1,6 +1,8 @@
 package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.model.CoperturaNeed;
+import it.unisa.c16.raduna.model.Coordinate;
+import it.unisa.c16.raduna.model.NeedConCoordinate;
 import it.unisa.c16.raduna.model.NeedDaPubblicare;
 import it.unisa.c16.raduna.model.NeedPubblicato;
 import java.sql.Statement;
@@ -72,6 +74,15 @@ public class NeedDao {
             WHERE e.emailCreatore = ?
               AND e.tipoCreatore = 'PUBBLICO_AMMINISTRATORE'
             ORDER BY n.idNeed ASC
+            """;
+    private static final String FIND_OPEN_NEEDS_WITH_COORDINATES_SQL = """
+            SELECT n.idNeed, n.nome, e.nomeCategoria AS categoria,
+                   n.numeroVolontariAssegnati, n.numeroVolontariRichiesti,
+                   z.latitudine, z.longitudine
+            FROM need n
+            JOIN emergenza e ON e.idEmergenza = n.idEmergenza
+            JOIN zona_cap z ON z.cap = n.cap
+            WHERE n.stato = 'aperto'
             """;
     private static final String INCREMENT_ASSIGNED_VOLUNTEERS_SQL = """
             UPDATE need
@@ -193,6 +204,20 @@ public class NeedDao {
                         resultSet.getInt("numeroVolontariAssegnati"),
                         resultSet.getString("stato")),
                 emailAmministratore);
+    }
+
+    public List<NeedConCoordinate> findOpenNeedsWithCoordinates() {
+        return jdbcTemplate.query(
+                FIND_OPEN_NEEDS_WITH_COORDINATES_SQL,
+                (resultSet, rowNumber) -> new NeedConCoordinate(
+                        resultSet.getLong("idNeed"),
+                        resultSet.getString("nome"),
+                        resultSet.getString("categoria"),
+                        resultSet.getInt("numeroVolontariAssegnati"),
+                        resultSet.getInt("numeroVolontariRichiesti"),
+                        new Coordinate(
+                                resultSet.getDouble("latitudine"),
+                                resultSet.getDouble("longitudine"))));
     }
 
     public Optional<CoperturaNeed> findCoverageByNeedId(final long idNeed) {
