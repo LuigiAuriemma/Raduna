@@ -1619,4 +1619,3 @@ Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato
 ##### **Oracolo**
 
 L'autenticazione procede e va a buon fine. Il sistema verifica positivamente le credenziali, avvia la sessione autenticando il Volontario e lo reindirizza alla propria area personale.
-
