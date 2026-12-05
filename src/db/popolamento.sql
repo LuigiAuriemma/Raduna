@@ -12,7 +12,7 @@ INSERT INTO ente_sottoscrittore (nome, tipologia, codiceLicenza) VALUES
     ('Comune di Prova Salerno', 'Comune', 'LICENZA-TEST-001'),
     ('Comune di Prova Napoli', 'Comune', 'LICENZA-TEST-002');
 
-SET @pwd = '$2a$10$k7zg4q9VNtENHwLxceTk6uwTmXj/fC7YpBHVWnsR3nu2YFEkbVgNO';
+    SET @pwd = '$2a$10$k7zg4q9VNtENHwLxceTk6uwTmXj/fC7YpBHVWnsR3nu2YFEkbVgNO';
 
 -- Pubblici amministratori
 INSERT INTO utente (email, nome, cognome, password, tipoUtente, nomeEnteSottoscrittore) VALUES

@@ -1,16 +1,55 @@
 package it.unisa.c16.raduna.storage;
 
 import it.unisa.c16.raduna.model.Candidatura;
+import it.unisa.c16.raduna.model.CandidaturaConPosizione;
 import it.unisa.c16.raduna.model.PartecipazioneNeed;
 import it.unisa.c16.raduna.model.VoceScoreboard;
 import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public class CandidaturaDAO {
+
+    private static final String FIND_IN_VALUTAZIONE_BY_NEED_SQL = """
+            SELECT c.idCandidatura, u.nome, u.cognome, u.posizioneRiferimento
+            FROM candidatura c
+            JOIN utente u
+              ON u.email = c.emailVolontario
+             AND u.tipoUtente = c.tipoVolontario
+            WHERE c.idNeed = ?
+              AND c.tipoVolontario = 'VOLONTARIO'
+              AND LOWER(c.stato) = 'in attesa di valutazione'
+            """;
+
+    private static final String FIND_COMPETENZE_POSSEDUTE_IN_VALUTAZIONE_SQL = """
+            SELECT c.idCandidatura, vcp.competenza
+            FROM candidatura c
+            JOIN volontario_competenza_posseduta vcp
+              ON vcp.emailVolontario = c.emailVolontario
+             AND vcp.tipoVolontario = c.tipoVolontario
+            WHERE c.idNeed = ?
+              AND c.tipoVolontario = 'VOLONTARIO'
+              AND LOWER(c.stato) = 'in attesa di valutazione'
+            ORDER BY c.idCandidatura ASC, vcp.competenza ASC
+            """;
+
+    private static final String FIND_MEZZI_POSSEDUTI_IN_VALUTAZIONE_SQL = """
+            SELECT c.idCandidatura, vmp.mezzo
+            FROM candidatura c
+            JOIN volontario_mezzo_posseduto vmp
+              ON vmp.emailVolontario = c.emailVolontario
+             AND vmp.tipoVolontario = c.tipoVolontario
+            WHERE c.idNeed = ?
+              AND c.tipoVolontario = 'VOLONTARIO'
+              AND LOWER(c.stato) = 'in attesa di valutazione'
+            ORDER BY c.idCandidatura ASC, vmp.mezzo ASC
+            """;
 
     private static final String RECUPERA_CLASSIFICA_SQL = """
             SELECT u.nome, u.cognome,
@@ -337,5 +376,50 @@ public class CandidaturaDAO {
                 idCandidatura,
                 idNeed,
                 emailAmministratore);
+    }
+
+    public List<CandidaturaConPosizione> findCandidatureInValutazione(
+            final long idNeed) {
+        return jdbcTemplate.query(
+                FIND_IN_VALUTAZIONE_BY_NEED_SQL,
+                (resultSet, rowNumber) -> new CandidaturaConPosizione(
+                        resultSet.getLong("idCandidatura"),
+                        resultSet.getString("nome"),
+                        resultSet.getString("cognome"),
+                        resultSet.getString("posizioneRiferimento")),
+                idNeed);
+    }
+
+    public Map<Long, List<String>> findCompetenzePosseduteInValutazione(
+            final long idNeed) {
+        final Map<Long, List<String>> competenze = new LinkedHashMap<>();
+        for (RigaRisorsa riga : jdbcTemplate.query(
+                FIND_COMPETENZE_POSSEDUTE_IN_VALUTAZIONE_SQL,
+                (resultSet, rowNumber) -> new RigaRisorsa(
+                        resultSet.getLong("idCandidatura"),
+                        resultSet.getString("competenza")),
+                idNeed)) {
+            competenze.computeIfAbsent(riga.idCandidatura(), key -> new ArrayList<>())
+                    .add(riga.nomeRisorsa());
+        }
+        return competenze;
+    }
+
+    public Map<Long, List<String>> findMezziPossedutiInValutazione(
+            final long idNeed) {
+        final Map<Long, List<String>> mezzi = new LinkedHashMap<>();
+        for (RigaRisorsa riga : jdbcTemplate.query(
+                FIND_MEZZI_POSSEDUTI_IN_VALUTAZIONE_SQL,
+                (resultSet, rowNumber) -> new RigaRisorsa(
+                        resultSet.getLong("idCandidatura"),
+                        resultSet.getString("mezzo")),
+                idNeed)) {
+            mezzi.computeIfAbsent(riga.idCandidatura(), key -> new ArrayList<>())
+                    .add(riga.nomeRisorsa());
+        }
+        return mezzi;
+    }
+
+    private record RigaRisorsa(long idCandidatura, String nomeRisorsa) {
     }
 }
