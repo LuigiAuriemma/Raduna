@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Candidature Need')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(true)}"></header>
+<div class="area-riservata">
+    <nav th:replace="~{fragments/base :: menuAmministratore('needs')}"></nav>
+    <main class="pagina">
+        <p class="mb-5">
+            <a th:href="@{/pubblico-amministratore/needs}" class="collegamento">
+                Torna ai Need
+            </a>
+        </p>
+        <div class="testata">
+            <div>
+                <p class="soprattitolo" th:text="${need.nomeEmergenza}">Emergenza</p>
+                <h1 th:text="${need.nome}">Nome Need</h1>
+                <p class="sottotitolo">Candidature in attesa di valutazione</p>
+            </div>
+        </div>
+
+        <section class="scheda-evidenza mb-6" aria-label="Dettagli del Need">
+            <p class="dato text-white">
+                <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
+                <span th:text="${need.indirizzoIntervento}" class="wrap-break-word"></span>
+            </p>
+            <div class="mt-4">
+                <p class="text-sm font-semibold">Competenze richieste</p>
+                <div th:if="${!#lists.isEmpty(need.competenzeRichieste)}"
+                     class="mt-2 flex flex-wrap gap-2">
+                    <span th:each="competenza : ${need.competenzeRichieste}"
+                          th:text="${competenza}"
+                          class="pillola"></span>
+                </div>
+                <p th:if="${#lists.isEmpty(need.competenzeRichieste)}"
+                   class="mt-2">Nessuna competenza richiesta.</p>
+            </div>
+            <p class="mt-4 text-sm font-semibold">
+                Volontari assegnati / richiesti:
+                <span th:text="${need.numeroVolontariAssegnati}"></span>
+                /
+                <span th:text="${need.numeroVolontariRichiesti}"></span>
+            </p>
+            <progress th:value="${need.numeroVolontariAssegnati}"
+                      th:max="${need.numeroVolontariRichiesti}"
+                      class="barra mt-3"
+                      aria-label="Copertura del Need"></progress>
+        </section>
+
+        <div th:if="${#lists.isEmpty(candidature)}" class="stato-vuoto" role="status">
+            <div class="riquadro-icona size-12 p-3 text-primary">
+                <svg th:replace="~{fragments/icone :: simbolo('elenco')}"></svg>
+            </div>
+            <p>Non ci sono candidature in attesa di valutazione.</p>
+        </div>
+
+        <section th:unless="${#lists.isEmpty(candidature)}"
+                 class="grid grid-cols-1 gap-5 lg:grid-cols-2"
+                 aria-label="Candidature in attesa">
+            <article th:each="candidatura : ${candidature}"
+                     th:data-candidatura-id="${candidatura.idCandidatura}"
+                     class="scheda">
+                <h2 th:text="|${candidatura.nome} ${candidatura.cognome}|"></h2>
+                <dl class="mt-4 space-y-4">
+                    <div>
+                        <dt class="text-sm font-semibold text-muted">Competenze possedute</dt>
+                        <dd th:if="${#lists.isEmpty(candidatura.competenze)}"
+                            class="mt-2 text-muted">Nessuna competenza posseduta.</dd>
+                        <dd th:unless="${#lists.isEmpty(candidatura.competenze)}"
+                            class="mt-2 flex flex-wrap gap-2">
+                            <span th:each="competenza : ${candidatura.competenze}"
+                                  th:text="${competenza}"
+                                  th:classappend="${candidatura.competenzaRichiestaPosseduta(competenza)} ? 'bg-accent-soft text-accent-text' : ''"
+                                  class="pillola"></span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-semibold text-muted">Mezzi posseduti</dt>
+                        <dd th:if="${#lists.isEmpty(candidatura.mezzi)}"
+                            class="mt-2 text-muted">Nessun mezzo posseduto.</dd>
+                        <dd th:unless="${#lists.isEmpty(candidatura.mezzi)}"
+                            class="mt-2 flex flex-wrap gap-2">
+                            <span th:each="mezzo : ${candidatura.mezzi}"
+                                  th:text="${mezzo}"
+                                  class="pillola"></span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm font-semibold text-muted">Distanza</dt>
+                        <dd th:if="${candidatura.distanzaKm != null}"
+                            th:text="|${#numbers.formatDecimal(candidatura.distanzaKm, 1, 1)} km|"
+                            class="mt-1 font-medium"></dd>
+                        <dd th:if="${candidatura.distanzaKm == null}"
+                            class="mt-1 text-muted">Distanza non disponibile</dd>
+                    </div>
+                </dl>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>
