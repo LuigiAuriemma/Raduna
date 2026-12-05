@@ -34,11 +34,6 @@
 
 ## **1 - Test case di sistema**
 
-
-
-<!-- Start of picture text -->
-Nome  Test Frame<br>Pre-condizione<br>Flusso degli eventi<br>Input  Valore<br>Oracolo<br><!-- End of picture text -->
-
 ### 1.1 - Gestione Scoreboard
 
 #### 1.1.1 - Filtraggio Scoreboard per Categoria
@@ -46,29 +41,12 @@ Nome  Test Frame<br>Pre-condizione<br>Flusso degli eventi<br>Input  Valore<br>Or
 
 
 <!-- Start of picture text -->
-TC_GS_1_1  CM1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  (Nessuna selezione)<br>4. Il Volontario clicca sul pulsante “Annulla”.<br>Oracolo<br>Il filtraggio viene annullato. Il sistema chiude il modulo di filtraggio e<br>mantiene visualizzata la classifica generale.<br>TC_GS_1_2  CM2, SEL1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br><!-- End of picture text -->
-
-1. Il Volontario interagisce con il comando di filtraggio della Scoreboard.
-
-2. Il sistema mostra un modulo per il filtraggio contenente il campo “Categoria”, con l’elenco delle categorie di emergenza.
-
-3. Il Volontario effettua la seguente scelta:
+TC_GS_1_1  CM1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br>Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  (Nessuna selezione)<br>4. Il Volontario clicca sul pulsante “Annulla”.<br>Oracolo<br>Il filtraggio viene annullato. Il sistema chiude il modulo di filtraggio e<br>mantiene visualizzata la classifica generale.<br>TC_GS_1_2  CM2, SEL1<br>Nome  Test Frame<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale.<br><!-- End of picture text -->
 
 
 
 <!-- Start of picture text -->
-Input  Valore<br>Categoria  (Nessuna selezione)<br><!-- End of picture text -->
-
-4. Il Volontario clicca sul pulsante di conferma.
-
-##### **Oracolo**
-
-Il filtraggio non va a buon fine. Il sistema rileva che non è stata selezionata alcuna categoria, evidenzia il campo "Categoria" e chiede di selezionare una categoria.
-
-
-
-<!-- Start of picture text -->
-TC_GS_1_3  CM2, SEL2,<br>Nome  Test Frame<br>ERR1<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale. La categoria «Incidenti» è presente nell'elenco<br>delle categorie disponibili. Il recupero dei punteggi relativi alla categoria<br>selezionata è predisposto per generare un errore tecnico, senza<br>compromettere la visualizzazione iniziale della Scoreboard generale.<br>Flusso degli eventi<br><!-- End of picture text -->
+Flusso degli eventi<br>1. Il Volontario interagisce con il comando di filtraggio della<br>Scoreboard.<br>2. Il sistema mostra un modulo per il filtraggio contenente il campo<br>“Categoria”, con l’elenco delle categorie di emergenza.<br>3. Il Volontario effettua la seguente scelta:<br>Input  Valore<br>Categoria  (Nessuna selezione)<br>4. Il Volontario clicca sul pulsante di conferma.<br>Oracolo<br>Il filtraggio non va a buon fine. Il sistema rileva che non è stata<br>selezionata alcuna categoria, evidenzia il campo "Categoria" e chiede di<br>selezionare una categoria.<br>TC_GS_1_3  CM2, SEL2,<br>Nome  Test Frame<br>ERR1<br>Pre-condizione<br>Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra<br>la Scoreboard generale. La categoria «Incidenti» è presente nell'elenco<br>delle categorie disponibili. Il recupero dei punteggi relativi alla categoria<br>selezionata è predisposto per generare un errore tecnico, senza<br>compromettere la visualizzazione iniziale della Scoreboard generale.<br>Flusso degli eventi<br><!-- End of picture text -->
 
 1. Il Volontario interagisce con il comando di filtraggio della Scoreboard.
 
@@ -379,24 +357,54 @@ Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la li
 
 4. Il Volontario clicca sul pulsante "Applica filtri".
 
-- **Oracolo**
+##### **Oracolo**
 
 - Il filtraggio va a buon fine. Il sistema mostra esclusivamente i Need aperti appartenenti a emergenze della categoria "Alluvioni" entro 15 km dalla posizione del Volontario: "Svuotamento cantine via Emilia" (5 km) e "Soccorso esondazione fiume Savio" (8 km).
 
 #### 1.2.2 - Pubblicazione Need
 
-|**Nome**<br>TC_GN2_1<br>**Test Frame**<br>VE1|
-|---|
-|**Pre-condizione**|
-|Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”|
-|**Flusso degli eventi**|
-
-
-
 
 
 <!-- Start of picture text -->
-1. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input<br>2. Il pubblico amministratore clicca sul pulsante “Avanti”<br>Oracolo<br>La pubblicazione del Need non prosegue, essendo che l’emergenza<br>selezionata non è gestita dall’ente del pubblico amministratore.<br><!-- End of picture text -->
+Nome  TC_GN2_1  Test Frame  CM1<br>Pre-condizione<br>Il Pubblico amministratore ha effettuato l'accesso alla piattaforma,<br>gestisce almeno un'emergenza attiva e si trova nel modulo di<br>pubblicazione di un nuovo Need.<br>Flusso degli eventi<br>1. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input<br>2. Il pubblico amministratore clicca sul pulsante “Annulla”<br><!-- End of picture text -->
+
+|Input|Valore|
+|---|---|
+|Emergenza|Esondazione Fiume Savio|
+|Nome|Soccorso Esondazione Fiume Savio|
+|Indirizzo|Via Ragazzena 12, 48015 Cervia|
+|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
+|Numero volontari richiesti|5|
+
+
+
+|**Oracolo**|
+|---|
+|Il Sistema chiude il modulo senza salvare i dati inseriti e riporta il Pubblico<br>amministratore alla sezione “Needs”. Il Need inserito non viene<br>pubblicato.|
+
+
+
+|**Nome**|TC_GN2_2<br>**Test Frame**<br>**Pre-condizione**|CM2, VE1|
+|---|---|---|
+
+
+
+- Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si
+
+- trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma.
+
+- Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
+
+3. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
 |Input|Valore|
 |---|---|
@@ -404,17 +412,42 @@ Il Volontario ha effettuato l'accesso alla piattaforma e il Sistema mostra la li
 |Nome|Soccorso Esondazione Fiume Savio|
 |Indirizzo|Via Ragazzena 12, 48015 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
+4. Il pubblico amministratore clicca sul pulsante “Avanti”
 
+5. Il sistema verifica la validità dei dati inseriti
 
-<!-- Start of picture text -->
-Nome  TC_GN2_2  Test Frame  VE2,FN1<br>Pre-condizione<br>Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”<br>Flusso degli eventi<br><!-- End of picture text -->
+**Oracolo**
+
+La pubblicazione del Need non prosegue, essendo che l’emergenza selezionata non è gestita dall’ente del pubblico amministratore.
+
+##### **Nome**
+
+##### TC_GN2_3
+
+##### **Test Frame**
+
+CM2,VE2,FN1
+
+##### **Pre-condizione**
+
+- Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si
+
+- trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma.
+
+- Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -424,33 +457,34 @@ Nome  TC_GN2_2  Test Frame  VE2,FN1<br>Pre-condizione<br>Il pubblico amministrat
 |Nome|Soccorso Esondazione Fiume<br>Savio2|
 |Indirizzo|Via Ragazzena 12, 48015  Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
 2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
-|**Oracolo**|
-|---|
-|La pubblicazione del Need non prosegue, essendo che il nome del Need<br>non rispetta il formato|
+3. Il sistema verifica la validità dei dati inseriti
 
+**Oracolo** La pubblicazione del Need non prosegue, essendo che il nome del Need non rispetta il formato
 
+**Nome**
 
-|**Nome**<br>TC_GN2_3<br>**Test Frame**<br>VE2,FN2,LN1|
-|---|
-|**Pre-condizione**|
-|Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”|
-|**Flusso degli eventi**|
+TC_GN2_4
 
+**Test Frame** CM2,VE2,FN2,LN1
 
+##### **Pre-condizione**
 
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
 
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio **Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
 
-<!-- Start of picture text -->
-1. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input<br>2. Il pubblico amministratore clicca sul pulsante “Avanti”<br>Oracolo<br>La pubblicazione del Need non prosegue, essendo che la lunghezza del<br>nome del Need è troppo breve.<br><!-- End of picture text -->
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
 |Input|Valore|
 |---|---|
@@ -458,17 +492,27 @@ Nome  TC_GN2_2  Test Frame  VE2,FN1<br>Pre-condizione<br>Il pubblico amministrat
 |Nome|S|
 |Indirizzo|Via Ragazzena 12, 48015  Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
+|2. Il pubblico amministratore clicc<br>3. Il sistema verifica la validità dei|a sul pulsante “Avanti”<br>i    dati inseriti|
 
 
 
+**Oracolo**
 
+La pubblicazione del Need non prosegue, essendo che la lunghezza del nome del Need è troppo breve.
 
-<!-- Start of picture text -->
-Nome  TC_GN2_4  Test Frame  VE2,FN2,LN2<br>Pre-condizione<br>Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”<br>Flusso degli eventi<br><!-- End of picture text -->
+##### **Nome** TC_GN2_5 **Test Frame** CM2,VE2,FN2,LN2
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio **Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -478,32 +522,38 @@ Nome  TC_GN2_4  Test Frame  VE2,FN2,LN2<br>Pre-condizione<br>Il pubblico amminis
 |Nome|Soccorso Esondazione Fiume<br>Savioooooooooooooooo|
 |Indirizzo|Via Ragazzena 12, 48015  Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
-|2. Il pubblico amministratore clicca sul pulsante “Avanti”|
-|---|
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
+3. Il sistema verifica la validità dei dati inseriti
 
+**Oracolo**
 
-|**Oracolo**|
-|---|
-|La pubblicazione del Need non prosegue, essendo che il nome del Need|
-|è troppo lungo|
+La pubblicazione del Need non prosegue, essendo che il nome del Need è troppo lungo
 
+##### **Nome**
 
+CM2, TC_GN2_6 **Test Frame** VE2,FN2,LN3,FI1
 
-|**Nome**<br>TC_GN2_5<br>**Test Frame**|VE2,FN2,LN3,FI1|
-|---|---|
-|**Pre-condizione**||
-|Il pubblico amministratore si trova nella sezione “Ag<br>Need”|giungi un nuovo|
-|**Flusso degli eventi**||
+##### **Pre-condizione**
 
+- Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si
 
+- trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma.
+
+- Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -513,29 +563,36 @@ Nome  TC_GN2_4  Test Frame  VE2,FN2,LN2<br>Pre-condizione<br>Il pubblico amminis
 |Nome|Soccorso Esondazione Fiume<br>Savio|
 |Indirizzo|Via Ragazzena, 48015 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
 2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
-|**Oracolo**|
-|---|
+3. Il sistema verifica la validità dei dati inseriti
 
+**Oracolo** La pubblicazione del Need non prosegue, essendo che il formato dell’indirizzo non è rispettato.
 
+##### **Nome**
 
-La pubblicazione del Need non prosegue, essendo che il formato dell’indirizzo non è rispettato.
+##### CM2,VE2,FN2,LN3,F TC_GN2_7 **Test Frame** I2,LCAP1
 
-|**Nome**|TC_GN2_6<br>**Test Frame**<br>VE2,FN2,LN3,FI2,<br>LCAP1|
-|---|---|
-||**Pre-condizione**|
-|Il pubblico|amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”|
-||**Flusso degli eventi**|
+##### **Pre-condizione**
 
+- Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si
 
+- trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma.
+
+- Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -545,29 +602,32 @@ La pubblicazione del Need non prosegue, essendo che il formato dell’indirizzo 
 |Nome|Soccorso Esondazione Fiume<br>Savio|
 |Indirizzo|Via Ragazzena 12, 4 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
 2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
-|**Oracolo**|
-|---|
+3. Il sistema verifica la validità dei dati inseriti
 
+**Oracolo** La pubblicazione del Need non prosegue, essendo che il CAP dell’indirizzo è troppo corto
 
+##### **Nome**
 
-La pubblicazione del Need non prosegue, essendo che il CAP dell’indirizzo è troppo corto
+CM2,VE2,FN2,LN3,F TC_GN2_8 **Test Frame** I2,LCAP2,LI1
 
-|**Nome**|TC_GN2_7<br>**Test Frame**<br>VE2,FN2,LN3,FI2,<br>LCAP2,LI1|
-|---|---|
-||**Pre-condizione**|
-|Il pubblico|amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”|
-||**Flusso degli eventi**|
+##### **Pre-condizione**
 
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
 
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -575,55 +635,66 @@ La pubblicazione del Need non prosegue, essendo che il CAP dell’indirizzo è t
 |---|---|
 |Emergenza|Esondazione Fiume Savio|
 |Nome|Soccorso Esondazione Fiume<br>Savio|
-|Indirizzo|Via Ra|
+|Indirizzo|VR 1, 48015 Ce|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
-|2. Il pubblico amministratore clicca sul pulsante “Avanti”|
-|---|
-
-
+2. Il pubblico amministratore clicca sul pulsante “Avanti” 3. Il sistema verifica la validità dei dati inseriti
 
 **Oracolo** La pubblicazione del Need non prosegue, essendo l’indirizzo è troppo corto.
 
-|**Nome**|TC_GN2_8<br>**Test Frame**<br>VE2,FN2,LN3,FI2,<br>LCAP2,LI2|
-|---|---|
-||**Pre-condizione**|
-|Il pubblico|amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”|
-||**Flusso degli eventi**|
+##### **Nome**
 
+CM2,VE2,FN2,LN3,F TC_GN2_9 **Test Frame** I2,LCAP2,LI2
 
+##### **Pre-condizione**
 
-##### 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio **Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
 |Input|Valore|
 |---|---|
 |Emergenza|Esondazione Fiume Savio|
 |Nome|Soccorso Esondazione Fiume<br>Savio|
-|Indirizzo|Via Ragazzena 12, 48015  Cervia<br>Cervia  Cervia   Cervia  Cervia<br>Cervia  Cervia  Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia Cervia<br>Cervia Cervia Cervia Cervia|
+|Indirizzo|Via<br>Ragazzenaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaaaaaaaaaaaaaaaaaa<br>aaaaaaaaaaaa 12, 48015 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
-|Numero volontari richiesti|5|
-|2. Il pubblico amministratore clicc<br>**Or**|a sul pulsante “Avanti”<br>**acolo**|
-|La pubblicazione del Need non pros<br>lungo|egue, essendo che l’indirizzo è troppo|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 
 
 
-|**Nome**<br>TC_GN2_9<br>**Test Frame**<br>VE2,FN2,LN3,FI2,LC<br>AP2,LI3,LD1|
+|Numero volontari richiesti<br>5|
 |---|
-|**Pre-condizione**|
-|Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”|
-|**Flusso degli eventi**|
-|1. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input|
+|2. Il pubblico amministratore clicca sul pulsante “Avanti”<br>3. Il sistema verifica la validità dei dati inseriti|
+|**Oracolo**|
+|La pubblicazione del Need non prosegue, essendo che l’indirizzo è troppo<br>lungo|
 
 
+
+##### **Nome**
+
+CM2,VE2,FN2,LN3,F TC_GN2_10 **Test Frame** I2,LCAP2,LI3,LD1
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio **Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
 |Input|Valore|
 |---|---|
@@ -631,46 +702,65 @@ La pubblicazione del Need non prosegue, essendo che il CAP dell’indirizzo è t
 |Nome|Soccorso Esondazione Fiume<br>Savio|
 |Indirizzo|Via Ragazzena 12, 48015  Cervia|
 |Descrizione||
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
-|2. Il pubblico amministratore clicca sul pulsante “Avanti”|
-|---|
-|**Oracolo**|
-|La pubblicazione del Need non prosegue, essendo che la descrizione è<br>troppo breve|
-|**Nome**<br>TC_GN2_10<br>**Test Frame**<br>VE2,FN2,LN3,FI2,LC<br>AP2,LI3,LD2|
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
+3. Il sistema verifica la validità dei dati inseriti
 
+**Oracolo** La pubblicazione del Need non prosegue, essendo che la descrizione è troppo breve
 
-|**Pre-co**|**ndizione**|
-|---|---|
-|Il pubblico amministratore si tro<br>N|va nella sezione “Aggiungi un nuovo<br>eed”|
-|**Flusso d**|**egli eventi**|
-|1. Il pubblico amministratore ha in<br>seguenti input|serito nel modulo di aggiunta i|
+**Nome**
+
+CM2,VE2,FN2,LN3,F TC_GN2_11 **Test Frame** I2,LCAP2,LI3,LD2
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio **Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+
 |Input|Valore|
+|---|---|
 |Emergenza|Esondazione Fiume Savio|
 |Nome|Soccorso Esondazione Fiume<br>Savio|
 |Indirizzo|Via Ragazzena 12, 48015  Cervia|
-|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto  supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto  supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto|
 
 
 
+||supporto supporto supporto<br>supporto supporto supporto<br>supporto supporto supporto|
+|---|---|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
+|Numero volontari richiesti|5|
+|2. Il pubblico amministratore clicc<br>3. Il sistema verifica la validità dei d<br>**Or**|a sul pulsante “Avanti”<br>i    ati inseriti<br>**acolo**|
 
 
-<!-- Start of picture text -->
-Numero volontari richiesti  5<br>2. Il pubblico amministratore clicca sul pulsante “Avanti”<br>Oracolo<br>La pubblicazione del Need non prosegue, essendo che la descrizione è<br>troppo lunga.<br><!-- End of picture text -->
 
+La pubblicazione del Need non prosegue, essendo che la descrizione è troppo lunga.
 
+CM2,VE2,FN2,LN3,F **Nome** TC_GN2_12 **Test Frame** I2,LCAP2,LI3,LD3,V G1
 
-<!-- Start of picture text -->
-VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_11  Test Frame<br>AP2,LI3,LD3,VG1<br>Pre-condizione<br>Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”<br>Flusso degli eventi<br><!-- End of picture text -->
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -681,28 +771,130 @@ VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_11  Test Frame<br>AP2,LI3,LD3,VG1<br>Pre-cond
 |Indirizzo|Via Ragazzena 12, 48015  Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
 |Gravità|Gravissima|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
-|2. Il pubblico amministratore clicca sul pulsante “Avanti”|
-|---|
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
+
+3. Il sistema verifica la validità dei dati inseriti
+
+**Oracolo**
+
+La pubblicazione del Need non prosegue, essendo il valore in gravità non è ammesso.
+
+CM2,VE2,FN2,LN3,F **Nome** TC_GN2_13 **Test Frame** I2,LCAP2,LI3,LD3,V G2,VC1
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+Circa le competenze richieste, la competenza “Bravura ai videogiochi” non è presente nell’elenco.
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+
+|Input|Valore|
+|---|---|
+|Emergenza|Esondazione Fiume Savio|
+|Nome|Soccorso Esondazione Fiume<br>Savio|
+|Indirizzo|Via Ragazzena 12, 48015  Cervia|
+|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
+|Gravità|alta|
+|Competenze richieste|Bravura ai videogiochi|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
+|Numero volontari richiesti|5|
 
 
 
-|**Oracolo**|
-|---|
-|La pubblicazione del Need non prosegue, essendo il valore in gravità non<br>è ammesso.|
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
+
+3. Il sistema verifica la validità dei dati inseriti
+
+**Oracolo** La pubblicazione del Need non prosegue, essendo che il valore in competenze richieste non è ammesso.
+
+CM2,VE2,FN2,LN3,F **Nome** TC_GN2_14 **Test Frame** I2,LCAP2,LI3,LD3,V G2,VC2,VM1 **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+Circa i mezzi richiesti, il mezzo “Astronave” non è presente nell’elenco.
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+
+|Input|Valore|
+|---|---|
+|Emergenza|Esondazione Fiume Savio|
+|Nome|Soccorso Esondazione Fiume<br>Savio|
+|Indirizzo|Via Ragazzena 12, 48015  Cervia|
+|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Astronave|
+|Numero volontari richiesti|5|
 
 
 
-|**Nome**|TC_GN2_12<br>**Pre**|**Test Frame**<br>**-condizione**|VE2,FN2,LN3,FI2,LC<br>AP2,LI3,LD3,VG2,VC<br>1|
-|---|---|---|---|
-|Il pubblico a|mministratore si t|rova nella sezione “<br>Need”|Aggiungi un nuovo|
+2. Il pubblico amministratore clicca sul pulsante “Avanti” 3. Il sistema verifica la validità dei dati inseriti
+
+**Oracolo** La pubblicazione del Need non prosegue, essendo che il valore in mezzi e competenze richiesti non è ammesso.
+
+CM2,VE2,FN2,LN3,F **Nome** TC_GN2_15 **Test Frame** I2,LCAP2,LI3,LD3,V G2,VC2,VM2,VV1
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+
+|Input|Valore|
+|---|---|
+|Emergenza|Esondazione Fiume Savio|
+|Nome|Soccorso Esondazione Fiume<br>Savio|
+|Indirizzo|Via Ragazzena 12, 48015 Cervia|
+|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
+|Numero volontari richiesti|500|
 
 
+
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
+
+3. Il sistema verifica la validità dei dati inseriti
+
+**Oracolo**
+
+La pubblicazione del Need non prosegue, essendo che il valore in numero di volontari richiesti non è ammesso
+
+CM2,VE2,FN2,LN3,F I2,LCAP2,LI3,LD3,V **Nome** TC_GN2_16 **Test Frame** G2,VC2,VM2,VV2, EC1
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
+
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
 
 **Flusso degli eventi**
 
@@ -712,28 +904,32 @@ VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_11  Test Frame<br>AP2,LI3,LD3,VG1<br>Pre-cond
 |---|---|
 |Emergenza|Esondazione Fiume Savio|
 |Nome|Soccorso Esondazione Fiume<br>Savio|
-|Indirizzo|Via Ragazzena 12, 48015  Cervia|
+|Indirizzo|Via Ragazzena 12, 00000 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Bravura ai videogiochi|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
 2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
-|**Oracolo**|
-|---|
+3. Il sistema verifica la validità dei dati inseriti
 
+**Oracolo** La pubblicazione del Need non prosegue, essendo che il CAP indicato non è presente nell'elenco dei CAP.
 
+CM2,VE2,FN2,LN3,F I2,LCAP2,LI3,LD3,V **Nome** TC_GN2_17 **Test Frame** G2,VC2,VM2,VV2, EC2,CR1
 
-La pubblicazione del Need non prosegue, essendo che il valore in competenze richieste non è ammesso.
+##### **Pre-condizione**
 
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
 
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
 
-<!-- Start of picture text -->
-VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_13  Test Frame  AP2,LI3,LD3,VG2,VC<br>2,VM1<br>Pre-condizione<br>Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”<br>Flusso degli eventi<br><!-- End of picture text -->
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
 
 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
@@ -741,24 +937,36 @@ VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_13  Test Frame  AP2,LI3,LD3,VG2,VC<br>2,VM1<b
 |---|---|
 |Emergenza|Esondazione Fiume Savio|
 |Nome|Soccorso Esondazione Fiume<br>Savio|
-|Indirizzo|Via Ragazzena 12, 48015  Cervia|
+|Indirizzo|Via Ragazzena 12, 48015 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Astronave|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
 2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
-|**Oracolo**|
-|---|
-|La pubblicazione del Need non prosegue, essendo che il valore in mezzi e<br>competenze richiesti non è ammesso.|
+3. Il sistema verifica la validità dei dati inseriti, mostrando in seguito il riepilogo dei dati inseriti
 
+4. Il pubblico amministratore decide di tornare al modulo e clicca sul
 
+pulsante “indietro”.
 
-VE2,FN2,LN3,FI2,LC **Nome** TC_GN2_14 **Test Frame** AP2,LI3,LD3,VG2,VC 2,VM2,VV1 **Pre-condizione** Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo Need” **Flusso degli eventi** 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
+**Oracolo** Il Sistema mostra nuovamente il modulo di pubblicazione del Need, mantenendo tutti i valori precedentemente inseriti e consentendo al Pubblico amministratore di modificarli. Il Need non viene pubblicato.
+
+CM2,VE2,FN2,LN3,F I2,LCAP2,LI3,LD3,V **Nome** TC_GN2_18 **Test Frame** G2,VC2,VM2,VV2, EC2,CR2,ES1
+
+##### **Pre-condizione**
+
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
+
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio **Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
+
+##### **Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
 |Input|Valore|
 |---|---|
@@ -766,50 +974,36 @@ VE2,FN2,LN3,FI2,LC **Nome** TC_GN2_14 **Test Frame** AP2,LI3,LD3,VG2,VC 2,VM2,VV
 |Nome|Soccorso Esondazione Fiume<br>Savio|
 |Indirizzo|Via Ragazzena 12, 48015 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
-|Numero volontari richiesti|500|
-
-
-
-2. Il pubblico amministratore clicca sul pulsante “Avanti”
-
-**Oracolo** La pubblicazione del Need non prosegue, essendo che il valore in numero di volontari richiesti non è ammesso
-
-VE2,FN2,LN3,FI2,LC **Nome** TC_GN2_15 **Test Frame** AP2,LI3,LD3,VG2,VC 2,VM2,VV2,EC1 **Pre-condizione** Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo Need” **Flusso degli eventi** 1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
-
-|Input|Valore|
-|---|---|
-|Emergenza|Esondazione Fiume Savio|
-|Nome|Soccorso Esondazione Fiume<br>Savio|
-|Indirizzo|Via Ragazzena 12, 00000 Cervia|
-|Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
 
 2. Il pubblico amministratore clicca sul pulsante “Avanti”
 
-|**Oracolo**|
-|---|
+3. Il sistema verifica la validità dei dati inseriti, mostrando in seguito il riepilogo dei dati inseriti
 
+4. Il pubblico amministratore preme su “Pubblica Need
 
+5. Si verifica un errore imprevisto da parte del sistema.
 
-La pubblicazione del Need non prosegue, essendo che il CAP indicato non è presente nell'elenco dei CAP.
+**Oracolo** Il Sistema rileva un errore durante il salvataggio. Il nuovo Need non risulta salvato né visibile ai volontari.
 
+CM2,VE2,FN2,LN3,F I2,LCAP2,LI3,LD3,V **Nome** TC_GN2_19 **Test Frame** G2,VC2,VM2,VV2, EC2,CR2,ES2
 
+##### **Pre-condizione**
 
-<!-- Start of picture text -->
-VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_16  Test Frame  AP2,LI3,LD3,VG2,VC<br>2,VM2,VV2, EC2<br>Pre-condizione<br>Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”<br>Flusso degli eventi<br>3. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input<br>4. Il pubblico amministratore clicca sul pulsante “Avanti”<br>Oracolo<br>La pubblicazione del Need procede e va a buon fine.<br><!-- End of picture text -->
+Il pubblico amministratore ha effettuato l'accesso alla piattaforma, si trova nel modulo di pubblicazione di un nuovo Need e gestisce almeno un emergenza attiva salvata sulla piattaforma. Circa le emergenze attive, si verifica quanto segue:
 
+**Emergenza attiva gestita dal pubblico amministratore:** Esondazione Fiume Savio
 
+**Emergenza attiva NON gestita dal pubblico amministratore:** Esondazione Fiume Sarno
 
-<!-- Start of picture text -->
-VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_16  Test Frame  AP2,LI3,LD3,VG2,VC<br>2,VM2,VV2, EC2<br>Pre-condizione<br>Il pubblico amministratore si trova nella sezione “Aggiungi un nuovo<br>Need”<br>Flusso degli eventi<br>3. Il pubblico amministratore ha inserito nel modulo di aggiunta i<br>seguenti input<br>4. Il pubblico amministratore clicca sul pulsante “Avanti”<br>Oracolo<br>La pubblicazione del Need procede e va a buon fine.<br><!-- End of picture text -->
+**Flusso degli eventi**
+
+1. Il pubblico amministratore ha inserito nel modulo di aggiunta i seguenti input
 
 |Input|Valore|
 |---|---|
@@ -817,21 +1011,26 @@ VE2,FN2,LN3,FI2,LC<br>Nome  TC_GN2_16  Test Frame  AP2,LI3,LD3,VG2,VC<br>2,VM2,V
 |Nome|Soccorso Esondazione Fiume<br>Savio|
 |Indirizzo|Via Ragazzena 12, 48015 Cervia|
 |Descrizione|In vista dell’avvenuta esondazione<br>è richiesto supporto|
-|Gravità|Alta|
-|Competenze richieste|Primo soccorso, lavoro di squadra|
-|Mezzi e attrezzature necessari|Sacchi di sabbia, motopompe|
+|Gravità|alta|
+|Competenze richieste|Primo soccorso, Lavoro di squadra|
+|Mezzi e attrezzature necessari|Sacchi di sabbia, Motopompe|
 |Numero volontari richiesti|5|
 
 
+
+2. Il pubblico amministratore clicca sul pulsante “Avanti”
+
+3. Il Sistema mostra il riepilogo delle informazioni, insieme ai pulsanti «Pubblica Need» e «Indietro».
+
+4. Il Pubblico amministratore verifica le informazioni e clicca sul pulsante «Pubblica Need»
+
+**Oracolo**
+
+La pubblicazione del Need procede e va a buon fine.
 
 #### 1.2.3 - Modifica Need
 
-|**Nome**<br>TC_GN3_1|**Test Frame**<br>**Pre-condizione**|CM1|
-|---|---|---|
-
-
-
-Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
+**Nome** TC_GN3_1 **Test Frame** CM1 **Pre-condizione** Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
 |**Flusso degli eventi**|
 |---|
@@ -843,11 +1042,16 @@ Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di 
 
 2. Il Pubblico Amministratore clicca sul pulsante “Annulla”.
 
-**Oracolo**
+##### **Oracolo**
 
 La modifica del Need viene annullata. Il sistema chiude il modulo senza salvare le modifiche effettuate, mantiene inalterati i dati del Need e mostra la lista dei Need attivi.
 
-**Nome** TC_GN3_2 **Test Frame** CM2, LN1 **Pre-condizione** Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
+|**Nome**<br>TC_GN3_2|**Test Frame**<br>CM2, LN1<br>**Pre-condizione**|
+|---|---|
+
+
+
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
 ##### **Flusso degli eventi**
 
@@ -893,10 +1097,22 @@ La modifica del Need non prosegue. Il sistema rileva che la lunghezza dell’ind
 
 
 
+Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
+
+##### **Flusso degli eventi**
+
+1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
+
 
 
 <!-- Start of picture text -->
-Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati con valori validi).<br>Flusso degli eventi<br>1. Il Pubblico Amministratore modifica nel modulo precompilato il<br>seguente campo (lasciando invariati gli altri campi validi):<br>Input  Valore<br>Indirizzo del luogo  Via Ravegnana, 48018 Faenza<br>dell’intervento<br>2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.<br>Oracolo<br>La modifica del Need non prosegue. Il sistema rileva che il formato<br>dell’indirizzo non è rispettato (numero civico assente), evidenzia il<br>campo “Indirizzo del luogo dell’intervento”, richiede la correzione del<br>dato e mantiene inalterate le informazioni precedenti del Need.<br><!-- End of picture text -->
+Input  Valore<br>Indirizzo del luogo  Via Ravegnana, 48018 Faenza<br>dell’intervento<br><!-- End of picture text -->
+
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
+
+##### **Oracolo**
+
+La modifica del Need non prosegue. Il sistema rileva che il formato dell’indirizzo non è rispettato (numero civico assente), evidenzia il campo “Indirizzo del luogo dell’intervento”, richiede la correzione del dato e mantiene inalterate le informazioni precedenti del Need.
 
 
 
@@ -951,24 +1167,14 @@ CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_12  Test Frame<br>LCAP2, LD3, VG2<br>Pr
 
 
 <!-- Start of picture text -->
-CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_12  Test Frame<br>LCAP2, LD3, VG2<br>Pre-condizione<br>Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati con valori validi).<br>Flusso degli eventi<br>1. Il Pubblico Amministratore invia un valore di gravità non ammesso,<br>mantenendo validi gli altri campi:<br>Input  Valore<br>Gravità  gravissima<br>2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.<br>Oracolo<br>La modifica del Need non prosegue. Il sistema rileva che il valore<br>indicato in “Gravità” non appartiene all’elenco consentito, evidenzia il<br>campo, richiede la correzione del dato e mantiene inalterate le<br>informazioni precedenti del Need.<br><!-- End of picture text -->
-
-
-
-<!-- Start of picture text -->
 CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_13  Test Frame<br>LCAP2, LD3, VG3, QC1<br>Pre-condizione<br>Il Pubblico Amministratore è autenticato e si trova nel modulo<br>precompilato di modifica del Need attivo “Sgombero fango via<br>Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n =<br>10 volontari già assegnati su 10, stato “coperto” e tutti i campi<br>precompilati con valori validi).<br>Flusso degli eventi<br><!-- End of picture text -->
 
-1. Il Pubblico Amministratore modifica nel modulo precompilato il seguente campo (lasciando invariati gli altri campi validi):
-
-
-
-<!-- Start of picture text -->
-Input  Valore<br>Competenze  (nessuna selezione)<br>richieste<br><!-- End of picture text -->
-
 
 
 <!-- Start of picture text -->
-2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.<br><!-- End of picture text -->
+1. Il Pubblico Amministratore modifica nel modulo precompilato il<br>seguente campo (lasciando invariati gli altri campi validi):<br>Input  Valore<br>Competenze  (nessuna selezione)<br>richieste<br><!-- End of picture text -->
+
+2. Il Pubblico Amministratore clicca sul pulsante “Avanti”.
 
 ##### **Oracolo**
 
@@ -1064,10 +1270,13 @@ CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_19  Test Frame  LCAP2, LD3, VG3, QC2, V
 
 
 
+||||CM2, LN3, FN2, LI3, FI2,|
+|---|---|---|---|
+|**Nome**|TC_GN3_20|**Test Frame**|LCAP2, LD3, VG3, QC2, VC2,|
+||||QM2, VM2, QA2, FV2, VV3|
+|||**Pre-condizio**|**ne**|
 
 
-<!-- Start of picture text -->
-CM2, LN3, FN2, LI3, FI2,<br>Nome  TC_GN3_20  Test Frame  LCAP2, LD3, VG3, QC2, VC2,<br>QM2, VM2, QA2, FV2, VV3<br>Pre-condizione<br><!-- End of picture text -->
 
 Il Pubblico Amministratore è autenticato e si trova nel modulo precompilato di modifica del Need attivo “Sgombero fango via Ravegnana” associato all’emergenza “Allagamento zona Sud” (con n = 10 volontari già assegnati su 10, stato “coperto” e tutti i campi precompilati con valori validi).
 
@@ -1242,10 +1451,19 @@ TC_GN6_3  QCO2, ACU2, FC1<br>Nome  Test Frame<br>Pre-condizione<br>Il pubblico a
 
 **Flusso degli eventi** 1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”. **Oracolo** Il need non viene chiuso e il sistema mostra un messaggio che indica che il valore della gravità del need è inatteso. Rimanda poi il Pubblico Amministratore alla schermata di chiusura need.
 
+|**Nome**|TC_GN6_5<br>**Test Frame**|QCO2, ACU2, FC2,<br>GV2|
+|---|---|---|
+||**Pre-condizione**||
+|Il pubblico a|mministratore si trova nella schermata<br>chiusura del need.|di conferma della|
+||**Flusso degli eventi**||
+|1. Il Pubblico|Amministratore ha cliccato sul pulsan|te “Conferma”.|
+||**Oracolo**||
+|Il need viene ch<br>punti.|iuso con successo e ai volontari asseg|nati vengono dati 10|
+|**Nome**|TC_GN6_6<br>**Test Frame**|QCO2, ACU2, FC2,<br>GV3|
+|Il pubblico a|mministratore si trova nella schermata<br>chiusura del need.|di conferma della|
+||**Flusso degli eventi**||
 
 
-<!-- Start of picture text -->
-TC_GN6_5  QCO2, ACU2, FC2,<br>Nome  Test Frame<br>GV2<br>Pre-condizione<br>Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.<br>Flusso degli eventi<br>1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”.<br>Oracolo<br>   Il need viene chiuso con successo e ai volontari assegnati vengono dati 10<br>punti.<br>TC_GN6_6  QCO2, ACU2, FC2,<br>Nome  Test Frame<br>GV3<br>Il pubblico amministratore si trova nella schermata di conferma della<br>chiusura del need.<br>Flusso degli eventi<br><!-- End of picture text -->
 
 1. Il Pubblico Amministratore ha cliccato sul pulsante “Conferma”. 2. **Oracolo** Il need viene chiuso con successo e ai volontari assegnati vengono dati 20 punti. Il pubblico amministratore si trova nella schermata di conferma della chiusura del need.
 
@@ -1290,14 +1508,13 @@ L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito non
 
 Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato l'accesso e si trova nella sezione di autenticazione (Login).
 
-|**Fluss**<br>lontario inserisce nel modulo di|**o degli eventi**<br>login i seguen|
+|**Fluss**|**o degli eventi**|
 |---|---|
+|1. Il Volontario inserisce nel modulo di|login i seguenti input:|
 |**Input**|**Valore**|
 |E-mail|a@b.c|
 
 
-
-1. Il Volontario inserisce nel modulo di login i seguenti input:
 
 Password Password123!
 
@@ -1324,12 +1541,20 @@ L'autenticazione non va a buon fine, essendo che l'indirizzo e-mail inserito è 
 
 
 <!-- Start of picture text -->
-Nome TC_GPR_4  Test Frame FE2, LE3, LP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input: put: ut:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>Password  Pass12!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta<br>(inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password"<br>e impedisce l'accesso.<br><!-- End of picture text -->
+Nome TC_GPR_4  Test Frame FE2, LE3, LP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input: put: ut:<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta<br>(inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password"<br>e impedisce l'accesso.<br><!-- End of picture text -->
 
 
 
 <!-- Start of picture text -->
-Nome TC_GPR_4  Test Frame FE2, LE3, LP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input: put: ut:<br>Input Valore<br>E-mail  mario.rossi@gmail.com<br>Password  Pass12!<br>2. Il Volontario clicca sul pulsante "Accedi".<br>Oracolo<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta<br>(inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password"<br>e impedisce l'accesso.<br><!-- End of picture text -->
+Nome TC_GPR_4  Test Frame FE2, LE3, LP1<br>Pre-condizione<br>Il Volontario ha completato la registrazione alla piattaforma, non ha effettuato<br>l'accesso e si trova nella sezione di autenticazione (Login).<br>Flusso degli eventi<br>1. Il Volontario inserisce nel modulo di login i seguenti input: gin i seguenti input: in i seguenti input: guenti input: uenti input: put: ut:<br>L'autenticazione non va a buon fine, essendo che la password inserita è troppo corta<br>(inferiore a 8 caratteri). Il sistema segnala l'errore di lunghezza sul campo "Password"<br>e impedisce l'accesso.<br><!-- End of picture text -->
+
+|**Input**<br>**Valore**|
+|---|
+|E-mail<br>mario.rossi@gmail.com|
+|Password<br>Pass12!|
+|lontario clicca sul pulsante "Accedi".<br>**Oracolo**|
+
+
 
 **Nome** TC_GPR_5 **Test Frame** FE2, LE3, LP2
 

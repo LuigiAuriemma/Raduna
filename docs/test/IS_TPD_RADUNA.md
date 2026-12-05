@@ -124,7 +124,7 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 |---|---|
 |**Caso d’us**|**o: UC_GS_2**|
 |**Requisito funz**|**ionale: RF_GS_2**|
-|**Attore princip**<br>**Precondizioni: Il volontario ha eff**<br>**il sistema mostra la**<br>**Parametro:**<br>**Formato: X={“Ann**|**ale: Volontario**<br>**ettuato l'accesso alla piattaforma e**<br>**Scoreboard generale.**<br>**Azione utente**<br>**ulla”, “Conferma”}**|
+|**Attore princip**<br>**Precondizioni: Il volontario ha eff**<br>**il sistema mostra la**<br>**Parametro:**<br>**Formato: X={“Ann**|**ale: Volontario**<br>**ettuato l'accesso alla piattaforma e**<br>**Scoreboard generale*<br>**Azione utente**<br>**ulla”, “Conferma”}**|
 |**Nome Categoria**|**Scelte categoria**|
 |Comando [CM]|1. CM == "Annulla" [single]<br>2. CM == "Conferma"<br>[PROPERTY_CM_OK]|
 |**Parametro: Sel**|**ezione Categoria**|
@@ -204,105 +204,81 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 
 
 
-6.2.2 - Pubblicazione Need
-
-**TC_GN2**
-
-|**Parametro: Emer**<br>**Formato: X = {Lista di Emergen**|**genza**<br>**ze relative all’ente}**|
-|---|---|
-|**Nome Categoria**|**Scelte categoria**|
-|Valore [VE]<br>2.|1. VC non in X [error]<br>VC in X [PROPERTY_VE_OK]|
-|**Parametro: No**<br>**Formato: ^[A-Za-z]{2,}(?:\s**|**me**<br>**+[A-Za-z]+)*$**|
-|**Nome Categoria**|**Scelte categoria**|
-|Formato [FN]|1. Formato non rispettato<br>[error]<br>2. Formato rispettato<br>[FN_PROPERTY_OK]|
-|Lunghezza [LN]|1. LN < 2 [error]<br>2. LN > 40[error]<br>3. 2 <= LN <=<br>40[LN_PROPRETY_OK]|
-|**Parametro: Indir**<br>**Formato: ^[A-Za-zÀ-ÿ\s]+ \d+,\s\d**|**izzo**<br>**+\s[A-Za-zÀ-ÿ\s]{2,}$**|
-|**Nome Categoria**|**Scelte categoria**|
-|Formato [FI]<br>1.<br>2.|Formato non rispettato<br>[error]<br>Formato rispettato<br>[FI_PROPERTY_OK]|
-|Lunghezza [LCAP]<br>1.<br>2.|LCAP != 5 [error]<br>LCAP == 5<br>[LCAP_PROPERTY_OK]|
-|Lunghezza [LI]<br>1.<br>2.<br>3.|LI < 15 [error]<br>LI > 255 [error]<br>LI >=15 AND LI <=255<br>[LI_PROPERTY_OK]|
-|**Parametro: Descri**<br>**Formato: ^[\s\S]{,2**|**zione**<br>**56}+$**|
+#### 6.2.2 - Pubblicazione Need
 
 
 
-|**Nome Categoria**|**Scelte categoria**|
-|---|---|
-|Lunghezza [LD]|1. LD < 1 [error]<br>2. LD > 256[error]<br>3. 1 <= LN <=<br>256[LD_PROPRETY_OK<br>]|
-|**Parametro: Gra**<br>**Formato: X = {bassa, m**|**vità**<br>**edia, alta}**|
-|**Nome Categoria**|**Scelte categoria**|
-|Valore [VG]<br>1.<br>2.|VG not in X [error]<br>VG in X [VGPROPERTYOK]|
-|<br>**Parametro: Competen**<br>**Formato: X = {Primo soccorso, Manten**<br>**etc…}**|__<br>**ze richieste**<br>**imento calma sotto stress,**|
-|**Nome Categoria**|**Scelte categoria**|
-|Valore [VC]<br>1.<br>2|VC not in X [error]<br>VC in X [FCPROPERTYOK]|
-|.<br>**Parametro: Mezzi e attrezz**<br>**Formato: X = {Automobili,**|__<br>**ature necessari**<br>**camion, etc…}**|
-|**Nome Categoria**|**Scelte categoria**|
-|Valore [VM]<br>1.<br>2|VM not in X [error]<br>VM in X [FMPROPERTYOK]|
-|.<br>**Parametro: Numero volo**<br>**Formato: ([1-9]?\**|__<br>**ntari richiesti**<br>**d|100)**|
-|**Nome Categoria**|**Scelte categoria**|
-|Valore [VV]<br>**Parametro: CAP dell**|1. (VV<1 OR VV >100) ==<br>true [error]<br>2. (VB>=1 AND VB <=100)<br>== true<br>[VV_PROPERTY_OK]<br>**’indirizzo**|
-|**Formato: 5 cifre presenti nell**|**a tabella zona_cap**|
+<!-- Start of picture text -->
+TC_GN2<br>Parametro: Azione utente modulo<br>Nome Categoria  Scelte categoria<br>1. Annulla [single]<br>Comando [CM]<br>2. Avanti [property Avanti]<br>Parametro: Emergenza<br>Formato: X = {Lista di Emergenze relative all’ente}<br>Nome Categoria  Scelte categoria<br>1. VC non in X [error]<br>Valore [VE]<br>2. VC in X [PROPERTY_VE_OK]<br>Parametro: Nome<br>Formato: ^[A-Za-z]{2,}(?:\s+[A-Za-z]+)*$<br>Nome Categoria  Scelte categoria<br>1. Formato non rispettato<br>[error]<br>Formato [FN]<br>2. Formato rispettato<br>[FN_PROPERTY_OK]<br>1. LN < 2 [error]<br>2. LN > 40[error]<br>Lunghezza [LN]<br>3. 2 <= LN <=<br>40[LN_PROPRETY_OK]<br>Parametro: Indirizzo<br>Formato: ^[A-Za-zÀ-ÿ\s]+ \d+,\s\d+\s[A-Za-zÀ-ÿ\s]{2,}$<br>Nome Categoria  Scelte categoria<br>1.  Formato non rispettato<br>[error]<br>Formato [FI]<br>2. Formato rispettato<br>[FI_PROPERTY_OK]<br><!-- End of picture text -->
 
 
 
-|**Nome Categoria**|**Scelte categoria**|
-|---|---|
-||1. CAP non presente<br>nell'elenco [error]|
-|Esistenza [EC]|2. CAP presente<br>nell'elenco|
-||[EC_PROPERTY_OK]|
+<!-- Start of picture text -->
+1.  LCAP != 5 [error]<br>Lunghezza [LCAP]  2.  LCAP == 5<br>[LCAP_PROPERTY_OK]<br>1.  LI < 15 [error]<br>2.  LI > 255 [error]<br>Lunghezza [LI]<br>3. LI >=15 AND LI <=255<br>[LI_PROPERTY_OK]<br>Parametro: Descrizione<br>Formato: ^[\s\S]{,256}+$<br>Nome Categoria  Scelte categoria<br>1. LD < 1 [error]<br>2. LD > 256[error]<br>Lunghezza [LD]  3. 1 <= LN <=<br>256[LD_PROPRETY_OK<br>]<br>Parametro: Gravità<br>Formato: X = {bassa, media, alta}<br>Nome Categoria  Scelte categoria<br>1. VG not in X [error]<br>Valore [VG]<br>2. VG in X [VG_PROPERTY_OK]<br>Parametro: Competenze richieste<br>Formato: X = {Primo soccorso, Mantenimento calma sotto stress,<br>etc…}<br>Nome Categoria  Scelte categoria<br>1. VC not in X [error]<br>Valore [VC]<br>2. VC in X [FC_PROPERTY_OK]<br>Parametro: Mezzi e attrezzature necessari<br>Formato: X = {Automobili, camion, etc…}<br>Nome Categoria  Scelte categoria<br>1. VM not in X [error]<br>Valore [VM]<br>2. VM in X [FM_PROPERTY_OK]<br>Parametro: Numero volontari richiesti<br><!-- End of picture text -->
 
 
+
+<!-- Start of picture text -->
+Formato: ([1-9]?\d|100)<br>Nome Categoria  Scelte categoria<br>1. (VV<1 OR VV >100) ==<br>true [error]<br>Valore [VV]  2. (VB>=1 AND VB <=100)<br>== true<br>[VV_PROPERTY_OK]<br>Parametro: CAP dell’indirizzo<br>Formato: 5 cifre presenti nella tabella zona_cap<br>Nome Categoria  Scelte categoria<br>1. CAP non presente<br>nell'elenco [error]<br>Esistenza [EC]  2. CAP presente<br>nell'elenco<br>[EC_PROPERTY_OK]<br>Parametro: Azione sul riepilogo<br>Nome Categoria  Scelte categoria<br>1. Indietro [if DatiValidi]<br>2. Pubblica Need [if<br>Comando [CR]  DatiValidi] [property<br>PubblicazioneConferm<br>ata<br>Parametro: Salvataggio<br>Nome Categoria  Scelte categoria<br>1. Salvataggio fallito [if<br>PubblicazioneConferm<br>ata] [error]<br>Esito [ES]<br>2. Salvataggio riuscito [if<br>PubblicazioneConferm<br>ata]<br><!-- End of picture text -->
 
 |**Test Case ID**|**Test frame**|**Esito**|
 |---|---|---|
-|TC_GN2_1|VE1|errore: emergenza non<br>presente nella lista<br>emergenze.|
-|TC_GN2_2|VE2,FN1|errore: formato nome<br>non rispettato|
-|TC_GN2_3|VE2,FN2,LN1|errore: nome troppo<br>breve|
-|TC_GN2_4|VE2,FN2,LN2|errore: nome troppo<br>lungo|
-|TC_GN2_5|VE2,FN2,LN3,FI1|errore: formato<br>indirizzo non rispettato|
-|TC_GN2_6|VE2,FN2,LN3,FI2,LCAP1|errore: lunghezza CAP<br>non rispettata|
-|TC_GN2_7|VE2,FN2,LN3,FI2,LCAP2<br>,LI1|errore: indirizzo troppo<br>corto|
-|TC_GN2_8|VE2,FN2,LN3,FI2,LCAP2<br>,LI2|errore: indirizzo troppo<br>lungo|
-|TC_GN2_9|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD1|errore: descrizione<br>troppo corta|
-|TC_GN2_10|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD2|errore: descrizione<br>troppo lunga|
-|TC_GN2_11|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD3,VG1|errore: gravità non<br>presente nell’elenco|
-|TC_GN2_12|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD3,VG2,VC1|errore: competenza<br>non presente|
+|TC_GN2_1|CM1|Il sistema chiude il|
 
 
 
-|||nell’elenco|
+|||modulo senza salvare i<br>dati e mostra la<br>sezione <Needs>|
 |---|---|---|
-|TC_GN2_13|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD3,VG2,VC2,VM1|errore: mezzo non<br>presente nell’elenco|
-|TC_GN2_14|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD3,VG2,VC2,VM2,V<br>V1|errore: il valore dei<br>volontari richiesti è<br>minore di 1 o maggiore<br>di 100|
-|TC_GN2_15|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD3,VG2,VC2,VM2,V<br>V2,EC1|errore: CAP non<br>presente nell'elenco|
-|TC_GN2_16|VE2,FN2,LN3,FI2,LCAP2<br>,LI3,LD3,VG2,VC2,VM2,V<br>V2, EC2|corretto|
+|TC_GN2_2|CM2, VE1|errore: emergenza non<br>presente nella lista<br>delle emergenze<br>gestite dal pubblico<br>amminstratore.|
+|TC_GN2_3|CM2,VE2,FN1|errore: formato nome<br>non rispettato|
+|TC_GN2_4|CM2,VE2,FN2,LN1|errore: nome troppo<br>breve|
+|TC_GN2_5|CM2, VE2,FN2,LN2|errore: nome troppo<br>lungo|
+|TC_GN2_6|CM2, VE2,FN2,LN3,FI1|errore: formato<br>indirizzo non rispettato|
+|TC_GN2_7|CM2,VE2,FN2,LN3,FI2,L<br>CAP1|errore: lunghezza CAP<br>non rispettata|
+|TC_GN2_8|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI1|errore: indirizzo troppo<br>corto|
+|TC_GN2_9|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI2|errore: indirizzo troppo<br>lungo|
+|TC_GN2_10|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD1|errore: descrizione<br>troppo corta|
+|TC_GN2_11|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD2|errore: descrizione<br>troppo lunga|
+|TC_GN2_12|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG1|errore: gravità non<br>presente nell’elenco|
+|TC_GN2_13|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC1|errore: competenza<br>non presente<br>nell’elenco|
+|TC_GN2_14|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC2,<br>VM1|errore: mezzo non<br>presente nell’elenco|
+|TC_GN2_15|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC2,|errore: il valore dei<br>volontari richiesti è|
+
+
+
+||VM2,VV1|minore di 1 o maggiore<br>di 100|
+|---|---|---|
+|TC_GN2_16|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC2,<br>VM2,VV2,EC1|errore: CAP non<br>presente nell'elenco|
+|TC_GN2_17|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC2,<br>VM2,VV2, EC2,CR1|Ritorno al modulo in<br>seguito alla selezione<br>del pulsante “indietro.”<br>Nessun Need viene<br>pubblicato.|
+|TC_GN2_18|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC2,<br>VM2,VV2, EC2,CR2,ES1|errore: il salvataggio<br>del Need è fallito.|
+|TC_GN2_19|CM2,VE2,FN2,LN3,FI2,L<br>CAP2,LI3,LD3,VG2,VC2,<br>VM2,VV2, EC2,CR2,ES2|corretto: il Need viene<br>pubblicato.|
 
 
 
 6.2.3 - Modifica Need
 
-|**P**<br>**Form**<br>|**TC_GN3**<br>**arametro: Azione utente**<br>**ato: X ={"Annulla", "Avanti"}**<br>|
+|**Pa**<br>**Form**<br>|**TC_GN3**<br>**rametro: Azione utente**<br>**ato: X ={"Annulla", "Avanti"}**<br>|
 |---|---|
 |**Nome Categoria**|**Scelte categoria**|
 |Comando [CM]|CM == "Annulla" [single]<br>CM == "Avanti"[propertyPROPERTY_CM_OK]|
 |**Fo**<br>**Nome Categoria**|**Parametro: Nome**<br>**rmato: ^[A-Za-zÀ-ÿ\s]+$**<br>**Scelte categoria**|
 |Lunghezza [LN]|LN < 2 [if PROPERTY_CM_OK] [error]<br>LN > 60 [if PROPERTY_CM_OK] [error]<br>2 <= LN <= 60 [if PROPERTY_CM_OK] [property<br>PROPERTY_LN_OK]|
-|Formato [FN]<br>**Parametro:**<br>**Formato: ^[A-Za**|Formato non rispettato [if PROPERTY_LN_OK]<br>[error]<br>Formato rispettato [if PROPERTY_LN_OK]<br>[propertyPROPERTY_FN_OK]<br>**Indirizzo del luogo dell’intervento**<br>**-zÀ-ÿ\s]+ \d+,\s\d+\s[A-Za-zÀ-ÿ\s]{2,}$ **|
-|**Nome Categoria**|**Scelte categoria**|
+|Formato [FN]|Formato non rispettato [if PROPERTY_LN_OK]<br>[error]<br>Formato rispettato [if PROPERTY_LN_OK]<br>[propertyPROPERTY_FN_OK]|
+|**Parametro:**|**Indirizzo del luogo dell’intervento**|
 
 
 
-|Lunghezza [LI]|LI < 15 [if PROPERTY_FN_OK] [error]<br>LI > 255 [if PROPERTY_FN_OK] [error]<br>15 <= LI <= 255 [if PROPERTY_FN_OK] [property<br>PROPERTY_LI_OK]|
+|**Formato: ^[A-Z**|**a-zÀ-ÿ\s]+ \d+,\s\d+\s[A-Za-zÀ-ÿ\s]{2,}$ **|
 |---|---|
+|**Nome Categoria**|**Scelte categoria**|
+|Lunghezza [LI]|LI < 15 [if PROPERTY_FN_OK] [error]<br>LI > 255 [if PROPERTY_FN_OK] [error]<br>15 <= LI <= 255 [if PROPERTY_FN_OK] [property<br>PROPERTY_LI_OK]|
 |Formato [FI]|Formato non rispettato [if PROPERTY_LI_OK]<br>[error]<br>Formato rispettato [if PROPERTY_LI_OK]<br>[property PROPERTY_FI_OK]|
 |Lunghezza CAP [LCAP]|LCAP != 5 [if PROPERTY_FI_OK] [error]<br>LCAP == 5 [if PROPERTY_FI_OK] [property<br>PROPERTY_LCAP_OK]|
-||**Parametro: Descrizione**<br>**Formato: ^[\s\S]+$**|
-|**Nome Categoria**|**Scelte categoria**|
+|<br>**Nome Categoria**|**Parametro: Descrizione**<br>**Formato: ^[\s\S]+$**<br>**Scelte categoria**|
 |Lunghezza [LD]|LD == 0 [if PROPERTY_LCAP_OK] [error]<br>LD > 256 [if PROPERTY_LCAP_OK] [error]<br>1 <= LD <= 256 [if PROPERTY_LCAP_OK]<br>[property PROPERTY_LD_OK]|
-|**Format**<br>|**Parametro: Gravità**<br>**o: X = {"bassa", "media", "alta"}**<br>|
-|**Nome Categoria**|**Scelte categoria**|
+|**Format**<br>**Nome Categoria**|<br>**Parametro: Gravità**<br>**o: X = {"bassa", "media", "alta"}**<br>**Scelte categoria**|
 |Valore [VG]|Campo vuoto [if PROPERTY_LD_OK] [error]<br>Valore presente ma non in X [if<br>PROPERTY_LD_OK] [error]<br>VG in X [if PROPERTY_LD_OK] [property<br>PROPERTY_VG_OK]|
-|**Param**<br>**Formato: X = {Primo s**|**etro: Competenze richieste**<br>**occorso, Mantenimento calma sotto stress,**<br>**Lavoro di squadra, …}**|
-|**Nome Categoria**|**Scelte categoria**|
+|**Param**<br>**Formato: X = {Primo s**<br>**Nome Categoria**|**etro: Competenze richieste**<br>**occorso, Mantenimento calma sotto stress,**<br>**Lavoro di squadra, …}**<br>**Scelte categoria**|
 |Quantità [QC]|QC == 0 (Nessuna competenza selezionata) [if<br>PROPERTY_VG_OK] [error]<br>QC == 1 (Unica competenza selezionata) [if<br>PROPERTY_VG_OK] [property<br>PROPERTY_QC_OK]<br>QC > 1 (Multiple competenze selezionate) [if<br>PROPERTY_VG_OK] [property<br>PROPERTY_QC_OK]|
 
 
