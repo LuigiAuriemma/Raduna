@@ -1,8 +1,8 @@
-9 
+9
 
-# **_RADUNA TEST PLAN DOCUMENT_** 
+# **_RADUNA TEST PLAN DOCUMENT_**
 
-## **Revision History** 
+## **Revision History**
 
 |**Data**|**Versione**|**Descrizione**|**Autori**|
 |---|---|---|---|
@@ -15,7 +15,7 @@
 
 
 
-## **Team Members** 
+## **Team Members**
 
 |**Nome**|**Ruolo**|**Acronimo**|**Contatti**|
 |---|---|---|---|
@@ -28,7 +28,7 @@
 
 
 
-## **Sommario** 
+## **Sommario**
 
 |**REVISION HISTORY ………………………………………………………………………………………………….2**|
 |---|
@@ -41,25 +41,25 @@
 
 
 
-## **1 - Introduzione** 
+## **1 - Introduzione**
 
-Raduna è una piattaforma progettata per coordinare in modo tempestivo, ordinato e sicuro i cittadini volontari e i mezzi a loro disposizione durante calamità naturali ed emergenze ambientali caricate dai pubblici amministratori appartenenti agli enti preposti alle gestioni delle stesse (Comuni, Protezione Civile ed enti del terzo settore.). Per raggiungere questi obiettivi, la piattaforma consente ai Volontari registrati di visualizzare i Need e candidarsi ad essi; i pubblici amministratori, d’altro canto, potranno aggiungere e modificare le emergenze e Need, con la possibilità di approvare le candidature dei volontari e di chiudere un Need una volta confermato il suo corretto avvenimento da parte dei Volontari. 
+Raduna è una piattaforma progettata per coordinare in modo tempestivo, ordinato e sicuro i cittadini volontari e i mezzi a loro disposizione durante calamità naturali ed emergenze ambientali caricate dai pubblici amministratori appartenenti agli enti preposti alle gestioni delle stesse (Comuni, Protezione Civile ed enti del terzo settore.). Per raggiungere questi obiettivi, la piattaforma consente ai Volontari registrati di visualizzare i Need e candidarsi ad essi; i pubblici amministratori, d’altro canto, potranno aggiungere e modificare le emergenze e Need, con la possibilità di approvare le candidature dei volontari e di chiudere un Need una volta confermato il suo corretto avvenimento da parte dei Volontari.
 
-Questo documento ha l’obiettivo di descrivere e analizzare le attività di Testing per questa piattaforma. A seguire, saranno descritte le strategie di testing adottate, quali funzionalità saranno testate e gli strumenti scelti per la rilevazione degli errori. 
+Questo documento ha l’obiettivo di descrivere e analizzare le attività di Testing per questa piattaforma. A seguire, saranno descritte le strategie di testing adottate, quali funzionalità saranno testate e gli strumenti scelti per la rilevazione degli errori.
 
-Le attività di testing riguarderanno le seguenti gestioni: 
+Le attività di testing riguarderanno le seguenti gestioni:
 
-- Gestione Scoreboard (GS) 
+- Gestione Scoreboard (GS)
 
-- Gestione Need (GN) 
+- Gestione Need (GN)
 
-- Gestione Profili (GPR) 
+- Gestione Profili (GPR)
 
-## **2 - Relazione con gli altri** 
+## **2 - Relazione con gli altri**
 
-## **documenti** 
+## **documenti**
 
-Nella tabella a seguire sono presenti tutti gli altri artefatti di documentazione relativi alla piattaforma Raduna a cui si farà riferimento in questo documento. 
+Nella tabella a seguire sono presenti tutti gli altri artefatti di documentazione relativi alla piattaforma Raduna a cui si farà riferimento in questo documento.
 
 |**Nome**|**Riferimento**|
 |---|---|
@@ -70,61 +70,61 @@ Nella tabella a seguire sono presenti tutti gli altri artefatti di documentazion
 
 
 
-## **3 - Feature da testare/da non** 
+## **3 - Feature da testare/da non**
 
-## **testare** 
+## **testare**
 
-In questo capitolo sono elencate tutte le funzionalità su cui si effettuerà il testing: 
+In questo capitolo sono elencate tutte le funzionalità su cui si effettuerà il testing:
 
-- **Gestione Scoreboard** 
+- **Gestione Scoreboard**
 
-   - Filtraggio scoreboard per categoria 
+   - Filtraggio scoreboard per categoria
 
-- **Gestione Need** 
+- **Gestione Need**
 
-   - Filtraggio Need per Categoria e per distanza 
+   - Filtraggio Need per Categoria e per distanza
 
-   - Pubblicazione Need 
+   - Pubblicazione Need
 
-   - Modifica Need 
+   - Modifica Need
 
-   - Chiusura Need 
+   - Chiusura Need
 
-- **Gestione Profili** 
+- **Gestione Profili**
 
-   - Login Volontario 
+   - Login Volontario
 
-Le funzionalità di cui non si andrà a effettuare il testing riguardano requisiti funzionali di bassa o media priorità, e in generale i requisiti non riguardanti le descrizioni dettagliate degli use case definiti nel RAD. 
+Le funzionalità di cui non si andrà a effettuare il testing riguardano requisiti funzionali di bassa o media priorità, e in generale i requisiti non riguardanti le descrizioni dettagliate degli use case definiti nel RAD.
 
-## **4 - Criterio Passed/Failed** 
+## **4 - Criterio Passed/Failed**
 
-L’esito di un test case viene determinato confrontando il risultato ottenuto con quello atteso, anche definito oracolo, in base ai requisiti. 
+L’esito di un test case viene determinato confrontando il risultato ottenuto con quello atteso, anche definito oracolo, in base ai requisiti.
 
-Un test viene considerato **Passed** se, dato un input al sistema, l’output ottenuto è identico all’output atteso dall’oracolo. 
+Un test viene considerato **Passed** se, dato un input al sistema, l’output ottenuto è identico all’output atteso dall’oracolo.
 
-Un test viene considerato **Failed** se, dato un input al sistema, l’output ottenuto è diverso dall’output atteso dall’oracolo. 
+Un test viene considerato **Failed** se, dato un input al sistema, l’output ottenuto è diverso dall’output atteso dall’oracolo.
 
-## **5 - Approccio di testing** 
+## **5 - Approccio di testing**
 
-5.1 - Testing di unità 
+5.1 - Testing di unità
 
-Attraverso il white-box testing, verrà eseguita la fase di testing di unità allo scopo di individuare il maggior numero possibile di fault. Tutti i risultati ottenuti dal testing dovranno essere riportati in un documento apposito. 
+Attraverso il white-box testing, verrà eseguita la fase di testing di unità allo scopo di individuare il maggior numero possibile di fault. Tutti i risultati ottenuti dal testing dovranno essere riportati in un documento apposito.
 
-Le tecnologie utilizzate in questa fase sono: **Mochito** e **Junit** 
+Le tecnologie utilizzate in questa fase sono: **Mochito** e **Junit**
 
-## **6 - Test case** 
+## **6 - Test case**
 
-Per sviluppare i test case, è stato scelto l’uso del metodo category partition. Per ogni funzionalità da testare sono definite due tabelle, una in cui sono identificati i parametri, le categorie e le scelte e una in cui sono rappresentati i test frame. 
+Per sviluppare i test case, è stato scelto l’uso del metodo category partition. Per ogni funzionalità da testare sono definite due tabelle, una in cui sono identificati i parametri, le categorie e le scelte e una in cui sono rappresentati i test frame.
 
-### 6.1 - Gestione Scoreboard 
+### 6.1 - Gestione Scoreboard
 
-#### 6.1.1 - Filtraggio scoreboard per categoria 
+#### 6.1.1 - Filtraggio scoreboard per categoria
 
 |**Identificat**|**iivo: TC_GS_1**|
 |---|---|
 |**Caso d’us**|**o: UC_GS_2**|
 |**Requisito funz**|**ionale: RF_GS_2**|
-|**Attore princip**<br>**Precondizioni: Il volontario ha eff**<br>**il sistema mostra la**<br>**Parametro:**<br>**Formato: X={“Ann**|**ale: Volontario**<br>**ettuato l'accesso alla piattaforma e**<br>**Scoreboard generale.**<br>**Azione utente**<br>**ulla”, “Conferma”}**|
+|**Attore princip**<br>**Precondizioni: Il volontario ha eff**<br>**il sistema mostra la**<br>**Parametro:**<br>**Formato: X={“Ann**|**ale: Volontario**<br>**ettuato l'accesso alla piattaforma e**<br>**Scoreboard generale*<br>**Azione utente**<br>**ulla”, “Conferma”}**|
 |**Nome Categoria**|**Scelte categoria**|
 |Comando [CM]|1. CM == "Annulla" [single]<br>2. CM == "Conferma"<br>[PROPERTY_CM_OK]|
 |**Parametro: Sel**|**ezione Categoria**|
@@ -160,11 +160,11 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 
 
 
-6.2 - Gestione Need 
+6.2 - Gestione Need
 
-6.2.1 - Filtraggio Need per Categoria e per distanza 
+6.2.1 - Filtraggio Need per Categoria e per distanza
 
-**TC_GN1 Parametro: Selezione Categoria Formato: Valore dall'elenco {Alluvioni, Terremoti, Incendi, ...} o nullo** 
+**TC_GN1 Parametro: Selezione Categoria Formato: Valore dall'elenco {Alluvioni, Terremoti, Incendi, ...} o nullo**
 
 |**Nome Categoria**<br>**Scelte categoria**|
 |---|
@@ -204,7 +204,7 @@ Per sviluppare i test case, è stato scelto l’uso del metodo category partitio
 
 
 
-#### 6.2.2 - Pubblicazione Need 
+#### 6.2.2 - Pubblicazione Need
 
 
 
@@ -255,7 +255,7 @@ Formato: ([1-9]?\d|100)<br>Nome Categoria  Scelte categoria<br>1. (VV<1 OR VV >1
 
 
 
-6.2.3 - Modifica Need 
+6.2.3 - Modifica Need
 
 |**Pa**<br>**Form**<br>|**TC_GN3**<br>**rametro: Azione utente**<br>**ato: X ={"Annulla", "Avanti"}**<br>|
 |---|---|
@@ -352,7 +352,7 @@ Formato: ([1-9]?\d|100)<br>Nome Categoria  Scelte categoria<br>1. (VV<1 OR VV >1
 
 
 
-#### 6.2.4 - Chiusura Need 
+#### 6.2.4 - Chiusura Need
 
 
 
@@ -364,7 +364,7 @@ TC_GN6<br>Parametro: Conteggio Volontari con Checkout<br>Formato: integer<br>Nom
 <!-- Start of picture text -->
 Formato: Booleano (simulazione fallimento chiusura)<br>Nome Categoria  Scelte categoria<br>1. FC == TRUE [error]<br>Chiusura [FC]  2. FC == FALSE<br>[FC_PROPERTY_OK]<br>Parametro: Assegnazione punti in base alla gravità<br>Formato: X = {Bassa, Media, Alta}<br>Nome Categoria  Scelte categoria<br>1. GV non appartenente a<br>X [error]<br>2. GV == Bassa<br>[GV_PROPERTY_LOW]<br>Gravità [GV]<br>3. GV == Media<br>[GV_PROPERTY_AVER<br>AGE]<br>4. GV == Alta<br>[GV_PROPERTY_HIGH]<br><!-- End of picture text -->
 
-_Nota: per “n” si intende il numero di volontari assegnati al need in questione._ 
+_Nota: per “n” si intende il numero di volontari assegnati al need in questione._
 
 |**Test Case ID**|**Test frame**|**Esito**|
 |---|---|---|
@@ -383,15 +383,15 @@ _Nota: per “n” si intende il numero di volontari assegnati al need in questi
 
 
 
-6.3 - Gestione Profili 
+6.3 - Gestione Profili
 
-6.3.1 - Login Volontario 
+6.3.1 - Login Volontario
 
-**TC_GPR** 
+**TC_GPR**
 
-**Parametro: Email** 
+**Parametro: Email**
 
-**Formato: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$** 
+**Formato: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$**
 
 |**Nome Categoria**|**Scelte categoria**|
 |---|---|
