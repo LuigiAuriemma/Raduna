@@ -419,6 +419,3 @@ _Nota: per “n” si intende il numero di volontari assegnati al need in questi
 |TC_GPR_6|FE2, LE3, LP3, EE1|errore: credenziali errate|
 |TC_GPR_7|FE2, LE3, LP3, EE2, CP1|errore: credenziali errate|
 |TC_GPR_8|FE2, LE3, LP3, EE2, CP2|corretto (autenticazione<br>riuscita e reindirizzamento<br>all'area personale)|
-
-
-
