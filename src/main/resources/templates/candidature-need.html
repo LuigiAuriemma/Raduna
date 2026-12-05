@@ -19,6 +19,15 @@
             </div>
         </div>
 
+        <p th:if="${messaggio != null}"
+           th:text="${messaggio}"
+           class="messaggio messaggio-ok mb-6"
+           role="status"></p>
+        <p th:if="${errore != null}"
+           th:text="${errore}"
+           class="messaggio messaggio-errore mb-6"
+           role="alert"></p>
+
         <section class="scheda-evidenza mb-6" aria-label="Dettagli del Need">
             <p class="dato text-white">
                 <svg th:replace="~{fragments/icone :: simbolo('posizione')}"></svg>
@@ -41,6 +50,10 @@
                 /
                 <span th:text="${need.numeroVolontariRichiesti}"></span>
             </p>
+            <p class="mt-2 text-sm font-semibold">
+                Posti liberi:
+                <span th:text="${need.numeroVolontariRichiesti - need.numeroVolontariAssegnati}"></span>
+            </p>
             <progress th:value="${need.numeroVolontariAssegnati}"
                       th:max="${need.numeroVolontariRichiesti}"
                       class="barra mt-3"
@@ -54,12 +67,30 @@
             <p>Non ci sono candidature in attesa di valutazione.</p>
         </div>
 
+        <th:block th:with="assegnabile=${need.stato != null
+                                        and need.stato.equalsIgnoreCase('aperto')
+                                        and need.numeroVolontariAssegnati < need.numeroVolontariRichiesti}">
+            <form th:if="${assegnabile}"
+                  id="assegnazione-candidature"
+                  th:action="@{/pubblico-amministratore/needs/{idNeed}/candidature/assegnazione/anteprima(idNeed=${need.idNeed})}"
+                  method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            </form>
         <section th:unless="${#lists.isEmpty(candidature)}"
                  class="grid grid-cols-1 gap-5 lg:grid-cols-2"
                  aria-label="Candidature in attesa">
             <article th:each="candidatura : ${candidature}"
                      th:data-candidatura-id="${candidatura.idCandidatura}"
                      class="scheda">
+                <div th:if="${assegnabile}" class="mb-4">
+                    <label class="flex items-center gap-2 font-semibold">
+                        <input type="checkbox"
+                               form="assegnazione-candidature"
+                               name="idCandidature"
+                               th:value="${candidatura.idCandidatura}">
+                        Seleziona candidatura
+                    </label>
+                </div>
                 <h2 th:text="|${candidatura.nome} ${candidatura.cognome}|"></h2>
                 <dl class="mt-4 space-y-4">
                     <div>
@@ -96,6 +127,12 @@
                 </dl>
             </article>
         </section>
+            <div th:if="${assegnabile and !#lists.isEmpty(candidature)}" class="mt-6">
+                <button type="submit"
+                        form="assegnazione-candidature"
+                        class="btn btn-primario">Assegna al Need</button>
+            </div>
+        </th:block>
     </main>
 </div>
 </body>
