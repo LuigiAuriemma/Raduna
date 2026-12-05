@@ -49,7 +49,10 @@ class PubblicazioneNeedServiceTest {
         needDao = mock(NeedDao.class);
         zonaCapDao = mock(ZonaCapDao.class);
         service = new PubblicazioneNeedService(
-                utenteDao, emergenzaDao, needDao, zonaCapDao);
+                utenteDao,
+                emergenzaDao,
+                needDao,
+                new ValidazioneDatiNeed(zonaCapDao));
 
         lenient().when(utenteDao.existsPublicAdministratorByEmail(EMAIL_AMMINISTRATORE))
                 .thenReturn(true);
