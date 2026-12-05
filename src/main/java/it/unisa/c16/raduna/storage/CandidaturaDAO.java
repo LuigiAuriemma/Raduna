@@ -176,6 +176,15 @@ public class CandidaturaDAO {
               AND stato = 'In attesa di valutazione'
             """;
 
+    private static final String ACCEPT_PENDING_SELECTED_SQL = """
+            UPDATE candidatura
+            SET stato = 'Accettata'
+            WHERE idCandidatura = ?
+              AND idNeed = ?
+              AND tipoVolontario = 'VOLONTARIO'
+              AND LOWER(stato) = 'in attesa di valutazione'
+            """;
+
     private static final String EXISTS_BY_VOLUNTEER_AND_NEED_SQL = """
             SELECT EXISTS (
                 SELECT 1
@@ -361,6 +370,63 @@ public class CandidaturaDAO {
 
     public int rejectPendingByNeed(final long idNeed) {
         return jdbcTemplate.update(REJECT_PENDING_BY_NEED_SQL, idNeed);
+    }
+
+    public List<Candidatura> findPendingSelectedForUpdate(
+            final long idNeed,
+            final List<Long> idCandidature) {
+        final StringBuilder placeholders = new StringBuilder();
+        for (int i = 0; i < idCandidature.size(); i++) {
+            if (i > 0) {
+                placeholders.append(", ");
+            }
+            placeholders.append("?");
+        }
+        final String sql = """
+                SELECT idCandidatura, stato, dataOraCheckIn, dataOraCheckOut,
+                       puntiOttenuti, emailVolontario, tipoVolontario, idNeed
+                FROM candidatura
+                WHERE idNeed = ?
+                  AND idCandidatura IN ("""
+                + placeholders
+                + """
+                )
+                  AND tipoVolontario = 'VOLONTARIO'
+                  AND LOWER(stato) = 'in attesa di valutazione'
+                FOR UPDATE
+                """;
+        final Object[] parameters = new Object[idCandidature.size() + 1];
+        parameters[0] = idNeed;
+        for (int i = 0; i < idCandidature.size(); i++) {
+            parameters[i + 1] = idCandidature.get(i);
+        }
+        return jdbcTemplate.query(
+                sql,
+                (resultSet, rowNumber) -> {
+                    final Timestamp checkIn =
+                            resultSet.getTimestamp("dataOraCheckIn");
+                    final Timestamp checkOut =
+                            resultSet.getTimestamp("dataOraCheckOut");
+                    return new Candidatura(
+                            resultSet.getLong("idCandidatura"),
+                            resultSet.getString("stato"),
+                            checkIn == null ? null : checkIn.toLocalDateTime(),
+                            checkOut == null ? null : checkOut.toLocalDateTime(),
+                            resultSet.getInt("puntiOttenuti"),
+                            resultSet.getString("emailVolontario"),
+                            resultSet.getString("tipoVolontario"),
+                            resultSet.getLong("idNeed"));
+                },
+                parameters);
+    }
+
+    public int accettaCandidaturaInAttesa(
+            final long idCandidatura,
+            final long idNeed) {
+        return jdbcTemplate.update(
+                ACCEPT_PENDING_SELECTED_SQL,
+                idCandidatura,
+                idNeed);
     }
 
     public int aggiornaPuntiOttenuti(final long idCandidatura, final int punti) {
