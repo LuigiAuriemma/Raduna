@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/base :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(false)}"></header>
+<main class="pagina-stretta">
+    <div class="testata">
+        <div>
+            <h1>Benvenuto su Raduna</h1>
+            <p class="sottotitolo">Coordina le emergenze e offri il tuo aiuto.</p>
+        </div>
+    </div>
+
+    <div class="space-y-3">
+        <a th:href="@{/login}" class="btn btn-primario w-full">Accedi</a>
+        <a th:href="@{/volontario/registrazione}" class="btn btn-secondario w-full">
+            Registrati come volontario
+        </a>
+        <a th:href="@{/pubblico-amministratore/registrazione}" class="btn btn-secondario w-full">
+            Registrati come pubblico amministratore
+        </a>
+    </div>
+</main>
+</body>
+</html>
