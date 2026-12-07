@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<!--/*
+    Pagina mostrata da Spring Boot per gli errori non gestiti (es. indirizzo inesistente).
+    Non mostra dettagli tecnici: usa solo lo stato HTTP e il percorso richiesto.
+    Il 403 arriva qui quando un utente apre l'area dell'altro ruolo: il pulsante
+    porta quindi alla dashboard dell'area opposta a quella richiesta.
+*/-->
+<head th:replace="~{fragments/base :: head(${status == 404} ? 'Pagina non trovata'
+        : (${status == 403} ? 'Accesso non consentito' : 'Errore'))}"></head>
+<body>
+<header th:replace="~{fragments/base :: intestazione(false)}"></header>
+<main class="pagina-stretta"
+      th:with="areaVolontario=${path != null and #strings.startsWith(path, '/volontario/')},
+               areaAmministratore=${path != null and #strings.startsWith(path, '/pubblico-amministratore/')},
+               volontario=${status == 403 ? areaAmministratore : areaVolontario},
+               amministratore=${status == 403 ? areaVolontario : areaAmministratore}">
+    <div class="testata">
+        <div>
+            <h1 th:if="${status == 404}">Pagina non trovata</h1>
+            <h1 th:if="${status == 403}">Accesso non consentito</h1>
+            <h1 th:unless="${status == 404 or status == 403}">Si è verificato un errore</h1>
+            <p th:if="${status == 404}" class="sottotitolo">
+                L'indirizzo che hai aperto non esiste o non è più disponibile.
+            </p>
+            <p th:if="${status == 403}" class="sottotitolo">
+                Non hai i permessi per vedere questa pagina.
+            </p>
+            <p th:unless="${status == 404 or status == 403}" class="sottotitolo">
+                Non è stato possibile completare l'operazione. Riprova più tardi.
+            </p>
+        </div>
+    </div>
+
+    <div class="stato-vuoto mb-6" role="status">
+        <div class="riquadro-icona size-12 p-3 text-primary">
+            <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
+        </div>
+        <p th:text="${status != null} ? |Codice errore: ${status}| : 'Errore'">Codice errore</p>
+    </div>
+
+    <a th:if="${volontario}" th:href="@{/volontario/dashboard}"
+       class="btn btn-primario">Torna alla dashboard</a>
+    <a th:if="${amministratore}" th:href="@{/pubblico-amministratore/dashboard}"
+       class="btn btn-primario">Torna alla dashboard</a>
+    <a th:unless="${volontario or amministratore}" th:href="@{/login}"
+       class="btn btn-primario">Vai al login</a>
+</main>
+</body>
+</html>

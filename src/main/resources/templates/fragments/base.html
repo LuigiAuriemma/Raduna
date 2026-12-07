@@ -82,7 +82,7 @@
         }
 
         @layer base {
-            html { @apply max-md:scroll-pb-32; }
+            html { @apply max-md:scroll-pb-48; }
             body { @apply min-h-screen bg-page text-ink antialiased; }
             h1 { @apply text-3xl font-bold; }
             h2 { @apply text-xl font-semibold; }
@@ -91,7 +91,7 @@
 
         @layer components {
             .area-riservata { @apply md:flex md:min-h-[calc(100vh-4.5rem)]; }
-            .pagina { @apply w-full min-w-0 flex-1 px-4 pt-8 pb-32 md:px-10 md:pb-8; }
+            .pagina { @apply w-full min-w-0 flex-1 px-4 pt-8 pb-48 md:px-10 md:pb-8; }
             .pagina-stretta { @apply mx-auto w-full max-w-xl px-4 py-8; }
             .testata { @apply mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2; }
             .sottotitolo { @apply mt-2 text-lg text-muted; }
@@ -155,15 +155,22 @@
                        md:border-r md:bg-transparent md:p-4 md:shadow-none;
             }
             .menu-principale > ul { @apply flex gap-1 md:flex-col; }
-            .menu-principale li { @apply min-w-0 flex-1 md:flex-none; }
+            .menu-principale li { @apply min-w-0 flex-auto md:flex-none; }
             .voce-menu {
-                @apply flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2
-                       text-xs font-medium text-muted hover:bg-primary-soft hover:text-primary
+                @apply flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 py-2
+                       text-[0.6875rem] font-medium text-muted hover:bg-primary-soft hover:text-primary
                        md:min-h-12 md:flex-row md:justify-start md:gap-3 md:rounded-lg md:px-4
                        md:text-base;
             }
             .voce-menu[aria-current="page"] { @apply bg-primary text-white; }
             .voce-menu[aria-current="page"] > svg { @apply text-accent; }
+
+            /* Smartphone: AI Advisor come pulsante rotondo sopra la barra, come nel mock-up. */
+            .pulsante-chatbot {
+                @apply absolute right-2 bottom-full mb-3 flex size-14 items-center justify-center
+                       rounded-full bg-accent text-ink shadow-lg hover:bg-accent-hover md:hidden;
+            }
+            .pulsante-chatbot > svg { @apply size-7; }
         }
     </style>
     <script th:src="@{/js/vendor/tailwindcss-browser.js}"></script>
@@ -210,6 +217,13 @@
                 <span>Emergenze</span>
             </a>
         </li>
+        <li class="max-md:hidden">
+            <a class="voce-menu" th:href="@{/volontario/avvisi}"
+               th:attr="aria-current=${attiva == 'avvisi'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+                <span>News</span>
+            </a>
+        </li>
         <li>
             <a class="voce-menu" th:href="@{/volontario/partecipazioni}"
                th:attr="aria-current=${attiva == 'partecipazioni'} ? 'page'">
@@ -224,7 +238,18 @@
                 <span>Scoreboard</span>
             </a>
         </li>
+        <li class="max-md:hidden">
+            <a class="voce-menu" th:href="@{/volontario/chatbot}"
+               th:attr="aria-current=${attiva == 'chatbot'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('chatbot')}"></svg>
+                <span>AI Advisor</span>
+            </a>
+        </li>
     </ul>
+    <a th:unless="${attiva == 'chatbot'}" class="pulsante-chatbot"
+       th:href="@{/volontario/chatbot}" aria-label="Raduna AI Advisor" title="Raduna AI Advisor">
+        <svg th:replace="~{fragments/icone :: simbolo('chatbot')}"></svg>
+    </a>
 </nav>
 
 <nav th:fragment="menuAmministratore(attiva)" aria-label="Menu principale"
@@ -267,6 +292,14 @@
                 <svg th:replace="~{fragments/icone :: simbolo('emergenza')}"></svg>
                 <span class="md:hidden">Emergenza</span>
                 <span class="max-md:hidden">Nuova emergenza</span>
+            </a>
+        </li>
+        <li>
+            <a class="voce-menu" th:href="@{/pubblico-amministratore/avvisi/nuovo}"
+               th:attr="aria-current=${attiva == 'nuovo-avviso'} ? 'page'">
+                <svg th:replace="~{fragments/icone :: simbolo('avviso')}"></svg>
+                <span class="md:hidden">Avviso</span>
+                <span class="max-md:hidden">Nuovo avviso</span>
             </a>
         </li>
     </ul>
