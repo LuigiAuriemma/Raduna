@@ -31,6 +31,18 @@
             richiesti.textContent = String(copertura.numeroVolontariRichiesti);
         }
 
+        const azioneSollecito = elemento.querySelector("[data-sollecito-azione]");
+        if (azioneSollecito) {
+            const sollecitoDisponibile = copertura.stato === "aperto"
+                && copertura.numeroVolontariAssegnati
+                    < copertura.numeroVolontariRichiesti;
+            azioneSollecito.hidden = !sollecitoDisponibile;
+            const pulsanteSollecito = azioneSollecito.querySelector("button");
+            if (pulsanteSollecito) {
+                pulsanteSollecito.disabled = !sollecitoDisponibile;
+            }
+        }
+
         const barraCopertura = elemento.querySelector("[data-copertura-barra]");
         if (barraCopertura) {
             barraCopertura.value = copertura.numeroVolontariAssegnati;

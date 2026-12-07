@@ -54,7 +54,8 @@ public class ChiusuraNeedService {
             throw new ChiusuraNeedException(
                     "Il Need non può essere chiuso: non tutti i volontari che hanno "
                             + "effettuato il check-in hanno effettuato il check-out.",
-                    esitoVerifica.volontariSenzaCheckout());
+                    esitoVerifica.volontariSenzaCheckout(),
+                    esitoVerifica.candidatureSenzaCheckout());
         }
 
         if (needDao.closeNeed(idNeed, emailAmministratore) != 1) {
