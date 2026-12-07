@@ -45,7 +45,7 @@ public class SecurityConfiguration {
             LoginInputValidator loginInputValidator) throws Exception {
         http.csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/login")
+                .requestMatchers("/", "/login")
                 .permitAll()
                 .requestMatchers(HttpMethod.GET, "/pubblico-amministratore/registrazione")
                 .permitAll()
