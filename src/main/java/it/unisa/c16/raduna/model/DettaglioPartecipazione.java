@@ -18,12 +18,4 @@ public record DettaglioPartecipazione(
                 && ("aperto".equalsIgnoreCase(need.stato())
                 || "coperto".equalsIgnoreCase(need.stato()));
     }
-
-    public boolean checkOutDisponibile() {
-        return "PRESENTE SUL LUOGO".equalsIgnoreCase(stato)
-                && dataOraCheckIn != null
-                && dataOraCheckOut == null
-                && ("aperto".equalsIgnoreCase(need.stato())
-                || "coperto".equalsIgnoreCase(need.stato()));
-    }
 }
