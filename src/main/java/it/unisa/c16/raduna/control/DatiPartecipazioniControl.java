@@ -9,4 +9,6 @@ public interface DatiPartecipazioniControl {
     void registraCandidatura(long idNeed, String emailVolontario);
 
     void registraCheckIn(long idCandidatura, String emailVolontario);
+
+    void registraCheckOut(long idCandidatura, String emailVolontario);
 }

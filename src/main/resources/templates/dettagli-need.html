@@ -108,6 +108,15 @@
                         Effettua check-in
                     </button>
                 </form>
+                <form th:if="${partecipazione.checkOutDisponibile()}"
+                      th:action="@{/volontario/partecipazioni/{idCandidatura}/check-out(
+                        idCandidatura=${partecipazione.idCandidatura})}"
+                      method="post"
+                      class="mt-4">
+                    <button type="submit" class="btn btn-primario">
+                        Effettua check-out
+                    </button>
+                </form>
                 <form th:if="${partecipazione.annullabile}"
                       th:action="@{/volontario/partecipazioni/{idCandidatura}/annulla(
                         idCandidatura=${partecipazione.idCandidatura})}"
